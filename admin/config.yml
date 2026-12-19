@@ -1,0 +1,42 @@
+
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: saad2030abs-lang/samaa-creative
+  branch: main
+  auth_methods:
+    - token
+
+media_folder: uploads
+public_folder: /samaa-creative/uploads
+
+collections:
+  - name: portfolio
+    label: معرض الأعمال
+    files:
+      - name: works
+        label: أعمال سماء الإبداع
+        file: content/portfolio.json
+        format: json
+        fields:
+          - name: works
+            label: الأعمال
+            widget: list
+            fields:
+              - name: title
+                label: اسم العمل
+                widget: string
+              - name: category
+                label: نوع العمل
+                widget: string
+              - name: image
+                label: صورة العمل
+                widget: image
+              - name: description
+                label: وصف العمل
+                widget: text
+              - name: video
+                label: رابط الفيديو
+                widget: string
+                required: false
