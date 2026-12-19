@@ -1,1012 +1,881 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080604">
+<meta name="theme-color" content="#090806">
 <meta name="description" content="سماء الإبداع للإنتاج المرئي والسمعي">
-<title>سماء الإبداع | للإنتاج المرئي والسمعي</title>
+<title>سماء الإبداع | نصنع الأثر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{--gold:#d6ad62;--light-gold:#ffedbd;--black:#080604;--panel:#17120c;--white:#fffaf0;--muted:#b7aa95;--border:rgba(214,173,98,.35)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);line-height:1.9;overflow-x:hidden}
-body.lightbox-open{overflow:hidden}
-a{text-decoration:none;color:inherit}
-button,input,select{font:inherit}
-button{-webkit-tap-highlight-color:transparent}
-.container{width:min(1160px,92%);margin:auto}
-
-header{position:sticky;top:0;z-index:100;background:rgba(8,6,4,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px);box-shadow:0 5px 30px rgba(0,0,0,.3)}
-.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:22px;font-weight:900;white-space:nowrap}
-.logo img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(214,173,98,.25))}
-.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);direction:ltr}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
-nav a{font-size:13px;color:#e8dfd0;transition:.3s}
-nav a:hover{color:var(--gold)}
-
-.hero{min-height:760px;display:flex;align-items:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.28),rgba(0,0,0,.84)),linear-gradient(0deg,#080604,transparent 55%),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85') center/cover;border-bottom:1px solid var(--border)}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(214,173,98,.2),transparent 58%);animation:goldGlow 6s ease-in-out infinite alternate;pointer-events:none}
-.hero::after{content:"";position:absolute;width:min(500px,85vw);height:min(500px,85vw);border:1px solid rgba(214,173,98,.15);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 90px rgba(214,173,98,.08);pointer-events:none}
-.hero-content{width:100%;padding:110px 15px;position:relative;z-index:2;animation:heroEntrance 1.2s ease both}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:800}
-.hero .eyebrow{display:inline-block;padding:7px 20px;border:1px solid rgba(214,173,98,.45);border-radius:30px;background:rgba(0,0,0,.32)}
-.hero h1{font-size:clamp(58px,11vw,120px);font-weight:900;line-height:1.35;background:linear-gradient(120deg,#bd8b3d,#fff0bf,#d6ad62,#fff0bf);background-size:250% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:goldText 6s linear infinite;text-shadow:0 4px 30px rgba(214,173,98,.12);margin:16px 0;filter:drop-shadow(0 0 28px rgba(214,173,98,.2))}
-.hero h2{color:var(--gold);font-size:clamp(19px,3vw,29px);margin-bottom:14px}
-.hero p{color:#f3eadc;font-size:clamp(14px,2vw,19px)}
-.hero-actions{margin-top:35px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-.btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(135deg,#f5d58c,#bd8b3d);color:#171008;border-radius:40px;padding:11px 27px;font-weight:900;cursor:pointer;transition:.3s}
-.btn:hover{background:transparent;color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 25px rgba(214,173,98,.15)}
-.btn-outline{background:transparent;color:var(--gold)}
-
-.cinema-marquee{overflow:hidden;padding:21px 0;background:#110d08;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.marquee-track{display:flex;align-items:center;gap:38px;width:max-content;animation:marqueeMove 38s linear infinite}
-.marquee-track span{color:var(--light-gold);font-size:13px;font-weight:900;letter-spacing:4px;white-space:nowrap;direction:ltr}
-.marquee-track i{color:var(--gold);font-size:20px;font-style:normal}
-section{padding:90px 0}
-.section-title{text-align:center;margin-bottom:45px}
-.section-title small{color:var(--gold);letter-spacing:3px;font-size:12px}
-.section-title h2{font-size:clamp(28px,4vw,43px);color:var(--light-gold);margin:7px 0;text-shadow:0 0 30px rgba(214,173,98,.12)}
-.section-title p{color:var(--muted);font-size:14px}
-
-.manifesto{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,rgba(214,173,98,.13),transparent 55%),#080604;border-bottom:1px solid var(--border)}
-.manifesto::after{content:"SAMAA";position:absolute;left:-25px;bottom:-75px;font-size:clamp(110px,23vw,270px);font-weight:900;color:rgba(214,173,98,.035);direction:ltr;pointer-events:none}
-.manifesto-inner{position:relative;z-index:1;max-width:1000px}
-.manifesto-label{color:var(--gold);font-size:11px;letter-spacing:4px;direction:ltr;text-align:right}
-.manifesto-line{width:78px;height:2px;margin:25px 0;background:var(--gold);box-shadow:0 0 15px var(--gold)}
-.manifesto h2{font-size:clamp(43px,8vw,88px);font-weight:900;line-height:1.5;color:#fff8e9}
-.manifesto h2 span{background:linear-gradient(100deg,#b8873c,#fff0bb,#d6ad62);background-clip:text;-webkit-background-clip:text;color:transparent}
-.manifesto p{max-width:620px;color:var(--muted);font-size:16px;margin:22px 0}
-.manifesto-link{display:inline-flex;align-items:center;gap:20px;padding:11px 23px;color:var(--light-gold);border:1px solid var(--border);border-radius:35px;transition:.3s}
-.manifesto-link:hover{background:var(--gold);color:#100b05;transform:translateY(-4px)}
-.manifesto-link span{font-size:20px}
-.manifesto-number{margin-top:65px;font-size:10px;letter-spacing:3px;color:#76664e;direction:ltr;text-align:right}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.about-image{min-height:390px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(0deg,rgba(0,0,0,.12),transparent),url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85') center/cover;box-shadow:0 15px 45px rgba(0,0,0,.3);transition:.5s}
-.about-image:hover{transform:scale(1.02);box-shadow:0 15px 45px rgba(214,173,98,.13)}
-.about-text h3{color:var(--gold);font-size:28px;margin:12px 0}
-.about-text p{color:var(--muted);margin-bottom:14px}
-
-.services{background:linear-gradient(180deg,#100c08,#080604);border-top:1px solid rgba(214,173,98,.15);border-bottom:1px solid rgba(214,173,98,.15)}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.service-card{background:linear-gradient(145deg,#20180e,#100d09);border:1px solid var(--border);border-radius:13px;padding:30px;transition:.4s;position:relative;overflow:hidden}
-.service-card::before{content:"";position:absolute;top:0;right:0;width:0;height:2px;background:var(--light-gold);transition:.4s}
-.service-card:hover::before{width:100%}
-.service-card:hover{border-color:var(--gold);transform:translateY(-7px);box-shadow:0 15px 35px rgba(214,173,98,.12)}
-.service-icon{color:var(--gold);font-size:36px}
-.service-card h3{color:var(--light-gold);font-size:19px;margin:8px 0}
-.service-card p{color:var(--muted);font-size:13px}
-
-.creative-stats{padding:48px 0;background:linear-gradient(120deg,#171108,#080604,#171108);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
-.stat-item{padding:18px;border-left:1px solid var(--border)}
-.stat-item:last-child{border-left:0}
-.stat-icon{display:block;color:var(--gold);font-size:27px}
-.stat-item strong{display:block;color:var(--light-gold);font-size:43px;font-weight:900;line-height:1.5}
-.stat-item p{color:var(--muted);font-size:13px}
-
-.portfolio{background:radial-gradient(ellipse at top,rgba(105,65,20,.15),transparent 55%),var(--black)}
-.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.category-card{min-height:290px;position:relative;overflow:hidden;border:1px solid rgba(214,173,98,.42);border-radius:18px;background:#17110a;display:flex;align-items:flex-end;padding:25px;text-align:right;cursor:pointer;color:white;transition:.4s;isolation:isolate;width:100%;font-family:inherit;box-shadow:0 12px 35px rgba(0,0,0,.38)}
-.category-card::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--cover);background-size:cover;background-position:center;filter:brightness(.78) saturate(.85);transform:scale(1.01);transition:.6s}
-.category-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.97),rgba(0,0,0,.48) 48%,rgba(0,0,0,.04))}
-.category-card:hover{border-color:#f6dda0;transform:translateY(-7px);box-shadow:0 20px 55px rgba(214,173,98,.18)}
-.category-card:hover::before{transform:scale(1.09);filter:brightness(.95) saturate(1.05)}
-.category-card-content{width:100%;position:relative;z-index:1;padding-top:22px}
-.category-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(214,173,98,.55);border-radius:50%;background:rgba(8,6,4,.55);margin-bottom:12px;color:var(--gold);font-size:30px}
-.category-card strong{display:block;font-size:22px;color:var(--light-gold);text-shadow:0 3px 12px #000}
-.category-card small{display:block;color:#e6d7bd;font-size:13px;margin-top:3px}
-.category-arrow{display:inline-block;color:#171008;background:linear-gradient(135deg,#f5d58c,#bd8b3d);padding:7px 20px;border-radius:30px;font-size:12px;font-weight:900;margin-top:17px;transition:.3s}
-.category-card:hover .category-arrow{transform:translateX(-5px);box-shadow:0 5px 25px rgba(214,173,98,.3)}
-
-#category-detail{display:block;min-height:320px}
-#category-detail[hidden]{display:none!important}
-.detail-heading{text-align:center;margin:15px 0 35px;padding:25px 15px;border:1px solid rgba(214,173,98,.2);border-radius:16px;background:linear-gradient(135deg,rgba(214,173,98,.07),transparent)}
-.detail-heading h2{color:var(--light-gold);font-size:clamp(27px,5vw,40px)}
-.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 32px;padding:17px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,rgba(214,173,98,.09),rgba(15,11,7,.92));box-shadow:0 12px 32px rgba(0,0,0,.2)}
-.gallery-search{flex:1 1 240px;min-width:190px;position:relative}
-.gallery-search input{width:100%;min-height:48px;padding:10px 16px;border:1px solid rgba(214,173,98,.38);border-radius:30px;background:#090705;color:var(--white);outline:none}
-.gallery-search input:focus{border-color:var(--light-gold);box-shadow:0 0 0 3px rgba(214,173,98,.1)}
-.gallery-filters{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-.gallery-filter{border:1px solid rgba(214,173,98,.4);border-radius:25px;padding:8px 15px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;transition:.25s}
-.gallery-filter:hover,.gallery-filter.active{background:linear-gradient(135deg,#f5d58c,#bd8b3d);border-color:var(--gold);color:#171008}
-.gallery-count{width:100%;color:var(--muted);font-size:12px;padding:0 5px}
-
-.work-card{position:relative;overflow:hidden;border:1px solid rgba(214,173,98,.3);border-radius:17px;background:linear-gradient(145deg,#21190f,#0b0907);box-shadow:0 12px 30px rgba(0,0,0,.28);transition:.4s;min-width:0}
-.work-card:hover{transform:translateY(-7px);border-color:var(--light-gold);box-shadow:0 20px 45px rgba(214,173,98,.13)}
-.work-card .image-viewer img,.work-card>video{transition:transform .65s,filter .4s}
-.work-card:hover .image-viewer img,.work-card:hover>video{transform:scale(1.035);filter:saturate(1.12)}
-.work-info{position:relative;padding:20px}
-.work-info h4{display:flex;align-items:center;gap:8px;color:#f6dda0;font-size:19px;line-height:1.7}
-.work-info h4::before{content:"";display:inline-block;width:5px;height:20px;border-radius:5px;background:var(--gold);box-shadow:0 0 12px rgba(214,173,98,.45)}
-.work-info p{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.9;overflow-wrap:anywhere}
-.work-details-link{display:inline-block;margin-top:15px;padding:8px 19px;border:1px solid rgba(214,173,98,.65);border-radius:25px;color:var(--light-gold);font-size:13px;font-weight:800;transition:.3s}
-.work-details-link:hover{color:#171008;background:linear-gradient(135deg,#f5d58c,#bd8b3d)}
-.image-viewer{display:block;position:relative;width:100%;border:0;padding:0;background:#030303;cursor:zoom-in;overflow:hidden}
-.image-viewer img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#030303;transition:transform .65s}
-.image-viewer:hover img{transform:scale(1.05)}
-.work-card video{width:100%;aspect-ratio:16/10;object-fit:contain;display:block;background:#030303}
-.media-group{margin:35px 0}
-.media-group h3{color:var(--light-gold);font-size:24px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:20px}
-.works-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-.back-button{margin-bottom:15px}
-
-.audio-player{margin-top:16px;padding:15px;border:1px solid rgba(214,173,98,.4);border-radius:12px;background:linear-gradient(145deg,rgba(35,26,15,.95),rgba(9,7,5,.95));direction:rtl}
-.audio-element{display:none}
-.audio-main-controls{display:flex;align-items:center;gap:12px}
-.audio-play{flex:0 0 46px;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#f5d58c,#bd8b3d);color:#171008;font-size:20px;font-weight:900;cursor:pointer}
-.audio-timeline{flex:1;min-width:0}
-.audio-time-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;direction:ltr}
-.audio-player input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;min-height:25px}
-.audio-options{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-.audio-volume{display:flex;align-items:center;gap:7px;flex:1 1 145px;color:var(--gold);font-size:17px}
-.audio-speed{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
-.audio-speed select{color:var(--light-gold);background:#171008;border:1px solid var(--border);border-radius:7px;padding:5px}
-.audio-download{display:inline-block;color:#171008;background:linear-gradient(135deg,#f5d58c,#bd8b3d);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:900}
-.audio-status{color:var(--muted);font-size:11px;margin-top:5px}
-
-.lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.96);backdrop-filter:blur(9px)}
-.lightbox[hidden]{display:none}
-.lightbox-content{position:relative;width:100%;height:100%;max-width:1100px;max-height:95vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:auto}
-.lightbox-image{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;object-fit:contain;border:1px solid var(--gold);border-radius:10px;box-shadow:0 0 35px rgba(214,173,98,.15);transform:scale(1);transition:transform .15s}
-.lightbox-caption{color:var(--light-gold);text-align:center;font-size:15px}
-.lightbox-close{position:fixed;top:15px;left:18px;width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;background:#171008;color:var(--light-gold);font-size:27px;cursor:pointer;z-index:1002}
-.lightbox-tools{display:flex;justify-content:center;align-items:center;gap:10px;direction:ltr;padding:8px 13px;border:1px solid var(--border);border-radius:30px;background:rgba(23,16,8,.95)}
-.lightbox-tools button{min-width:38px;height:36px;border:1px solid var(--gold);border-radius:20px;background:transparent;color:var(--light-gold);font-size:19px;cursor:pointer}
-.lightbox-tools button:hover{background:var(--gold);color:#171008}
-.lightbox-zoom-label{color:var(--light-gold);font-size:12px;min-width:48px;text-align:center}
-
-.contact{text-align:center;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.93)),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=80') center/cover;border-top:1px solid var(--border)}
-.contact h2{color:var(--light-gold);font-size:clamp(28px,4vw,42px);text-shadow:0 0 25px rgba(214,173,98,.2)}
-.contact p{color:var(--muted);margin:12px 0 25px}
-.contact-buttons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin-top:30px}
-.contact-buttons .btn{min-width:210px;font-size:14px}
-footer{text-align:center;padding:28px 15px;background:#050403;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
-footer strong{color:var(--gold)}
-.empty-message{text-align:center;color:var(--muted);padding:30px 15px;border:1px dashed var(--border);border-radius:12px}
-[hidden]{display:none!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--light-gold);outline-offset:4px}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* قسم اختيارات من عالمنا */
-.featured-section{position:relative;padding:95px 0;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(214,173,98,.16),transparent 65%),linear-gradient(180deg,#100c07,#080604);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.featured-section::before{content:"SAMAA";position:absolute;left:-25px;bottom:-90px;font-size:clamp(100px,22vw,260px);font-weight:900;letter-spacing:10px;color:rgba(214,173,98,.035);direction:ltr;pointer-events:none}
-.featured-wrap{position:relative;z-index:1}
-.featured-card{display:grid;grid-template-columns:1.15fr .85fr;min-height:390px;overflow:hidden;border:1px solid rgba(214,173,98,.5);border-radius:22px;background:linear-gradient(120deg,#21180d,#0b0805);box-shadow:0 25px 70px rgba(0,0,0,.4),0 0 45px rgba(214,173,98,.07)}
-.featured-visual{position:relative;min-height:390px;background:#050403;overflow:hidden}
-.featured-visual img,.featured-visual video{width:100%;height:100%;min-height:390px;display:block;object-fit:cover}
-.featured-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(8,6,4,.2)),linear-gradient(0deg,rgba(0,0,0,.28),transparent 60%);pointer-events:none}
-.featured-badge{position:absolute;top:22px;right:22px;z-index:2;padding:7px 16px;border:1px solid rgba(255,237,189,.7);border-radius:30px;background:rgba(8,6,4,.75);color:var(--light-gold);font-size:11px;font-weight:900;letter-spacing:2px}
-.featured-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(25px,5vw,58px)}
-.featured-copy small{color:var(--gold);font-size:11px;letter-spacing:3px}
-.featured-copy h3{font-size:clamp(27px,4vw,42px);line-height:1.5;color:var(--light-gold);margin:12px 0}
-.featured-copy p{color:var(--muted);font-size:14px;line-height:2;max-width:470px}
-.featured-copy .btn{margin-top:25px}
-.featured-empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:15px}
-
-@keyframes goldGlow{from{opacity:.4}to{opacity:1}}
-@keyframes goldText{to{background-position:250% center}}
-@keyframes heroEntrance{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
-
-@media(max-width:750px){
- .nav{padding:12px 0;flex-direction:column}
- nav{justify-content:center;gap:9px 16px}
- nav a{font-size:12px}
- .hero{min-height:590px}
- .about-grid,.service-grid,.category-grid,.works-grid{grid-template-columns:1fr}
- .about-image{min-height:270px}
- .category-card{min-height:245px}
- .contact-buttons{flex-direction:column;align-items:stretch}
- .contact-buttons .btn{width:100%}
- .lightbox{padding:10px}
- .lightbox-image{max-width:95vw;max-height:65vh}
- .lightbox-close{top:8px;left:8px}
- .audio-options{gap:10px}
- .audio-volume{flex-basis:100%}
- .audio-speed{flex:1}
- section{padding:65px 0}
- .manifesto{padding:75px 0}
- .manifesto-number{margin-top:42px}
- .stats-grid{grid-template-columns:1fr;gap:8px}
- .stat-item{border-left:0;border-bottom:1px solid var(--border)}
- .marquee-track{gap:25px}
- .featured-card{grid-template-columns:1fr}
- .featured-visual,.featured-visual img,.featured-visual video{min-height:250px;height:250px}
- .featured-copy{padding:28px}
+:root{
+  --bg:#090806;
+  --panel:#12100d;
+  --gold:#d8ad62;
+  --gold2:#f3d69b;
+  --white:#f7f2e9;
+  --muted:#aaa197;
+  --line:rgba(216,173,98,.2);
+  --font:'Cairo',sans-serif;
 }
-@media(min-width:751px) and (max-width:1000px){.category-grid,.works-grid,.service-grid{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.marquee-track{animation:none}.reveal{opacity:1;transform:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:var(--font);overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
+  opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1200px,90%);margin:auto}
+.gold{color:var(--gold)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  color:var(--gold);font-size:12px;font-weight:800;
+  letter-spacing:2px;
+}
+.eyebrow:before{content:"";width:32px;height:1px;background:var(--gold)}
+.section{padding:110px 0;position:relative}
+.section-head{margin-bottom:42px}
+.section-head h2{
+  font-size:clamp(32px,5vw,58px);line-height:1.35;
+  margin:12px 0;font-weight:900;letter-spacing:-1.5px;
+}
+.section-head p{color:var(--muted);max-width:600px;line-height:2}
+.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(9,8,6,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(216,173,98,.13);
+}
+.nav{
+  min-height:82px;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:190px}
+.brand img{width:54px;height:54px;object-fit:contain}
+.brand strong{font-size:17px;font-weight:900;display:block}
+.brand small{font-size:10px;color:var(--gold);letter-spacing:1px}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:13px;color:#d7d0c5;transition:.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta,.gold-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 23px;border:1px solid var(--gold);
+  color:#17110a;background:linear-gradient(120deg,var(--gold2),var(--gold));
+  font-weight:900;font-size:13px;transition:.3s;
+}
+.nav-cta:hover,.gold-button:hover{transform:translateY(-3px);box-shadow:0 10px 30px #d8ad6233}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  color:var(--gold);font-size:24px;width:44px;height:44px;
+}
+
+/* Hero */
+.hero{
+  min-height:720px;display:flex;align-items:center;position:relative;
+  overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(90deg,rgba(9,8,6,.96) 5%,rgba(9,8,6,.78) 48%,rgba(9,8,6,.2) 100%),
+    linear-gradient(0deg,#090806 0%,transparent 40%),
+    url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero:after{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  border:1px solid rgba(216,173,98,.22);left:-180px;top:90px;
+  box-shadow:0 0 0 45px rgba(216,173,98,.025),0 0 0 90px rgba(216,173,98,.02);
+}
+.hero-content{position:relative;z-index:2;max-width:760px;padding:110px 0}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:12px;
+  border:1px solid var(--line);padding:9px 17px;
+  color:var(--gold2);font-size:12px;letter-spacing:1px;
+  background:#0b0907aa;
+}
+.hero h1{
+  font-size:clamp(58px,10vw,112px);line-height:1.08;
+  font-weight:900;margin:30px 0 12px;letter-spacing:-5px;
+}
+.hero h1 span{
+  display:block;color:transparent;-webkit-text-stroke:1px var(--gold);
+}
+.hero-subtitle{font-size:clamp(18px,3vw,27px);font-weight:700;color:#e7d8bd}
+.hero-desc{color:#c0b7aa;line-height:2.2;max-width:550px;font-size:15px;margin:22px 0 30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.outline-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #ffffff55;padding:12px 23px;font-size:13px;
+  transition:.3s;
+}
+.outline-button:hover{border-color:var(--gold);color:var(--gold)}
+.hero-bottom{
+  position:absolute;bottom:28px;right:5%;left:5%;z-index:3;
+  display:flex;justify-content:space-between;color:#b5a995;
+  font-size:11px;letter-spacing:1px;
+}
+
+/* Marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:19px 0;background:#0d0b08}
+.marquee-track{display:flex;gap:45px;width:max-content;animation:marquee 30s linear infinite}
+.marquee span{color:var(--gold2);font-size:12px;letter-spacing:3px;font-weight:800;white-space:nowrap}
+.marquee b{color:#65502e}
+@keyframes marquee{to{transform:translateX(50%)}}
+
+/* Intro */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-art{position:relative;min-height:460px}
+.intro-art img{width:100%;height:460px;object-fit:cover;filter:brightness(.75)}
+.intro-art:after{content:"";position:absolute;inset:18px;border:1px solid #d8ad6280;pointer-events:none}
+.intro-stamp{
+  position:absolute;bottom:-20px;left:-20px;background:var(--gold);
+  color:#17110a;padding:22px 27px;font-weight:900;font-size:14px;
+}
+.intro-copy h2{font-size:clamp(35px,5vw,58px);line-height:1.5;margin:16px 0}
+.intro-copy p{color:var(--muted);line-height:2.2;font-size:15px}
+.intro-copy .gold-button{margin-top:18px}
+
+/* Services */
+.services{background:linear-gradient(180deg,#0d0b08,#100d09 50%,#090806)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.service-card{
+  background:#0d0b08;padding:34px 28px;min-height:235px;
+  transition:.35s;position:relative;overflow:hidden;
+}
+.service-card:hover{background:#19130b;transform:translateY(-4px)}
+.service-number{font-size:12px;color:var(--gold);letter-spacing:2px}
+.service-icon{font-size:28px;margin:20px 0 8px;color:var(--gold)}
+.service-card h3{font-size:19px;margin:8px 0}
+.service-card p{font-size:13px;line-height:2;color:var(--muted);margin:0}
+.service-card:after{
+  content:"";position:absolute;width:120px;height:120px;border:1px solid #d8ad621a;
+  border-radius:50%;left:-55px;bottom:-65px;
+}
+
+/* Numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:55px}
+.stat{border-right:1px solid var(--line);padding:10px 25px}
+.stat strong{font-size:38px;color:var(--gold);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* Portfolio */
+.portfolio-section{background:#0a0907}
+.portfolio-tools{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+.search-box{
+  background:#13100c;border:1px solid var(--line);color:white;
+  padding:12px 17px;min-width:230px;outline:none;
+}
+.search-box:focus{border-color:var(--gold)}
+.filter-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  background:transparent;color:#bdb3a5;border:1px solid #ffffff22;
+  padding:9px 16px;font-size:12px;transition:.3s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);color:#17110a;border-color:var(--gold)}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category-card{
+  min-height:270px;position:relative;overflow:hidden;cursor:pointer;
+  border:1px solid var(--line);background:#15110c;
+}
+.category-card img{width:100%;height:100%;min-height:270px;object-fit:cover;opacity:.58;transition:.6s}
+.category-card:hover img{transform:scale(1.08);opacity:.8}
+.category-overlay{
+  position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;
+  justify-content:flex-end;background:linear-gradient(0deg,#080705 0%,transparent 85%);
+}
+.category-overlay small{color:var(--gold);letter-spacing:2px}
+.category-overlay h3{font-size:24px;margin:7px 0}
+.category-overlay span{font-size:12px;color:#d2c8b9}
+.category-card.active{outline:2px solid var(--gold);outline-offset:-2px}
+.works-area{margin-top:55px;display:none}
+.works-area.show{display:block}
+.works-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.works-heading h3{font-size:25px;margin:0}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work-card{background:#13100c;border:1px solid var(--line);overflow:hidden;transition:.3s}
+.work-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.work-media{height:220px;background:#080706;overflow:hidden;position:relative}
+.work-media img,.work-media video{width:100%;height:100%;object-fit:cover}
+.work-media audio{width:90%;margin:80px 5%}
+.work-info{padding:18px}
+.work-info h4{margin:0 0 7px;font-size:16px}
+.work-info p{color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px}
+.work-link{font-size:12px;color:var(--gold);font-weight:800}
+.empty-state{color:var(--muted);padding:35px;text-align:center;border:1px dashed var(--line)}
+
+/* Featured */
+.featured{background:linear-gradient(130deg,#171108,#0a0907 65%)}
+.featured-box{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);min-height:370px}
+.featured-media{min-height:370px;background:#100d09;display:grid;place-items:center;overflow:hidden}
+.featured-media img,.featured-media video{width:100%;height:100%;object-fit:cover}
+.featured-copy{padding:45px;display:flex;flex-direction:column;justify-content:center}
+.featured-copy h3{font-size:clamp(27px,4vw,42px);margin:15px 0}
+.featured-copy p{color:var(--muted);line-height:2}
+.featured-copy a{margin-top:18px;align-self:flex-start}
+
+/* Contact */
+.contact{background:#0d0b08}
+.contact-box{
+  border:1px solid var(--line);padding:55px;
+  background:radial-gradient(ellipse at 10% 10%,#d8ad6218,transparent 50%),#100d09;
+  display:flex;justify-content:space-between;align-items:center;gap:35px;flex-wrap:wrap;
+}
+.contact-box h2{font-size:clamp(32px,5vw,55px);margin:12px 0}
+.contact-box p{color:var(--muted);line-height:2}
+.contact-links{display:flex;gap:10px;flex-wrap:wrap}
+.contact-links a{border:1px solid var(--line);padding:12px 17px;font-size:13px;transition:.3s}
+.contact-links a:hover{background:var(--gold);color:#17110a}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--gold)}
+
+/* Lightbox and reveal */
+.lightbox{
+  display:none;position:fixed;inset:0;background:#000e;z-index:100;
+  align-items:center;justify-content:center;padding:25px;
+}
+.lightbox.show{display:flex}
+.lightbox img{max-width:95%;max-height:90vh;object-fit:contain}
+.lightbox-close{position:absolute;top:20px;left:25px;background:none;border:0;color:white;font-size:35px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:850px){
+  .nav-links{
+    display:none;position:absolute;top:82px;right:0;left:0;
+    padding:22px 5%;background:#0b0907;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:18px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:5px}
+  .menu-toggle{display:block}
+  .nav-cta{display:none}
+  .intro-grid{grid-template-columns:1fr;gap:40px}
+  .intro-art{min-height:350px}
+  .intro-art img{height:350px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .category-grid,.works-grid{grid-template-columns:repeat(2,1fr)}
+  .featured-box{grid-template-columns:1fr}
+  .featured-media{min-height:280px}
+}
+@media(max-width:560px){
+  .section{padding:75px 0}
+  .hero{min-height:650px;background-position:58% center}
+  .hero-content{padding:90px 0}
+  .hero h1{letter-spacing:-2px}
+  .hero-bottom{font-size:9px}
+  .services-grid,.category-grid,.works-grid{grid-template-columns:1fr}
+  .service-card{min-height:190px}
+  .stats{gap:8px}
+  .stat{padding:8px}
+  .stat strong{font-size:28px}
+  .stat span{font-size:10px}
+  .category-card,.category-card img{min-height:240px}
+  .contact-box{padding:30px 22px}
+  .featured-copy{padding:28px}
+  .portfolio-tools{align-items:stretch}
+  .search-box{width:100%}
+}
 </style>
 </head>
 
 <body>
 <header>
- <div class="container nav">
-  <a class="logo" href="#home">
-   <img src="./uploads/file_00000000af4c8211937ba913e0a49246.png" alt="شعار سماء الإبداع">
-   <span>سماء الإبداع<small>CREATIVE SKY</small></span>
-  </a>
-  <nav aria-label="القائمة الرئيسية">
-   <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#portfolio">أعمالنا</a><a href="#contact">تواصل معنا</a><a href="admin/">لوحة التحكم</a>
-  </nav>
- </div>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <img src="./uploads/file_00000000af4c8211937ba913e0a49246.png" alt="شعار سماء الإبداع">
+      <span><strong>سماء الإبداع</strong><small>للإنتاج المرئي والسمعي</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#portfolio">أعمالنا</a>
+      <a href="#contact">تواصل معنا</a>
+      <a href="./admin/">لوحة التحكم</a>
+    </nav>
+    <a class="nav-cta" href="#contact">ابدأ مشروعك</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="home">
- <div class="container hero-content">
-  <div class="eyebrow">CREATIVITY • VISION • EXCELLENCE</div>
-  <h1>سماء الإبداع</h1>
-  <h2>للإنتاج المرئي والسمعي</h2>
-  <p>نصنع الإبداع ونروي القصص بالصورة والصوت</p>
-  <div class="hero-actions"><a class="btn" href="#portfolio">استعرض أعمالنا</a><a class="btn btn-outline" href="#contact">تواصل معنا</a></div>
- </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-kicker">إبداع يتجاوز حدود الصورة والصوت</div>
+      <h1>سماء <span>الإبداع</span></h1>
+      <div class="hero-subtitle">للإنتاج المرئي والسمعي</div>
+      <p class="hero-desc">نحوّل الأفكار إلى تجارب بصرية وسمعية استثنائية، ونصنع من كل تفصيل حكاية تستحق أن تُروى.</p>
+      <div class="hero-actions">
+        <a class="gold-button" href="#portfolio">اكتشف أعمالنا</a>
+        <a class="outline-button" href="#about">تعرّف علينا</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <span>رؤية إبداعية • تنفيذ احترافي</span>
+    <span>01 — 06</span>
+  </div>
 </section>
 
-<div class="cinema-marquee" aria-label="مجالات الإبداع">
- <div class="marquee-track" aria-hidden="true">
-  <span>CREATIVE VISION</span><i>✦</i><span>VISUAL STORYTELLING</span><i>✦</i><span>SOUND PRODUCTION</span><i>✦</i><span>ART & INNOVATION</span><i>✦</i>
-  <span>CREATIVE VISION</span><i>✦</i><span>VISUAL STORYTELLING</span><i>✦</i><span>SOUND PRODUCTION</span><i>✦</i><span>ART & INNOVATION</span><i>✦</i>
- </div>
+<div class="marquee">
+  <div class="marquee-track">
+    <span>VISUAL STORYTELLING</span><b>✦</b>
+    <span>CREATIVE PRODUCTION</span><b>✦</b>
+    <span>SOUND & MOTION</span><b>✦</b>
+    <span>سماء الإبداع</span><b>✦</b>
+    <span>VISUAL STORYTELLING</span><b>✦</b>
+    <span>CREATIVE PRODUCTION</span><b>✦</b>
+    <span>SOUND & MOTION</span><b>✦</b>
+  </div>
 </div>
 
-<section class="manifesto reveal">
- <div class="container manifesto-inner">
-  <div class="manifesto-label">THE SAMAA EXPERIENCE / 001</div><div class="manifesto-line"></div>
-  <h2>لسنا مجرد<br><span>صُنّاع محتوى</span><br>نحن نصنع الأثر.</h2>
-  <p>من أول فكرة إلى آخر تفصيلة، نصنع تجارب مرئية وسمعية تحمل روح الإبداع وتترك بصمتها.</p>
-  <a href="#portfolio" class="manifesto-link">اكتشف عالمنا الإبداعي <span>←</span></a>
-  <div class="manifesto-number">SCROLL TO EXPLORE — SAMAA CREATIVE</div>
- </div>
-</section>
-
-<section id="about" class="reveal">
- <div class="container about-grid">
-  <div class="about-image" role="img" aria-label="معدات إنتاج وتصوير"></div>
-  <div class="about-text">
-   <div class="eyebrow">WHO WE ARE</div><h3>رؤية إبداعية بلا حدود</h3>
-   <p>سماء الإبداع للإنتاج المرئي والسمعي، مساحة تجمع الفن والتقنية لصناعة محتوى مميز يترك أثراً.</p>
-   <p>نؤمن بأن كل فكرة تستحق أن تُروى بأسلوب استثنائي، وأن الإبداع يبدأ من رؤية مختلفة.</p>
-   <p>نعمل على تقديم تجارب مرئية وسمعية تجمع بين الجودة والابتكار والهوية البصرية الراقية.</p>
-  </div>
- </div>
-</section>
-
-<section class="services reveal" id="services">
- <div class="container">
-  <div class="section-title"><small>OUR SERVICES</small><h2>خدماتنا الإبداعية</h2><p>نحوّل الأفكار إلى تجارب مرئية وسمعية متكاملة.</p></div>
-  <div class="service-grid">
-   <article class="service-card"><div class="service-icon">✦</div><h3>الإنتاج المرئي</h3><p>إنتاج الفيديو والأعمال المرئية بأسلوب سينمائي.</p></article>
-   <article class="service-card"><div class="service-icon">♫</div><h3>الإنتاج الصوتي</h3><p>تسجيل ومعالجة وإنتاج المحتوى الصوتي.</p></article>
-   <article class="service-card"><div class="service-icon">◈</div><h3>التصوير والمونتاج</h3><p>تصوير احترافي ومونتاج يحوّل اللحظات إلى قصص.</p></article>
-   <article class="service-card"><div class="service-icon">✧</div><h3>صناعة المحتوى</h3><p>إعداد وصناعة محتوى رقمي مبتكر.</p></article>
-   <article class="service-card"><div class="service-icon">◎</div><h3>الهوية البصرية</h3><p>تصميم الهويات والعناصر البصرية للمشاريع.</p></article>
-   <article class="service-card"><div class="service-icon">❖</div><h3>الأعمال الإبداعية</h3><p>حلول وأعمال فنية وإبداعية متنوعة.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="creative-stats reveal" aria-label="لمحة عن مجالات سماء الإبداع">
- <div class="container stats-grid">
-  <div class="stat-item"><span class="stat-icon">✦</span><strong>06</strong><p>أقسام إبداعية</p></div>
-  <div class="stat-item"><span class="stat-icon">◈</span><strong>06</strong><p>مجالات خدمات</p></div>
-  <div class="stat-item"><span class="stat-icon">∞</span><strong>∞</strong><p>مساحة بلا حدود للإبداع</p></div>
- </div>
-</section>
-
-<section class="portfolio" id="portfolio">
- <div class="container">
-  <div id="category-home">
-   <div class="section-title"><small>OUR PORTFOLIO</small><h2>أقسام أعمالنا</h2><p>اختر القسم لمشاهدة الأعمال المنشورة فيه.</p></div>
-   <div class="category-grid">
-    <button type="button" class="category-card" data-category="الإنتاج المرئي" style="--cover:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">✦</span><strong>الإنتاج المرئي</strong><small>أعمال مرئية وقصص سينمائية</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
-    <button type="button" class="category-card" data-category="الإنتاج الصوتي" style="--cover:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">♫</span><strong>الإنتاج الصوتي</strong><small>أصوات تلامس القلوب</small><span class="category-arrow">استمع إلى الأعمال ←</span></span></button>
-    <button type="button" class="category-card" data-category="التصوير والمونتاج" style="--cover:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">◈</span><strong>التصوير والمونتاج</strong><small>لقطات تصنع الفرق</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
-    <button type="button" class="category-card" data-category="صناعة المحتوى" style="--cover:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">✧</span><strong>صناعة المحتوى</strong><small>أفكار تصنع التأثير</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
-    <button type="button" class="category-card" data-category="الهوية البصرية" style="--cover:url('https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">◎</span><strong>الهوية البصرية</strong><small>هوية تترك انطباعاً</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
-    <button type="button" class="category-card" data-category="الأعمال الإبداعية" style="--cover:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">❖</span><strong>الأعمال الإبداعية</strong><small>مساحة للأفكار المختلفة</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
-   </div>
-  </div>
-
-  <div id="category-detail" hidden>
-   <button type="button" class="btn btn-outline back-button" id="back-button">← العودة إلى الأقسام</button>
-   <div class="detail-heading"><div class="eyebrow">SAMAA CREATIVE / SELECTED WORKS</div><h2 id="detail-title"></h2><p>اكتشف الأعمال وتصفّحها بالطريقة التي تناسبك</p></div>
-   <div class="gallery-toolbar" aria-label="أدوات تصفح الأعمال">
-    <label class="gallery-search"><input id="gallery-search" type="search" placeholder="ابحث عن عمل بالاسم أو الوصف..." autocomplete="off" aria-label="ابحث في الأعمال"></label>
-    <div class="gallery-filters" role="group" aria-label="تصفية حسب نوع العمل">
-     <button type="button" class="gallery-filter active" data-media-filter="all" aria-pressed="true">الكل</button>
-     <button type="button" class="gallery-filter" data-media-filter="image" aria-pressed="false">الصور</button>
-     <button type="button" class="gallery-filter" data-media-filter="video" aria-pressed="false">الفيديو</button>
-     <button type="button" class="gallery-filter" data-media-filter="audio" aria-pressed="false">الصوت</button>
+<section class="section" id="about">
+  <div class="container intro-grid">
+    <div class="intro-art reveal">
+      <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85" alt="معدات إنتاج وتصوير">
+      <div class="intro-stamp">نصنع الأثر، لا نكتفي بالمشهد</div>
     </div>
-    <div class="gallery-count" id="gallery-count" aria-live="polite"></div>
-   </div>
-   <div id="detail-content" aria-live="polite"></div>
+    <div class="intro-copy reveal">
+      <span class="eyebrow">من نحن</span>
+      <h2>لسنا مجرد صُنّاع محتوى، <span class="gold">نحن نصنع الأثر.</span></h2>
+      <p>في سماء الإبداع نؤمن أن لكل فكرة قصة، ولكل قصة طريقة تستحق أن تُقدّم بها. نجمع بين الرؤية الفنية والتقنيات الحديثة لنقدّم أعمالًا مرئية وسمعية تحمل هوية خاصة وتترك انطباعًا لا يُنسى.</p>
+      <a class="gold-button" href="#contact">لنعمل معًا</a>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- القسم الجديد للأعمال المميزة -->
-<section class="featured-section" id="featured">
- <div class="container featured-wrap">
-  <div class="section-title">
-   <small>SELECTED BY SAMAA</small>
-   <h2>اختيارات من عالمنا</h2>
-   <p>مساحة نسلّط فيها الضوء على بعض أعمالنا الإبداعية.</p>
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">ماذا نقدم</span>
+      <h2>الإبداع يبدأ من <span class="gold">التفاصيل</span></h2>
+      <p>حلول إنتاج إبداعية متكاملة، من الفكرة الأولى وحتى العمل النهائي.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal"><div class="service-number">01 / VISUAL</div><div class="service-icon">◈</div><h3>الإنتاج المرئي</h3><p>إنتاج الفيديوهات والأفلام والمحتوى المرئي بأسلوب سينمائي.</p></article>
+      <article class="service-card reveal"><div class="service-number">02 / AUDIO</div><div class="service-icon">♫</div><h3>الإنتاج الصوتي</h3><p>تسجيل ومعالجة ومكساج الأعمال الصوتية بجودة احترافية.</p></article>
+      <article class="service-card reveal"><div class="service-number">03 / MOTION</div><div class="service-icon">✧</div><h3>التصوير والمونتاج</h3><p>لقطات مدروسة ومونتاج إبداعي يصنع تجربة متكاملة.</p></article>
+      <article class="service-card reveal"><div class="service-number">04 / CONTENT</div><div class="service-icon">⌁</div><h3>صناعة المحتوى</h3><p>أفكار ورسائل إبداعية مصممة لتصل إلى الجمهور.</p></article>
+      <article class="service-card reveal"><div class="service-number">05 / IDENTITY</div><div class="service-icon">◇</div><h3>الهوية البصرية</h3><p>تصميم هويات بصرية تعكس شخصية المشروع وتميّزه.</p></article>
+      <article class="service-card reveal"><div class="service-number">06 / CREATIVE</div><div class="service-icon">✺</div><h3>الأعمال الإبداعية</h3><p>تنفيذ الأفكار والمشاريع الخاصة برؤية فنية مختلفة.</p></article>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><strong>رؤية</strong><span>نبدأ من الفكرة</span></div>
+      <div class="stat"><strong>جودة</strong><span>نهتم بكل تفصيل</span></div>
+      <div class="stat"><strong>أثر</strong><span>نصنع تجربة تُذكر</span></div>
+    </div>
   </div>
-  <div id="featured-content">
-   <div class="featured-empty">جارٍ تحميل الأعمال المميزة...</div>
-  </div>
- </div>
 </section>
 
-<section class="contact reveal" id="contact">
- <div class="container">
-  <div class="eyebrow">LET'S CREATE TOGETHER</div>
-  <h2>حيث يلتقي الفن بالإبداع</h2>
-  <p>لديك فكرة؟ يسعدنا أن نصنعها معك.</p>
-  <div class="contact-buttons">
-   <a class="btn" href="tel:+966501614634">☎ اتصال هاتفي</a>
-   <a class="btn btn-outline" href="https://wa.me/966501614634" target="_blank" rel="noopener">◉ واتساب</a>
-   <a class="btn btn-outline" href="https://www.instagram.com/sama_a2493/" target="_blank" rel="noopener">◎ إنستغرام</a>
-   <a class="btn btn-outline" href="mailto:samaa1creative@gmail.com">✉ البريد الإلكتروني</a>
+<section class="section portfolio-section" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">معرض الإبداع</span>
+      <h2>أعمال تحكي <span class="gold">قصتنا</span></h2>
+      <p>تصفّح عوالمنا الإبداعية، واختر القسم الذي ترغب في اكتشافه.</p>
+    </div>
+    <div class="portfolio-tools">
+      <input class="search-box" id="workSearch" type="search" placeholder="ابحث عن عمل...">
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="image">صور</button>
+        <button class="filter-btn" data-filter="video">فيديو</button>
+        <button class="filter-btn" data-filter="audio">صوت</button>
+      </div>
+    </div>
+    <div class="category-grid" id="categoryGrid">
+      <article class="category-card" data-category="visual" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80" alt="الإنتاج المرئي">
+        <div class="category-overlay"><small>01 / VISUAL</small><h3>الإنتاج المرئي</h3><span>اكتشف الأعمال ←</span></div>
+      </article>
+      <article class="category-card" data-category="audio" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80" alt="الإنتاج الصوتي">
+        <div class="category-overlay"><small>02 / AUDIO</small><h3>الإنتاج الصوتي</h3><span>اكتشف الأعمال ←</span></div>
+      </article>
+      <article class="category-card" data-category="photography" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="التصوير والمونتاج">
+        <div class="category-overlay"><small>03 / PHOTO</small><h3>التصوير والمونتاج</h3><span>اكتشف الأعمال ←</span></div>
+      </article>
+      <article class="category-card" data-category="content" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80" alt="صناعة المحتوى">
+        <div class="category-overlay"><small>04 / CONTENT</small><h3>صناعة المحتوى</h3><span>اكتشف الأعمال ←</span></div>
+      </article>
+      <article class="category-card" data-category="identity" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=900&q=80" alt="الهوية البصرية">
+        <div class="category-overlay"><small>05 / IDENTITY</small><h3>الهوية البصرية</h3><span>اكتشف الأعمال ←</span></div>
+      </article>
+      <article class="category-card" data-category="creative" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="الأعمال الإبداعية">
+        <div class="category-overlay"><small>06 / CREATIVE</small><h3>الأعمال الإبداعية</h3><span>اكتشف الأعمال ←</span></div>
+      </article>
+    </div>
+    <div class="works-area" id="worksArea">
+      <div class="works-heading"><h3 id="worksTitle">الأعمال</h3><span class="gold" id="worksCount"></span></div>
+      <div class="works-grid" id="worksGrid"></div>
+    </div>
   </div>
- </div>
+</section>
+
+<section class="section featured" id="featured">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">اختيارات من عالمنا</span>
+      <h2>عمل يستحق <span class="gold">المشاهدة</span></h2>
+    </div>
+    <div class="featured-box reveal" id="featuredBox">
+      <div class="featured-media" id="featuredMedia">
+        <span class="gold">سماء الإبداع</span>
+      </div>
+      <div class="featured-copy">
+        <span class="eyebrow">عمل مختار</span>
+        <h3 id="featuredTitle">نحوّل الفكرة إلى تجربة</h3>
+        <p id="featuredDescription">اكتشف مجموعة من أعمالنا الإبداعية في الإنتاج المرئي والسمعي.</p>
+        <a class="gold-button" id="featuredLink" href="#portfolio">استكشف المعرض</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <span class="eyebrow">لنبدأ الحكاية</span>
+        <h2>لديك فكرة؟ <span class="gold">دعنا نصنعها.</span></h2>
+        <p>تواصل معنا، ودعنا نحول رؤيتك إلى عمل إبداعي مميز.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://wa.me/966501614634" target="_blank" rel="noopener">واتساب</a>
+        <a href="tel:+966501614634">اتصال</a>
+        <a href="https://www.instagram.com/sama_a2493/" target="_blank" rel="noopener">إنستغرام</a>
+        <a href="mailto:samaa1creative@gmail.com">البريد الإلكتروني</a>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer>
- <div class="container">
-  <strong>سماء الإبداع</strong>
-  <p>للإنتاج المرئي والسمعي</p>
-  <p>جميع الحقوق محفوظة © <span id="year"></span></p>
- </div>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> سماء الإبداع — جميع الحقوق محفوظة</span>
+    <a href="#home">العودة إلى الأعلى ↑</a>
+  </div>
 </footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" aria-hidden="true" hidden>
- <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق الصورة">×</button>
- <div class="lightbox-content">
-  <img class="lightbox-image" id="lightbox-image" src="" alt="">
-  <div class="lightbox-tools">
-   <button type="button" id="zoom-out" aria-label="تصغير">−</button>
-   <span class="lightbox-zoom-label" id="zoom-label">100%</span>
-   <button type="button" id="zoom-in" aria-label="تكبير">+</button>
-   <button type="button" id="zoom-reset" aria-label="إعادة الحجم">↺</button>
-  </div>
-  <p class="lightbox-caption" id="lightbox-caption"></p>
- </div>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+  <img id="lightboxImage" src="" alt="عرض الصورة">
 </div>
 
 <script>
- 'use strict';
+/* =========================================
+   سماء الإبداع — نظام معرض الأعمال
+   متوافق مع content/portfolio.json
+========================================= */
 
-document.getElementById('year').textContent=new Date().getFullYear();
-
-const categories=['الإنتاج المرئي','الإنتاج الصوتي','التصوير والمونتاج','صناعة المحتوى','الهوية البصرية','الأعمال الإبداعية'];
-let allWorks=[];
-
-const categoryHome=document.getElementById('category-home');
-const categoryDetail=document.getElementById('category-detail');
-const detailTitle=document.getElementById('detail-title');
-const detailContent=document.getElementById('detail-content');
-
-function normalizeCategory(value){
- const category=String(value||'').trim();
- return categories.includes(category)?category:'';
-}
-
-function mediaUrl(value){
- if(!value)return '';
- const url=String(value).trim();
- if(/^(https?:|data:|blob:)/i.test(url))return url;
- if(url.startsWith('/'))return url;
- return './'+url.replace(/^\.?\//,'');
-}
-
-/* عارض الصور والتكبير */
-const lightbox=document.getElementById('lightbox');
-const lightboxImage=document.getElementById('lightbox-image');
-const lightboxCaption=document.getElementById('lightbox-caption');
-const lightboxClose=document.getElementById('lightbox-close');
-const zoomLabel=document.getElementById('zoom-label');
-
-let lastFocusedElement=null;
-let imageZoom=1;
-
-function updateImageZoom(){
- imageZoom=Math.max(1,Math.min(3,imageZoom));
- lightboxImage.style.transform='scale('+imageZoom+')';
- zoomLabel.textContent=Math.round(imageZoom*100)+'%';
-}
-
-function openLightbox(image){
- if(!image||!image.src)return;
- lastFocusedElement=document.activeElement;
- imageZoom=1;
- lightboxImage.src=image.currentSrc||image.src;
- lightboxImage.alt=image.alt||'صورة من أعمال سماء الإبداع';
- lightboxCaption.textContent=image.dataset.title||'';
- updateImageZoom();
- lightbox.hidden=false;
- lightbox.setAttribute('aria-hidden','false');
- document.body.classList.add('lightbox-open');
- lightboxClose.focus();
-}
-
-function closeLightbox(){
- if(lightbox.hidden)return;
- lightbox.hidden=true;
- lightbox.setAttribute('aria-hidden','true');
- lightboxImage.src='';
- lightboxCaption.textContent='';
- document.body.classList.remove('lightbox-open');
- if(lastFocusedElement)lastFocusedElement.focus();
-}
-
-document.getElementById('zoom-in').addEventListener('click',()=>{
- imageZoom+=.25;
- updateImageZoom();
-});
-
-document.getElementById('zoom-out').addEventListener('click',()=>{
- imageZoom-=.25;
- updateImageZoom();
-});
-
-document.getElementById('zoom-reset').addEventListener('click',()=>{
- imageZoom=1;
- updateImageZoom();
-});
-
-lightboxClose.addEventListener('click',closeLightbox);
-
-lightbox.addEventListener('click',event=>{
- if(event.target===lightbox)closeLightbox();
-});
-
-document.addEventListener('keydown',event=>{
- if(event.key==='Escape')closeLightbox();
-
- if(!lightbox.hidden&&(event.key==='+'||event.key==='=')){
-  imageZoom+=.25;
-  updateImageZoom();
- }
-
- if(!lightbox.hidden&&event.key==='-'){
-  imageZoom-=.25;
-  updateImageZoom();
- }
-});
-
-/* مشغل الصوت */
-function formatTime(seconds){
- if(!Number.isFinite(seconds))return '0:00';
- const mins=Math.floor(seconds/60);
- const secs=Math.floor(seconds%60);
- return mins+':'+String(secs).padStart(2,'0');
-}
-
-function createAudioPlayer(url,title){
- const wrapper=document.createElement('div');
- wrapper.className='audio-player';
-
- const audio=document.createElement('audio');
- audio.className='audio-element';
- audio.src=url;
- audio.preload='metadata';
-
- const main=document.createElement('div');
- main.className='audio-main-controls';
-
- const playButton=document.createElement('button');
- playButton.type='button';
- playButton.className='audio-play';
- playButton.textContent='▶';
- playButton.setAttribute('aria-label','تشغيل الصوت');
-
- const timeline=document.createElement('div');
- timeline.className='audio-timeline';
-
- const progress=document.createElement('input');
- progress.type='range';
- progress.min='0';
- progress.max='100';
- progress.value='0';
- progress.step='.1';
- progress.setAttribute('aria-label','تقدم المقطع الصوتي');
-
- const timeRow=document.createElement('div');
- timeRow.className='audio-time-row';
-
- const currentTime=document.createElement('span');
- currentTime.textContent='0:00';
-
- const duration=document.createElement('span');
- duration.textContent='0:00';
-
- timeRow.append(currentTime,duration);
- timeline.append(progress,timeRow);
- main.append(playButton,timeline);
-
- const options=document.createElement('div');
- options.className='audio-options';
-
- const volumeBox=document.createElement('div');
- volumeBox.className='audio-volume';
-
- const muteButton=document.createElement('button');
- muteButton.type='button';
- muteButton.textContent='🔊';
- muteButton.style.cssText='border:0;background:none;color:inherit;cursor:pointer;font-size:18px;';
-
- const volume=document.createElement('input');
- volume.type='range';
- volume.min='0';
- volume.max='1';
- volume.step='.05';
- volume.value='1';
-
- volumeBox.append(muteButton,volume);
-
- const speedBox=document.createElement('label');
- speedBox.className='audio-speed';
- speedBox.textContent='السرعة';
-
- const speed=document.createElement('select');
-
- ['0.5','0.75','1','1.25','1.5','1.75','2'].forEach(value=>{
-  const option=document.createElement('option');
-  option.value=value;
-  option.textContent=value+'x';
-  if(value==='1')option.selected=true;
-  speed.append(option);
- });
-
- speedBox.append(speed);
-
- const download=document.createElement('a');
- download.className='audio-download';
- download.href=url;
- download.download=(title||'samaa-audio');
- download.textContent='⬇ تنزيل الصوت';
- download.target='_blank';
- download.rel='noopener';
-
- const status=document.createElement('div');
- status.className='audio-status';
- status.textContent='جاهز للتشغيل';
-
- options.append(volumeBox,speedBox,download);
- wrapper.append(audio,main,options,status);
-
- playButton.addEventListener('click',async()=>{
-  if(audio.paused){
-   document.querySelectorAll('audio').forEach(other=>{
-    if(other!==audio)other.pause();
-   });
-
-   try{
-    await audio.play();
-   }catch(error){
-    status.textContent='تعذر تشغيل الملف. تحقق من رابط الصوت.';
-   }
-  }else{
-   audio.pause();
+const categories = {
+  visual: {
+    title: "الإنتاج المرئي",
+    keys: ["الإنتاج المرئي","انتاج مرئي","مرئي","visual","video","videos"]
+  },
+  audio: {
+    title: "الإنتاج الصوتي",
+    keys: ["الإنتاج الصوتي","انتاج صوتي","صوتي","صوت","audio","sound"]
+  },
+  photography: {
+    title: "التصوير والمونتاج",
+    keys: ["التصوير والمونتاج","التصوير","مونتاج","photography","editing"]
+  },
+  content: {
+    title: "صناعة المحتوى",
+    keys: ["صناعة المحتوى","المحتوى","content"]
+  },
+  identity: {
+    title: "الهوية البصرية",
+    keys: ["الهوية البصرية","هوية بصرية","الهوية","identity","branding"]
+  },
+  creative: {
+    title: "الأعمال الإبداعية",
+    keys: ["الأعمال الإبداعية","اعمال ابداعية","إبداعية","creative"]
   }
- });
+};
 
- audio.addEventListener('play',()=>{
-  playButton.textContent='Ⅱ';
-  status.textContent='يعمل الآن';
- });
+let allWorks = [];
+let selectedCategory = null;
+let selectedFilter = "all";
+let searchTerm = "";
 
- audio.addEventListener('pause',()=>{
-  playButton.textContent='▶';
-  if(!audio.ended)status.textContent='متوقف مؤقتاً';
- });
+const $ = (id) => document.getElementById(id);
 
- audio.addEventListener('loadedmetadata',()=>{
-  duration.textContent=formatTime(audio.duration);
- });
+function normalizeText(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ");
+}
 
- audio.addEventListener('timeupdate',()=>{
-  currentTime.textContent=formatTime(audio.currentTime);
+function normalizeCategory(value) {
+  const category = normalizeText(value);
 
-  if(Number.isFinite(audio.duration)&&audio.duration>0){
-   progress.value=(audio.currentTime/audio.duration)*100;
+  for (const [key, item] of Object.entries(categories)) {
+    if (item.keys.some(name => normalizeText(name) === category)) {
+      return key;
+    }
   }
- });
 
- progress.addEventListener('input',()=>{
-  if(Number.isFinite(audio.duration)&&audio.duration>0){
-   audio.currentTime=(Number(progress.value)/100)*audio.duration;
+  return category;
+}
+
+function mediaUrl(value) {
+  if (!value) return "";
+  return String(value).trim();
+}
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function getWorkType(work) {
+  if (work.audio) return "audio";
+  if (work.video) return "video";
+  if (work.image) return "image";
+  return "other";
+}
+
+function workMatchesCategory(work, category) {
+  if (!category) return true;
+  return normalizeCategory(work.category) === category;
+}
+
+function workMatchesFilter(work) {
+  if (selectedFilter === "all") return true;
+  return getWorkType(work) === selectedFilter;
+}
+
+function workMatchesSearch(work) {
+  if (!searchTerm) return true;
+
+  const text = normalizeText(
+    (work.title || "") + " " +
+    (work.description || "") + " " +
+    (work.category || "")
+  );
+
+  return text.includes(normalizeText(searchTerm));
+}
+
+/* إنشاء بطاقة العمل */
+function createWorkCard(work, index) {
+  const title = escapeHTML(work.title || "عمل إبداعي");
+  const description = escapeHTML(work.description || "");
+  const image = mediaUrl(work.image);
+  const video = mediaUrl(work.video);
+  const audio = mediaUrl(work.audio);
+  const type = getWorkType(work);
+
+  let media = "";
+
+  if (type === "video") {
+    media = `
+      <video src="${escapeHTML(video)}"
+        controls playsinline preload="metadata"
+        poster="${escapeHTML(image)}"></video>`;
+  } else if (type === "audio") {
+    media = `
+      ${image ? `<img src="${escapeHTML(image)}" alt="${title}">` : ""}
+      <audio controls preload="none">
+        <source src="${escapeHTML(audio)}">
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>`;
+  } else if (image) {
+    media = `
+      <img class="work-image"
+        src="${escapeHTML(image)}"
+        alt="${title}" loading="lazy">`;
+  } else {
+    media = `<div class="empty-state">سماء الإبداع</div>`;
   }
- });
 
- volume.addEventListener('input',()=>{
-  audio.volume=Number(volume.value);
-  audio.muted=audio.volume===0;
-  muteButton.textContent=audio.muted?'🔇':'🔊';
- });
+  const typeLabel = {
+    image: "صورة",
+    video: "فيديو",
+    audio: "عمل صوتي",
+    other: "عمل إبداعي"
+  }[type];
 
- muteButton.addEventListener('click',()=>{
-  audio.muted=!audio.muted;
-  muteButton.textContent=audio.muted?'🔇':'🔊';
- });
-
- speed.addEventListener('change',()=>{
-  audio.playbackRate=Number(speed.value);
- });
-
- audio.addEventListener('ended',()=>{
-  playButton.textContent='▶';
-  status.textContent='انتهى المقطع';
-  progress.value=0;
- });
-
- audio.addEventListener('error',()=>{
-  status.textContent='تعذر تحميل الملف الصوتي.';
- });
-
- return wrapper;
+  return `
+    <article class="work-card">
+      <div class="work-media">${media}</div>
+      <div class="work-info">
+        <h4>${title}</h4>
+        <p>${description}</p>
+        <a class="work-link" href="./work.html?id=${index}">
+          عرض تفاصيل العمل ←
+        </a>
+        <div style="margin-top:10px;color:#d8ad62;font-size:11px">
+          ${typeLabel}
+        </div>
+      </div>
+    </article>
+  `;
 }
 
-/* بطاقات الأعمال */
-function createWorkDetailsLink(work){
- const workIndex=allWorks.indexOf(work);
- if(workIndex<0)return null;
+/* عرض أعمال القسم */
+function renderWorks() {
+  const filteredWorks = allWorks
+    .map((work, index) => ({ ...work, originalIndex: index }))
+    .filter(work => workMatchesCategory(work, selectedCategory))
+    .filter(workMatchesFilter)
+    .filter(workMatchesSearch);
 
- const link=document.createElement('a');
- link.className='work-details-link';
- link.href='./work.html?id='+workIndex;
- link.textContent='عرض تفاصيل العمل ←';
+  $("worksTitle").textContent =
+    selectedCategory && categories[selectedCategory]
+      ? categories[selectedCategory].title
+      : "جميع الأعمال";
 
- return link;
+  $("worksCount").textContent = `${filteredWorks.length} عمل`;
+
+  if (!filteredWorks.length) {
+    $("worksGrid").innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        لا توجد أعمال مطابقة حاليًا.
+      </div>`;
+    return;
+  }
+
+  $("worksGrid").innerHTML = filteredWorks.map(work =>
+    createWorkCard(work, work.originalIndex)
+  ).join("");
+
+  activateImageLightbox();
 }
 
-function createWorkCard(work,type){
- const card=document.createElement('article');
- card.className='work-card';
-
- const info=document.createElement('div');
- info.className='work-info';
-
- const title=document.createElement('h4');
- title.textContent=work.title||'عمل إبداعي';
- info.appendChild(title);
-
- if(work.description){
-  const description=document.createElement('p');
-  description.textContent=work.description;
-  info.appendChild(description);
- }
-
- if(type==='image'&&work.image){
-  const imageButton=document.createElement('button');
-  imageButton.type='button';
-  imageButton.className='image-viewer';
-
-  const image=document.createElement('img');
-  image.src=mediaUrl(work.image);
-  image.alt=work.title||'صورة من أعمال سماء الإبداع';
-  image.dataset.title=work.title||'';
-  image.loading='lazy';
-
-  imageButton.appendChild(image);
-  imageButton.addEventListener('click',()=>openLightbox(image));
-  card.appendChild(imageButton);
- }
-
- if(type==='video'&&work.video){
-  const video=document.createElement('video');
-  video.src=mediaUrl(work.video);
-  video.controls=true;
-  video.playsInline=true;
-  video.preload='metadata';
-  card.appendChild(video);
- }
-
- if(type==='audio'&&work.audio){
-  info.appendChild(createAudioPlayer(mediaUrl(work.audio),work.title));
- }
-
- const detailsLink=createWorkDetailsLink(work);
- if(detailsLink)info.appendChild(detailsLink);
-
- card.appendChild(info);
- return card;
-}
-
-function addGroup(title,works,type){
- if(!works.length)return;
-
- const group=document.createElement('div');
- group.className='media-group';
-
- const heading=document.createElement('h3');
- heading.textContent=title;
- group.appendChild(heading);
-
- const grid=document.createElement('div');
- grid.className='works-grid';
-
- works.forEach(work=>{
-  grid.appendChild(createWorkCard(work,type));
- });
-
- group.appendChild(grid);
- detailContent.appendChild(group);
-}
-
-function scrollToPortfolio(){
- const section=document.getElementById('portfolio');
- const header=document.querySelector('header');
- const offset=header?header.offsetHeight:0;
- const top=section.getBoundingClientRect().top+window.pageYOffset-offset-12;
-
- window.scrollTo({
-  top:Math.max(0,top),
-  behavior:'smooth'
- });
-}
-
-let activeCategory='';
-let activeMediaFilter='all';
-
-const gallerySearch=document.getElementById('gallery-search');
-const galleryCount=document.getElementById('gallery-count');
-
-function renderCategoryWorks(){
- detailContent.innerHTML='';
-
- const query=(gallerySearch.value||'').trim().toLocaleLowerCase('ar');
-
- const categoryWorks=allWorks.filter(work=>
-  normalizeCategory(work.category)===activeCategory
- );
-
- const matches=categoryWorks.filter(work=>{
-  const searchable=[
-   work.title,
-   work.description,
-   work.category
-  ].filter(Boolean).join(' ').toLocaleLowerCase('ar');
-
-  return !query||searchable.includes(query);
- });
-
- const groups=[
-  {key:'image',title:'الصور والأعمال الفوتوغرافية',label:'image'},
-  {key:'video',title:'الأعمال المرئية والفيديو',label:'video'},
-  {key:'audio',title:'الإنتاجات والمقاطع الصوتية',label:'audio'}
- ];
-
- let visibleCount=0;
-
- groups.forEach(group=>{
-  if(activeMediaFilter!=='all'&&activeMediaFilter!==group.key)return;
-
-  const selected=matches.filter(work=>Boolean(work[group.key]));
-  visibleCount+=selected.length;
-
-  addGroup(group.title,selected,group.label);
- });
-
- const total=categoryWorks.reduce((sum,work)=>{
-  return sum+(activeMediaFilter==='all'
-   ?Number(Boolean(work.image))+Number(Boolean(work.video))+Number(Boolean(work.audio))
-   :Number(Boolean(work[activeMediaFilter])));
- },0);
-
- galleryCount.textContent='يعرض '+visibleCount+' من '+total+' عنصر إعلامي';
-
- if(!visibleCount){
-  const message=document.createElement('div');
-  message.className='empty-message';
-  message.textContent=query
-   ?'لا توجد نتائج تطابق عبارة البحث. جرّب كلمة أخرى.'
-   :'لا توجد أعمال من هذا النوع في هذا القسم حالياً.';
-
-  detailContent.appendChild(message);
- }
-}
-
-function setMediaFilter(filter){
- activeMediaFilter=filter;
-
- document.querySelectorAll('[data-media-filter]').forEach(button=>{
-  const active=button.dataset.mediaFilter===filter;
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
-
- renderCategoryWorks();
-}
-
-function openCategory(category){
- const selected=normalizeCategory(category);
- if(!selected)return;
-
- activeCategory=selected;
- activeMediaFilter='all';
- gallerySearch.value='';
-
- document.querySelectorAll('[data-media-filter]').forEach(button=>{
-  const active=button.dataset.mediaFilter==='all';
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
-
- categoryHome.hidden=true;
- categoryDetail.hidden=false;
- detailTitle.textContent=selected;
-
- renderCategoryWorks();
- requestAnimationFrame(scrollToPortfolio);
-}
-
-gallerySearch.addEventListener('input',renderCategoryWorks);
-
-document.querySelector('.gallery-filters').addEventListener('click',event=>{
- const button=event.target.closest('[data-media-filter]');
- if(button)setMediaFilter(button.dataset.mediaFilter);
-});
-
-document.querySelector('.category-grid').addEventListener('click',event=>{
- const button=event.target.closest('.category-card');
- if(!button)return;
-
- event.preventDefault();
- openCategory(button.dataset.category);
-});
-
-document.getElementById('back-button').addEventListener('click',event=>{
- event.preventDefault();
- categoryDetail.hidden=true;
- categoryHome.hidden=false;
- requestAnimationFrame(scrollToPortfolio);
-});
-
-/* قسم اختيارات من عالمنا */
-function renderFeaturedWork(){
- const container=document.getElementById('featured-content');
- if(!container)return;
-
- container.innerHTML='';
-
- if(!allWorks.length){
-  const empty=document.createElement('div');
-  empty.className='featured-empty';
-  empty.textContent='ستظهر أعمالنا المميزة هنا عند نشر الأعمال من لوحة التحكم.';
-  container.appendChild(empty);
-  return;
- }
-
- /* اختيار أول عمل منشور يحتوي على صورة أو فيديو أو صوت */
- const featuredIndex=allWorks.findIndex(work=>
-  work&&(work.image||work.video||work.audio)
- );
-
- if(featuredIndex<0){
-  const empty=document.createElement('div');
-  empty.className='featured-empty';
-  empty.textContent='لا توجد أعمال منشورة للعرض حالياً.';
-  container.appendChild(empty);
-  return;
- }
-
- const work=allWorks[featuredIndex];
-
- const card=document.createElement('article');
- card.className='featured-card';
-
- const visual=document.createElement('div');
- visual.className='featured-visual';
-
- const badge=document.createElement('span');
- badge.className='featured-badge';
- badge.textContent='✦ عمل مختار';
-
- visual.appendChild(badge);
-
- if(work.image){
-  const image=document.createElement('img');
-  image.src=mediaUrl(work.image);
-  image.alt=work.title||'عمل مميز من سماء الإبداع';
-  image.loading='lazy';
-  visual.appendChild(image);
- }else if(work.video){
-  const video=document.createElement('video');
-  video.src=mediaUrl(work.video);
-  video.muted=true;
-  video.loop=true;
-  video.autoplay=true;
-  video.playsInline=true;
-  video.preload='metadata';
-  visual.appendChild(video);
- }else{
-  const audioVisual=document.createElement('div');
-  audioVisual.style.cssText='height:100%;min-height:390px;display:grid;place-items:center;background:radial-gradient(circle,rgba(214,173,98,.2),transparent 65%);color:#ffedbd;font-size:100px;';
-  audioVisual.textContent='♫';
-  visual.appendChild(audioVisual);
- }
-
- const copy=document.createElement('div');
- copy.className='featured-copy';
-
- const label=document.createElement('small');
- label.textContent='SAMAA CREATIVE • FEATURED WORK';
-
- const title=document.createElement('h3');
- title.textContent=work.title||'عمل إبداعي';
-
- const description=document.createElement('p');
- description.textContent=work.description||'اكتشف أحد أعمال سماء الإبداع وتعرّف على تفاصيله.';
-
- const link=document.createElement('a');
- link.className='btn';
- link.href='./work.html?id='+featuredIndex;
- link.textContent='اكتشف تفاصيل العمل ←';
-
- copy.append(label,title,description,link);
- card.append(visual,copy);
- container.appendChild(card);
-}
-
-/* تحميل الأعمال من ملف JSON دون المساس بلوحة التحكم */
-async function loadPortfolio(){
- try{
-  const response=await fetch('./content/portfolio.json?updated='+Date.now(),{
-   cache:'no-store'
+/* اختيار القسم */
+function selectCategory(category) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.classList.toggle(
+      "active",
+      card.dataset.category === category
+    );
   });
 
-  if(!response.ok)throw new Error('تعذر تحميل ملف الأعمال');
+  $("worksArea").classList.add("show");
+  renderWorks();
 
-  const data=await response.json();
-  allWorks=Array.isArray(data.works)?data.works:[];
-
-  /* تحديث قسم الأعمال المميزة بعد تحميل البيانات */
-  renderFeaturedWork();
-
-  /* تحديث القسم المفتوح إذا كانت البيانات قد حُمّلت */
-  if(activeCategory)renderCategoryWorks();
-
- }catch(error){
-  console.error('Portfolio loading error:',error);
-  allWorks=[];
-  renderFeaturedWork();
- }
-}
-
-/* ظهور العناصر عند التمرير */
-function initializeReveal(){
- const elements=document.querySelectorAll('.reveal');
-
- if(!('IntersectionObserver'in window)){
-  elements.forEach(element=>element.classList.add('visible'));
-  return;
- }
-
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add('visible');
-    observer.unobserve(entry.target);
-   }
+  $("worksArea").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
   });
- },{threshold:.12});
-
- elements.forEach(element=>observer.observe(element));
 }
 
+/* أزرار الأقسام */
+document.querySelectorAll(".category-card").forEach(card => {
+  const activate = () => selectCategory(card.dataset.category);
+
+  card.addEventListener("click", activate);
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      activate();
+    }
+  });
+});
+
+/* فلاتر الصور والفيديو والصوت */
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedFilter = button.dataset.filter;
+
+    document.querySelectorAll(".filter-btn").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    if (!$("worksArea").classList.contains("show")) {
+      selectedCategory = null;
+      $("worksArea").classList.add("show");
+    }
+
+    renderWorks();
+  });
+});
+
+/* البحث */
+$("workSearch").addEventListener("input", event => {
+  searchTerm = event.target.value;
+
+  if (!$("worksArea").classList.contains("show")) {
+    selectedCategory = null;
+    $("worksArea").classList.add("show");
+  }
+
+  renderWorks();
+});
+
+/* العمل المميز */
+function renderFeaturedWork() {
+  const work = allWorks.find(item =>
+    item && (item.image || item.video || item.audio)
+  );
+
+  if (!work) return;
+
+  $("featuredTitle").textContent = work.title || "عمل من أعمالنا";
+  $("featuredDescription").textContent =
+    work.description || "اكتشف هذا العمل من أعمال سماء الإبداع.";
+
+  const media = $("featuredMedia");
+
+  if (work.video) {
+    media.innerHTML = `
+      <video src="${escapeHTML(mediaUrl(work.video))}"
+        controls playsinline preload="metadata"
+        ${work.image ? `poster="${escapeHTML(mediaUrl(work.image))}"` : ""}>
+      </video>`;
+  } else if (work.image) {
+    media.innerHTML = `
+      <img src="${escapeHTML(mediaUrl(work.image))}"
+        alt="${escapeHTML(work.title || "عمل مميز")}">`;
+  } else if (work.audio) {
+    media.innerHTML = `
+      <div style="width:85%;text-align:center">
+        <div style="font-size:45px;color:#d8ad62;margin-bottom:20px">♫</div>
+        <audio controls preload="none" style="width:100%">
+          <source src="${escapeHTML(mediaUrl(work.audio))}">
+        </audio>
+      </div>`;
+  }
+
+  const index = allWorks.indexOf(work);
+  $("featuredLink").href = `./work.html?id=${index}`;
+}
+
+/* تحميل بيانات الأعمال */
+async function loadPortfolio() {
+  try {
+    const response = await fetch(
+      "./content/portfolio.json?updated=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("تعذر تحميل ملف الأعمال");
+    }
+
+    const data = await response.json();
+
+    allWorks = Array.isArray(data)
+      ? data
+      : Array.isArray(data.works)
+        ? data.works
+        : [];
+
+    renderFeaturedWork();
+
+    if ($("worksArea").classList.contains("show")) {
+      renderWorks();
+    }
+
+    console.log("تم تحميل الأعمال:", allWorks.length);
+
+  } catch (error) {
+    console.error("Portfolio error:", error);
+
+    $("worksGrid").innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        تعذر تحميل الأعمال حاليًا. يرجى المحاولة لاحقًا.
+      </div>`;
+  }
+}
+
+/* تكبير الصور */
+function activateImageLightbox() {
+  document.querySelectorAll(".work-image").forEach(image => {
+    image.style.cursor = "zoom-in";
+
+    image.onclick = () => {
+      $("lightboxImage").src = image.src;
+      $("lightbox").classList.add("show");
+    };
+  });
+}
+
+function closeLightbox() {
+  $("lightbox").classList.remove("show");
+  $("lightboxImage").src = "";
+}
+
+$("lightboxClose").addEventListener("click", closeLightbox);
+
+$("lightbox").addEventListener("click", event => {
+  if (event.target === $("lightbox")) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
+});
+
+/* قائمة الجوال */
+$("menuToggle").addEventListener("click", () => {
+  $("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("navLinks").classList.remove("open");
+  });
+});
+
+/* ظهور العناصر أثناء التمرير */
+function initializeReveal() {
+  const elements = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(element => element.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  elements.forEach(element => observer.observe(element));
+}
+
+/* السنة الحالية */
+$("year").textContent = new Date().getFullYear();
+
+/* تشغيل الموقع */
 initializeReveal();
 loadPortfolio();
 </script>
