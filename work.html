@@ -227,19 +227,21 @@ async function loadWork() {
       addMedia(content, 'audio', work.audio, title.textContent);
     }
 
-    if (work.description) {
-      const description = document.createElement('section');
-      description.className = 'description';
+    // إظهار قسم عن هذا العمل حتى لو لم يكن الوصف مسجلاً
+    const description = document.createElement('section');
+    description.className = 'description';
 
-      const heading = document.createElement('h2');
-      heading.textContent = 'عن هذا العمل';
+    const heading = document.createElement('h2');
+    heading.textContent = 'عن هذا العمل';
 
-      const paragraph = document.createElement('p');
-      paragraph.textContent = work.description;
+    const paragraph = document.createElement('p');
+    paragraph.textContent =
+      work.description && String(work.description).trim()
+        ? work.description
+        : 'لا يتوفر وصف لهذا العمل حالياً.';
 
-      description.append(heading, paragraph);
-      content.appendChild(description);
-    }
+    description.append(heading, paragraph);
+    content.appendChild(description);
 
     if (!work.image && !work.video && !work.audio) {
       const message = document.createElement('div');
