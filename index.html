@@ -23,11 +23,7 @@
   --border:rgba(214,173,98,.35);
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+* { box-sizing:border-box; margin:0; padding:0; }
 
 html { scroll-behavior:smooth; }
 
@@ -40,17 +36,10 @@ body {
 
 body.lightbox-open { overflow:hidden; }
 
-a {
-  text-decoration:none;
-  color:inherit;
-}
+a { text-decoration:none; color:inherit; }
+button,input,select { font-family:inherit; }
 
-button { font-family:inherit; }
-
-.container {
-  width:min(1160px,92%);
-  margin:auto;
-}
+.container { width:min(1160px,92%); margin:auto; }
 
 header {
   position:sticky;
@@ -83,7 +72,6 @@ header {
   width:62px;
   height:62px;
   object-fit:contain;
-  display:block;
 }
 
 .logo small {
@@ -101,12 +89,7 @@ nav {
   gap:20px;
 }
 
-nav a {
-  font-size:13px;
-  color:#e8dfd0;
-  transition:.3s;
-}
-
+nav a { font-size:13px; color:#e8dfd0; transition:.3s; }
 nav a:hover { color:var(--gold); }
 
 .hero {
@@ -123,10 +106,7 @@ nav a:hover { color:var(--gold); }
   border-bottom:1px solid var(--border);
 }
 
-.hero-content {
-  width:100%;
-  padding:100px 15px;
-}
+.hero-content { width:100%; padding:100px 15px; }
 
 .eyebrow {
   color:var(--gold);
@@ -150,10 +130,7 @@ nav a:hover { color:var(--gold); }
   margin-bottom:14px;
 }
 
-.hero p {
-  color:#f3eadc;
-  font-size:clamp(14px,2vw,19px);
-}
+.hero p { color:#f3eadc; font-size:clamp(14px,2vw,19px); }
 
 .hero-actions {
   margin-top:30px;
@@ -181,17 +158,11 @@ nav a:hover { color:var(--gold); }
   transform:translateY(-3px);
 }
 
-.btn-outline {
-  background:transparent;
-  color:var(--gold);
-}
+.btn-outline { background:transparent; color:var(--gold); }
 
 section { padding:85px 0; }
 
-.section-title {
-  text-align:center;
-  margin-bottom:42px;
-}
+.section-title { text-align:center; margin-bottom:42px; }
 
 .section-title small {
   color:var(--gold);
@@ -205,10 +176,7 @@ section { padding:85px 0; }
   margin:7px 0;
 }
 
-.section-title p {
-  color:var(--muted);
-  font-size:14px;
-}
+.section-title p { color:var(--muted); font-size:14px; }
 
 .about-grid {
   display:grid;
@@ -221,20 +189,11 @@ section { padding:85px 0; }
   min-height:350px;
   border:1px solid var(--gold);
   border-radius:12px;
-  background:
-    url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85') center/cover;
+  background:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85') center/cover;
 }
 
-.about-text h3 {
-  color:var(--gold);
-  font-size:28px;
-  margin:12px 0;
-}
-
-.about-text p {
-  color:var(--muted);
-  margin-bottom:14px;
-}
+.about-text h3 { color:var(--gold); font-size:28px; margin:12px 0; }
+.about-text p { color:var(--muted); margin-bottom:14px; }
 
 .services {
   background:linear-gradient(180deg,#100c08,#080604);
@@ -256,31 +215,13 @@ section { padding:85px 0; }
   transition:.3s;
 }
 
-.service-card:hover {
-  border-color:var(--gold);
-  transform:translateY(-5px);
-}
-
-.service-icon {
-  color:var(--gold);
-  font-size:34px;
-}
-
-.service-card h3 {
-  color:var(--light-gold);
-  font-size:19px;
-  margin:8px 0;
-}
-
-.service-card p {
-  color:var(--muted);
-  font-size:13px;
-}
+.service-card:hover { border-color:var(--gold); transform:translateY(-5px); }
+.service-icon { color:var(--gold); font-size:34px; }
+.service-card h3 { color:var(--light-gold); font-size:19px; margin:8px 0; }
+.service-card p { color:var(--muted); font-size:13px; }
 
 .portfolio {
-  background:
-    radial-gradient(ellipse at top,rgba(105,65,20,.13),transparent 55%),
-    var(--black);
+  background:radial-gradient(ellipse at top,rgba(105,65,20,.13),transparent 55%),var(--black);
 }
 
 .category-grid {
@@ -333,30 +274,11 @@ section { padding:85px 0; }
   box-shadow:0 15px 35px rgba(214,173,98,.13);
 }
 
-.category-card:hover::before {
-  transform:scale(1.08);
-}
-
+.category-card:hover::before { transform:scale(1.08); }
 .category-card-content { width:100%; }
-
-.category-icon {
-  display:block;
-  color:var(--gold);
-  font-size:30px;
-}
-
-.category-card strong {
-  display:block;
-  font-size:20px;
-  color:var(--light-gold);
-}
-
-.category-card small {
-  display:block;
-  color:#eee2ce;
-  font-size:12px;
-  margin-top:3px;
-}
+.category-icon { display:block; color:var(--gold); font-size:30px; }
+.category-card strong { display:block; font-size:20px; color:var(--light-gold); }
+.category-card small { display:block; color:#eee2ce; font-size:12px; margin-top:3px; }
 
 .category-arrow {
   display:inline-block;
@@ -369,21 +291,10 @@ section { padding:85px 0; }
   margin-top:12px;
 }
 
-#category-detail {
-  display:none;
-  min-height:320px;
-}
+#category-detail { display:none; min-height:320px; }
 
-.detail-heading {
-  text-align:center;
-  margin:15px 0 35px;
-}
-
-.detail-heading h2 {
-  color:var(--light-gold);
-  font-size:clamp(27px,5vw,40px);
-}
-
+.detail-heading { text-align:center; margin:15px 0 35px; }
+.detail-heading h2 { color:var(--light-gold); font-size:clamp(27px,5vw,40px); }
 .back-button { margin-bottom:15px; }
 
 .media-group { margin:35px 0; }
@@ -437,10 +348,6 @@ section { padding:85px 0; }
   transition:transform .4s;
 }
 
-.image-viewer:hover img {
-  transform:scale(1.035);
-}
-
 .work-card video {
   width:100%;
   aspect-ratio:16 / 10;
@@ -450,38 +357,115 @@ section { padding:85px 0; }
 }
 
 .work-info { padding:17px; }
+.work-info h4 { color:var(--light-gold); font-size:17px; line-height:1.7; }
+.work-info p { color:var(--muted); font-size:13px; margin-top:6px; overflow-wrap:anywhere; }
 
-.work-info h4 {
-  color:var(--light-gold);
-  font-size:17px;
-  line-height:1.7;
+/* مشغل الصوت المخصص */
+
+.audio-player {
+  margin-top:16px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(0,0,0,.35);
+  direction:rtl;
 }
 
-.work-info p {
+.audio-element { display:none; }
+
+.audio-main-controls {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.audio-play {
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,#f5d58c,#bd8b3d);
+  color:#171008;
+  font-size:20px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.audio-timeline { flex:1; min-width:0; }
+
+.audio-time-row {
+  display:flex;
+  justify-content:space-between;
   color:var(--muted);
-  font-size:13px;
-  margin-top:6px;
-  overflow-wrap:anywhere;
+  font-size:11px;
+  direction:ltr;
 }
 
-.work-card audio {
-  display:block;
+.audio-player input[type="range"] {
   width:100%;
-  margin-top:15px;
   accent-color:var(--gold);
-  border-radius:30px;
+  cursor:pointer;
+  min-height:25px;
 }
 
-.empty-message {
-  padding:35px 15px;
-  text-align:center;
-  border:1px dashed var(--border);
-  border-radius:10px;
+.audio-options {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+
+.audio-volume {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex:1 1 145px;
+  color:var(--gold);
+  font-size:17px;
+}
+
+.audio-volume input { min-width:65px; }
+
+.audio-speed {
+  display:flex;
+  align-items:center;
+  gap:6px;
   color:var(--muted);
-  background:var(--panel);
+  font-size:12px;
 }
 
-/* نافذة تكبير الصور */
+.audio-speed select {
+  color:var(--light-gold);
+  background:#171008;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:5px;
+  outline:none;
+}
+
+.audio-download {
+  display:inline-block;
+  color:#171008;
+  background:linear-gradient(135deg,#f5d58c,#bd8b3d);
+  border-radius:20px;
+  padding:5px 13px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.audio-download:hover { opacity:.85; }
+
+.audio-status {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* نافذة الصور المكبرة */
 
 .lightbox {
   position:fixed;
@@ -490,21 +474,26 @@ section { padding:85px 0; }
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:25px;
-  background:rgba(0,0,0,.94);
+  padding:20px;
+  background:rgba(0,0,0,.96);
   backdrop-filter:blur(9px);
+  touch-action:pan-y;
 }
 
 .lightbox[hidden] { display:none; }
 
 .lightbox-content {
   position:relative;
-  width:min(100%,1050px);
-  max-height:90vh;
+  width:100%;
+  height:100%;
+  max-width:1100px;
+  max-height:95vh;
   display:flex;
   flex-direction:column;
   align-items:center;
+  justify-content:center;
   gap:12px;
+  overflow:hidden;
 }
 
 .lightbox-image {
@@ -517,6 +506,11 @@ section { padding:85px 0; }
   border:1px solid var(--gold);
   border-radius:10px;
   box-shadow:0 0 35px rgba(214,173,98,.15);
+  transform:scale(1);
+  transform-origin:center center;
+  transition:transform .15s ease;
+  user-select:none;
+  -webkit-user-drag:none;
 }
 
 .lightbox-caption {
@@ -527,8 +521,8 @@ section { padding:85px 0; }
 
 .lightbox-close {
   position:fixed;
-  top:18px;
-  left:20px;
+  top:15px;
+  left:18px;
   width:45px;
   height:45px;
   border:1px solid var(--gold);
@@ -538,12 +532,42 @@ section { padding:85px 0; }
   font-size:27px;
   cursor:pointer;
   line-height:1;
-  z-index:1001;
+  z-index:1002;
 }
 
-.lightbox-close:hover {
+.lightbox-tools {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  direction:ltr;
+  padding:8px 13px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:rgba(23,16,8,.95);
+}
+
+.lightbox-tools button {
+  min-width:38px;
+  height:36px;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  background:transparent;
+  color:var(--light-gold);
+  font-size:19px;
+  cursor:pointer;
+}
+
+.lightbox-tools button:hover {
   background:var(--gold);
   color:#171008;
+}
+
+.lightbox-zoom-label {
+  color:var(--light-gold);
+  font-size:12px;
+  min-width:48px;
+  text-align:center;
 }
 
 .contact {
@@ -554,15 +578,8 @@ section { padding:85px 0; }
   border-top:1px solid var(--border);
 }
 
-.contact h2 {
-  color:var(--light-gold);
-  font-size:clamp(28px,4vw,42px);
-}
-
-.contact p {
-  color:var(--muted);
-  margin:12px 0 25px;
-}
+.contact h2 { color:var(--light-gold); font-size:clamp(28px,4vw,42px); }
+.contact p { color:var(--muted); margin:12px 0 25px; }
 
 .contact-buttons {
   display:flex;
@@ -573,20 +590,9 @@ section { padding:85px 0; }
   margin-top:30px;
 }
 
-.contact-buttons .btn {
-  min-width:210px;
-  font-size:14px;
-}
-
-.contact-buttons .btn-outline {
-  background:transparent;
-  color:var(--gold);
-}
-
-.contact-buttons .btn-outline:hover {
-  background:var(--gold);
-  color:#171008;
-}
+.contact-buttons .btn { min-width:210px; font-size:14px; }
+.contact-buttons .btn-outline { background:transparent; color:var(--gold); }
+.contact-buttons .btn-outline:hover { background:var(--gold); color:#171008; }
 
 footer {
   text-align:center;
@@ -601,65 +607,33 @@ footer strong { color:var(--gold); }
 
 [hidden] { display:none !important; }
 
-button:focus-visible,
-a:focus-visible {
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   outline:2px solid var(--light-gold);
   outline-offset:4px;
 }
 
 @media(max-width:750px) {
-  .nav {
-    padding:12px 0;
-    flex-direction:column;
-  }
-
-  nav {
-    justify-content:center;
-    gap:9px 16px;
-  }
-
+  .nav { padding:12px 0; flex-direction:column; }
+  nav { justify-content:center; gap:9px 16px; }
   nav a { font-size:12px; }
-
   .hero { min-height:510px; }
-
-  .about-grid,
-  .service-grid,
-  .category-grid,
-  .works-grid {
-    grid-template-columns:1fr;
-  }
-
+  .about-grid,.service-grid,.category-grid,.works-grid { grid-template-columns:1fr; }
   .about-image { min-height:250px; }
-
   .category-card { min-height:205px; }
-
-  .contact-buttons {
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .contact-buttons .btn {
-    width:100%;
-  }
-
-  .lightbox { padding:12px; }
-
-  .lightbox-image { max-height:75vh; }
-
-  .lightbox-close {
-    top:10px;
-    left:10px;
-  }
-
+  .contact-buttons { flex-direction:column; align-items:stretch; }
+  .contact-buttons .btn { width:100%; }
+  .lightbox { padding:10px; }
+  .lightbox-image { max-width:95vw; max-height:70vh; }
+  .lightbox-close { top:8px; left:8px; }
+  .audio-options { gap:10px; }
+  .audio-volume { flex-basis:100%; }
+  .audio-speed { flex:1; }
+  .audio-download { text-align:center; }
   section { padding:65px 0; }
 }
 
 @media(min-width:751px) and (max-width:1000px) {
-  .category-grid,
-  .works-grid,
-  .service-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
+  .category-grid,.works-grid,.service-grid { grid-template-columns:repeat(2,1fr); }
 }
 </style>
 </head>
@@ -669,15 +643,9 @@ a:focus-visible {
 <header>
   <div class="container nav">
     <a class="logo" href="#home">
-      <img
-        src="./uploads/file_00000000af4c8211937ba913e0a49246.png"
-        alt="شعار سماء الإبداع">
-      <span>
-        سماء الإبداع
-        <small>CREATIVE SKY</small>
-      </span>
+      <img src="./uploads/file_00000000af4c8211937ba913e0a49246.png" alt="شعار سماء الإبداع">
+      <span>سماء الإبداع<small>CREATIVE SKY</small></span>
     </a>
-
     <nav>
       <a href="#home">الرئيسية</a>
       <a href="#about">من نحن</a>
@@ -697,7 +665,6 @@ a:focus-visible {
     <h1>سماء الإبداع</h1>
     <h2>للإنتاج المرئي والسمعي</h2>
     <p>نصنع الإبداع ونروي القصص بالصورة والصوت</p>
-
     <div class="hero-actions">
       <a class="btn" href="#portfolio">استعرض أعمالنا</a>
       <a class="btn btn-outline" href="#contact">تواصل معنا</a>
@@ -708,22 +675,12 @@ a:focus-visible {
 <section id="about">
   <div class="container about-grid">
     <div class="about-image"></div>
-
     <div class="about-text">
       <div class="eyebrow">WHO WE ARE</div>
       <h3>رؤية إبداعية بلا حدود</h3>
-      <p>
-        سماء الإبداع للإنتاج المرئي والسمعي، مساحة تجمع الفن
-        والتقنية لصناعة محتوى مميز يترك أثراً.
-      </p>
-      <p>
-        نؤمن بأن كل فكرة تستحق أن تُروى بأسلوب استثنائي،
-        وأن الإبداع يبدأ من رؤية مختلفة.
-      </p>
-      <p>
-        نعمل على تقديم تجارب مرئية وسمعية تجمع بين الجودة
-        والابتكار والهوية البصرية الراقية.
-      </p>
+      <p>سماء الإبداع للإنتاج المرئي والسمعي، مساحة تجمع الفن والتقنية لصناعة محتوى مميز يترك أثراً.</p>
+      <p>نؤمن بأن كل فكرة تستحق أن تُروى بأسلوب استثنائي، وأن الإبداع يبدأ من رؤية مختلفة.</p>
+      <p>نعمل على تقديم تجارب مرئية وسمعية تجمع بين الجودة والابتكار والهوية البصرية الراقية.</p>
     </div>
   </div>
 </section>
@@ -735,50 +692,19 @@ a:focus-visible {
       <h2>خدماتنا الإبداعية</h2>
       <p>نحوّل الأفكار إلى تجارب مرئية وسمعية متكاملة.</p>
     </div>
-
     <div class="service-grid">
-      <article class="service-card">
-        <div class="service-icon">✦</div>
-        <h3>الإنتاج المرئي</h3>
-        <p>إنتاج الفيديو والأعمال المرئية بأسلوب سينمائي.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">♫</div>
-        <h3>الإنتاج الصوتي</h3>
-        <p>تسجيل ومعالجة وإنتاج المحتوى الصوتي.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">◈</div>
-        <h3>التصوير والمونتاج</h3>
-        <p>تصوير احترافي ومونتاج يحوّل اللحظات إلى قصص.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">✧</div>
-        <h3>صناعة المحتوى</h3>
-        <p>إعداد وصناعة محتوى رقمي مبتكر.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">◎</div>
-        <h3>الهوية البصرية</h3>
-        <p>تصميم الهويات والعناصر البصرية للمشاريع.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">❖</div>
-        <h3>الأعمال الإبداعية</h3>
-        <p>حلول وأعمال فنية وإبداعية متنوعة.</p>
-      </article>
+      <article class="service-card"><div class="service-icon">✦</div><h3>الإنتاج المرئي</h3><p>إنتاج الفيديو والأعمال المرئية بأسلوب سينمائي.</p></article>
+      <article class="service-card"><div class="service-icon">♫</div><h3>الإنتاج الصوتي</h3><p>تسجيل ومعالجة وإنتاج المحتوى الصوتي.</p></article>
+      <article class="service-card"><div class="service-icon">◈</div><h3>التصوير والمونتاج</h3><p>تصوير احترافي ومونتاج يحوّل اللحظات إلى قصص.</p></article>
+      <article class="service-card"><div class="service-icon">✧</div><h3>صناعة المحتوى</h3><p>إعداد وصناعة محتوى رقمي مبتكر.</p></article>
+      <article class="service-card"><div class="service-icon">◎</div><h3>الهوية البصرية</h3><p>تصميم الهويات والعناصر البصرية للمشاريع.</p></article>
+      <article class="service-card"><div class="service-icon">❖</div><h3>الأعمال الإبداعية</h3><p>حلول وأعمال فنية وإبداعية متنوعة.</p></article>
     </div>
   </div>
 </section>
 
 <section class="portfolio" id="portfolio">
   <div class="container">
-
     <div id="category-home">
       <div class="section-title">
         <small>OUR PORTFOLIO</small>
@@ -787,90 +713,24 @@ a:focus-visible {
       </div>
 
       <div class="category-grid">
-
-        <button type="button" class="category-card"
-          data-category="الإنتاج المرئي"
-          style="--cover:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85')">
-          <span class="category-card-content">
-            <span class="category-icon">✦</span>
-            <strong>الإنتاج المرئي</strong>
-            <small>أعمال مرئية وقصص سينمائية</small>
-            <span class="category-arrow">استعرض الأعمال ←</span>
-          </span>
-        </button>
-
-        <button type="button" class="category-card"
-          data-category="الإنتاج الصوتي"
-          style="--cover:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85')">
-          <span class="category-card-content">
-            <span class="category-icon">♫</span>
-            <strong>الإنتاج الصوتي</strong>
-            <small>أصوات تلامس القلوب</small>
-            <span class="category-arrow">استمع إلى الأعمال ←</span>
-          </span>
-        </button>
-
-        <button type="button" class="category-card"
-          data-category="التصوير والمونتاج"
-          style="--cover:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85')">
-          <span class="category-card-content">
-            <span class="category-icon">◈</span>
-            <strong>التصوير والمونتاج</strong>
-            <small>لقطات تصنع الفرق</small>
-            <span class="category-arrow">استعرض الأعمال ←</span>
-          </span>
-        </button>
-
-        <button type="button" class="category-card"
-          data-category="صناعة المحتوى"
-          style="--cover:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')">
-          <span class="category-card-content">
-            <span class="category-icon">✧</span>
-            <strong>صناعة المحتوى</strong>
-            <small>أفكار تصنع التأثير</small>
-            <span class="category-arrow">استعرض الأعمال ←</span>
-          </span>
-        </button>
-
-        <button type="button" class="category-card"
-          data-category="الهوية البصرية"
-          style="--cover:url('https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85')">
-          <span class="category-card-content">
-            <span class="category-icon">◎</span>
-            <strong>الهوية البصرية</strong>
-            <small>هوية تترك انطباعاً</small>
-            <span class="category-arrow">استعرض الأعمال ←</span>
-          </span>
-        </button>
-
-        <button type="button" class="category-card"
-          data-category="الأعمال الإبداعية"
-          style="--cover:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')">
-          <span class="category-card-content">
-            <span class="category-icon">❖</span>
-            <strong>الأعمال الإبداعية</strong>
-            <small>مساحة للأفكار المختلفة</small>
-            <span class="category-arrow">استعرض الأعمال ←</span>
-          </span>
-        </button>
-
+        <button type="button" class="category-card" data-category="الإنتاج المرئي" style="--cover:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">✦</span><strong>الإنتاج المرئي</strong><small>أعمال مرئية وقصص سينمائية</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
+        <button type="button" class="category-card" data-category="الإنتاج الصوتي" style="--cover:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">♫</span><strong>الإنتاج الصوتي</strong><small>أصوات تلامس القلوب</small><span class="category-arrow">استمع إلى الأعمال ←</span></span></button>
+        <button type="button" class="category-card" data-category="التصوير والمونتاج" style="--cover:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">◈</span><strong>التصوير والمونتاج</strong><small>لقطات تصنع الفرق</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
+        <button type="button" class="category-card" data-category="صناعة المحتوى" style="--cover:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">✧</span><strong>صناعة المحتوى</strong><small>أفكار تصنع التأثير</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
+        <button type="button" class="category-card" data-category="الهوية البصرية" style="--cover:url('https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">◎</span><strong>الهوية البصرية</strong><small>هوية تترك انطباعاً</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
+        <button type="button" class="category-card" data-category="الأعمال الإبداعية" style="--cover:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')"><span class="category-card-content"><span class="category-icon">❖</span><strong>الأعمال الإبداعية</strong><small>مساحة للأفكار المختلفة</small><span class="category-arrow">استعرض الأعمال ←</span></span></button>
       </div>
     </div>
 
     <div id="category-detail">
-      <button type="button" class="btn btn-outline back-button" id="back-button">
-        ← العودة إلى الأقسام
-      </button>
-
+      <button type="button" class="btn btn-outline back-button" id="back-button">← العودة إلى الأقسام</button>
       <div class="detail-heading">
         <div class="eyebrow">SAMAA CREATIVE</div>
         <h2 id="detail-title"></h2>
         <p>الأعمال المنشورة في هذا القسم</p>
       </div>
-
       <div id="detail-content"></div>
     </div>
-
   </div>
 </section>
 
@@ -879,32 +739,11 @@ a:focus-visible {
     <div class="eyebrow">LET'S CREATE TOGETHER</div>
     <h2>حيث يلتقي الفن بالإبداع</h2>
     <p>لديك فكرة؟ يسعدنا أن نصنعها معك.</p>
-
     <div class="contact-buttons">
-
-      <a class="btn" href="tel:+966501614634">
-        ☎ اتصال هاتفي
-      </a>
-
-      <a class="btn btn-outline"
-         href="https://wa.me/966501614634"
-         target="_blank"
-         rel="noopener">
-        ◉ واتساب
-      </a>
-
-      <a class="btn btn-outline"
-         href="https://www.instagram.com/sama_a2493/"
-         target="_blank"
-         rel="noopener">
-        ◎ إنستغرام
-      </a>
-
-      <a class="btn btn-outline"
-         href="mailto:samaa1creative@gmail.com">
-        ✉ البريد الإلكتروني
-      </a>
-
+      <a class="btn" href="tel:+966501614634">☎ اتصال هاتفي</a>
+      <a class="btn btn-outline" href="https://wa.me/966501614634" target="_blank" rel="noopener">◉ واتساب</a>
+      <a class="btn btn-outline" href="https://www.instagram.com/sama_a2493/" target="_blank" rel="noopener">◎ إنستغرام</a>
+      <a class="btn btn-outline" href="mailto:samaa1creative@gmail.com">✉ البريد الإلكتروني</a>
     </div>
   </div>
 </section>
@@ -920,21 +759,22 @@ a:focus-visible {
 </footer>
 
 <!-- نافذة تكبير الصور -->
-<div class="lightbox" id="lightbox" role="dialog"
-     aria-modal="true" aria-label="عرض الصورة"
-     aria-hidden="true" hidden>
-  <button type="button" class="lightbox-close"
-          id="lightbox-close" aria-label="إغلاق الصورة">×</button>
-
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" aria-hidden="true" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق الصورة">×</button>
   <div class="lightbox-content">
     <img class="lightbox-image" id="lightbox-image" src="" alt="">
+    <div class="lightbox-tools">
+      <button type="button" id="zoom-out" aria-label="تصغير الصورة">−</button>
+      <span class="lightbox-zoom-label" id="zoom-label">100%</span>
+      <button type="button" id="zoom-in" aria-label="تكبير الصورة">+</button>
+      <button type="button" id="zoom-reset" aria-label="الحجم الأصلي">↺</button>
+    </div>
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 </div>
 
 <script>
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
 const categories = [
   'الإنتاج المرئي',
@@ -956,8 +796,10 @@ const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
 const lightboxCaption = document.getElementById('lightbox-caption');
 const lightboxClose = document.getElementById('lightbox-close');
+const zoomLabel = document.getElementById('zoom-label');
 
 let lastFocusedElement = null;
+let imageZoom = 1;
 
 function normalizeCategory(value) {
   const category = String(value || '').trim();
@@ -966,34 +808,35 @@ function normalizeCategory(value) {
 
 function mediaUrl(value) {
   if (!value) return '';
-
   const url = String(value).trim();
 
-  if (/^(https?:|data:|blob:)/i.test(url)) {
-    return url;
-  }
-
+  if (/^(https?:|data:|blob:)/i.test(url)) return url;
   if (url.startsWith('/')) return url;
 
   return './' + url.replace(/^\.?\//, '');
 }
 
-/* فتح الصورة بالحجم الكبير */
+/* تكبير الصور */
+
+function updateImageZoom() {
+  imageZoom = Math.max(1, Math.min(3, imageZoom));
+  lightboxImage.style.transform = 'scale(' + imageZoom + ')';
+  zoomLabel.textContent = Math.round(imageZoom * 100) + '%';
+}
 
 function openLightbox(image) {
   if (!image || !image.src) return;
 
   lastFocusedElement = document.activeElement;
+  imageZoom = 1;
 
   lightboxImage.src = image.currentSrc || image.src;
   lightboxImage.alt = image.alt || 'صورة من أعمال سماء الإبداع';
+  lightboxCaption.textContent = image.dataset.title || image.alt || '';
 
-  lightboxCaption.textContent =
-    image.dataset.title || image.alt || '';
-
+  updateImageZoom();
   lightbox.hidden = false;
   lightbox.setAttribute('aria-hidden', 'false');
-
   document.body.classList.add('lightbox-open');
   lightboxClose.focus();
 }
@@ -1003,30 +846,225 @@ function closeLightbox() {
 
   lightbox.hidden = true;
   lightbox.setAttribute('aria-hidden', 'true');
-
   lightboxImage.src = '';
   lightboxCaption.textContent = '';
-
   document.body.classList.remove('lightbox-open');
 
-  if (lastFocusedElement) {
-    lastFocusedElement.focus();
-  }
+  if (lastFocusedElement) lastFocusedElement.focus();
 }
+
+document.getElementById('zoom-in').addEventListener('click', () => {
+  imageZoom += .25;
+  updateImageZoom();
+});
+
+document.getElementById('zoom-out').addEventListener('click', () => {
+  imageZoom -= .25;
+  updateImageZoom();
+});
+
+document.getElementById('zoom-reset').addEventListener('click', () => {
+  imageZoom = 1;
+  updateImageZoom();
+});
 
 lightboxClose.addEventListener('click', closeLightbox);
 
 lightbox.addEventListener('click', event => {
-  if (event.target === lightbox) {
-    closeLightbox();
-  }
+  if (event.target === lightbox) closeLightbox();
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    closeLightbox();
+  if (event.key === 'Escape') closeLightbox();
+  if (!lightbox.hidden && (event.key === '+' || event.key === '=')) {
+    imageZoom += .25;
+    updateImageZoom();
+  }
+  if (!lightbox.hidden && event.key === '-') {
+    imageZoom -= .25;
+    updateImageZoom();
   }
 });
+
+/* إنشاء مشغل صوت مخصص */
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return '0:00';
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return mins + ':' + String(secs).padStart(2, '0');
+}
+
+function createAudioPlayer(url, title) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'audio-player';
+
+  const audio = document.createElement('audio');
+  audio.className = 'audio-element';
+  audio.src = url;
+  audio.preload = 'metadata';
+  audio.controls = false;
+
+  const main = document.createElement('div');
+  main.className = 'audio-main-controls';
+
+  const playButton = document.createElement('button');
+  playButton.type = 'button';
+  playButton.className = 'audio-play';
+  playButton.textContent = '▶';
+  playButton.setAttribute('aria-label', 'تشغيل الصوت');
+
+  const timeline = document.createElement('div');
+  timeline.className = 'audio-timeline';
+
+  const progress = document.createElement('input');
+  progress.type = 'range';
+  progress.min = '0';
+  progress.max = '100';
+  progress.value = '0';
+  progress.step = '.1';
+  progress.setAttribute('aria-label', 'تقدم المقطع الصوتي');
+
+  const timeRow = document.createElement('div');
+  timeRow.className = 'audio-time-row';
+
+  const currentTime = document.createElement('span');
+  currentTime.textContent = '0:00';
+
+  const duration = document.createElement('span');
+  duration.textContent = '0:00';
+
+  timeRow.append(currentTime, duration);
+  timeline.append(progress, timeRow);
+  main.append(playButton, timeline);
+
+  const options = document.createElement('div');
+  options.className = 'audio-options';
+
+  const volumeBox = document.createElement('div');
+  volumeBox.className = 'audio-volume';
+
+  const muteButton = document.createElement('button');
+  muteButton.type = 'button';
+  muteButton.textContent = '🔊';
+  muteButton.style.cssText = 'border:0;background:none;color:inherit;cursor:pointer;font-size:18px;';
+  muteButton.setAttribute('aria-label', 'كتم الصوت');
+
+  const volume = document.createElement('input');
+  volume.type = 'range';
+  volume.min = '0';
+  volume.max = '1';
+  volume.step = '.05';
+  volume.value = '1';
+  volume.setAttribute('aria-label', 'مستوى الصوت');
+
+  volumeBox.append(muteButton, volume);
+
+  const speedBox = document.createElement('label');
+  speedBox.className = 'audio-speed';
+  speedBox.textContent = 'السرعة';
+
+  const speed = document.createElement('select');
+  speed.setAttribute('aria-label', 'سرعة التشغيل');
+
+  ['0.5','0.75','1','1.25','1.5','1.75','2'].forEach(value => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value + 'x';
+    if (value === '1') option.selected = true;
+    speed.appendChild(option);
+  });
+
+  speedBox.appendChild(speed);
+
+  const download = document.createElement('a');
+  download.className = 'audio-download';
+  download.href = url;
+  download.download = (title || 'samaa-audio') + '.mp3';
+  download.textContent = '⬇ تنزيل الصوت';
+  download.target = '_blank';
+  download.rel = 'noopener';
+
+  const status = document.createElement('div');
+  status.className = 'audio-status';
+  status.textContent = 'جاهز للتشغيل';
+
+  options.append(volumeBox, speedBox, download);
+
+  wrapper.append(audio, main, options, status);
+
+  playButton.addEventListener('click', async () => {
+    if (audio.paused) {
+      document.querySelectorAll('audio').forEach(other => {
+        if (other !== audio) other.pause();
+      });
+
+      try {
+        await audio.play();
+      } catch (error) {
+        status.textContent = 'تعذر تشغيل الملف. تحقق من رابط الصوت.';
+      }
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play', () => {
+    playButton.textContent = 'Ⅱ';
+    playButton.setAttribute('aria-label', 'إيقاف مؤقت');
+    status.textContent = 'يعمل الآن';
+  });
+
+  audio.addEventListener('pause', () => {
+    playButton.textContent = '▶';
+    playButton.setAttribute('aria-label', 'تشغيل الصوت');
+    if (!audio.ended) status.textContent = 'متوقف مؤقتاً';
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    duration.textContent = formatTime(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    currentTime.textContent = formatTime(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      progress.value = (audio.currentTime / audio.duration) * 100;
+    }
+  });
+
+  progress.addEventListener('input', () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(progress.value) / 100) * audio.duration;
+    }
+  });
+
+  volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value);
+    audio.muted = audio.volume === 0;
+    muteButton.textContent = audio.muted ? '🔇' : '🔊';
+  });
+
+  muteButton.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    muteButton.textContent = audio.muted ? '🔇' : '🔊';
+  });
+
+  speed.addEventListener('change', () => {
+    audio.playbackRate = Number(speed.value);
+  });
+
+  audio.addEventListener('ended', () => {
+    playButton.textContent = '▶';
+    status.textContent = 'انتهى المقطع';
+    progress.value = 0;
+  });
+
+  audio.addEventListener('error', () => {
+    status.textContent = 'تعذر تحميل الملف الصوتي.';
+  });
+
+  return wrapper;
+}
 
 /* إنشاء بطاقات الأعمال */
 
@@ -1051,10 +1089,7 @@ function createWorkCard(work, type) {
     const imageButton = document.createElement('button');
     imageButton.type = 'button';
     imageButton.className = 'image-viewer';
-    imageButton.setAttribute(
-      'aria-label',
-      'تكبير الصورة: ' + (work.title || 'عمل إبداعي')
-    );
+    imageButton.setAttribute('aria-label', 'تكبير الصورة: ' + (work.title || 'عمل إبداعي'));
 
     const image = document.createElement('img');
     image.src = mediaUrl(work.image);
@@ -1063,11 +1098,7 @@ function createWorkCard(work, type) {
     image.loading = 'lazy';
 
     imageButton.appendChild(image);
-
-    imageButton.addEventListener('click', () => {
-      openLightbox(image);
-    });
-
+    imageButton.addEventListener('click', () => openLightbox(image));
     card.appendChild(imageButton);
   }
 
@@ -1081,19 +1112,14 @@ function createWorkCard(work, type) {
   }
 
   if (type === 'audio' && work.audio) {
-    const audio = document.createElement('audio');
-    audio.src = mediaUrl(work.audio);
-    audio.controls = true;
-    audio.preload = 'metadata';
-    audio.setAttribute('aria-label', work.title || 'مقطع صوتي');
-    info.appendChild(audio);
+    info.appendChild(createAudioPlayer(mediaUrl(work.audio), work.title));
   }
 
   card.appendChild(info);
   return card;
 }
 
-/* تنظيم الأعمال حسب نوع الوسائط */
+/* تنظيم الأعمال */
 
 function addGroup(title, works, type) {
   if (!works.length) return;
@@ -1108,9 +1134,7 @@ function addGroup(title, works, type) {
   const grid = document.createElement('div');
   grid.className = 'works-grid';
 
-  works.forEach(work => {
-    grid.appendChild(createWorkCard(work, type));
-  });
+  works.forEach(work => grid.appendChild(createWorkCard(work, type)));
 
   group.appendChild(grid);
   detailContent.appendChild(group);
@@ -1132,50 +1156,20 @@ function openCategory(category) {
   );
 
   if (selected === 'التصوير والمونتاج') {
-    addGroup(
-      'التصوير — الصور',
-      works.filter(work => work.image),
-      'image'
-    );
-
-    addGroup(
-      'المونتاج — الفيديوهات',
-      works.filter(work => work.video),
-      'video'
-    );
-
+    addGroup('التصوير — الصور', works.filter(work => work.image), 'image');
+    addGroup('المونتاج — الفيديوهات', works.filter(work => work.video), 'video');
   } else if (selected === 'الإنتاج الصوتي') {
-    addGroup(
-      'المقاطع الصوتية',
-      works.filter(work => work.audio),
-      'audio'
-    );
-
+    addGroup('المقاطع الصوتية', works.filter(work => work.audio), 'audio');
   } else {
-    addGroup(
-      'الصور',
-      works.filter(work => work.image),
-      'image'
-    );
-
-    addGroup(
-      'الفيديوهات',
-      works.filter(work => work.video),
-      'video'
-    );
-
-    addGroup(
-      'المقاطع الصوتية',
-      works.filter(work => work.audio),
-      'audio'
-    );
+    addGroup('الصور', works.filter(work => work.image), 'image');
+    addGroup('الفيديوهات', works.filter(work => work.video), 'video');
+    addGroup('المقاطع الصوتية', works.filter(work => work.audio), 'audio');
   }
 
   if (!detailContent.children.length) {
     const message = document.createElement('div');
     message.className = 'empty-message';
-    message.textContent =
-      'لا توجد أعمال منشورة في هذا القسم حالياً.';
+    message.textContent = 'لا توجد أعمال منشورة في هذا القسم حالياً.';
     detailContent.appendChild(message);
   }
 
@@ -1186,12 +1180,8 @@ function openCategory(category) {
 }
 
 document.querySelectorAll('.category-card').forEach(button => {
-  button.addEventListener('click', () => {
-    openCategory(button.dataset.category);
-  });
+  button.addEventListener('click', () => openCategory(button.dataset.category));
 });
-
-/* العودة إلى الأقسام */
 
 document.getElementById('back-button').addEventListener('click', () => {
   categoryDetail.style.display = 'none';
@@ -1203,36 +1193,16 @@ document.getElementById('back-button').addEventListener('click', () => {
   });
 });
 
-/* عدم تشغيل أكثر من ملف صوتي في الوقت نفسه */
-
-document.addEventListener('play', event => {
-  if (event.target.tagName !== 'AUDIO') return;
-
-  document.querySelectorAll('audio').forEach(audio => {
-    if (audio !== event.target) {
-      audio.pause();
-    }
-  });
-}, true);
-
 /* تحميل الأعمال من ملف portfolio.json */
 
 async function loadPortfolio() {
   try {
-    const response = await fetch(
-      './content/portfolio.json',
-      {cache:'no-store'}
-    );
+    const response = await fetch('./content/portfolio.json', {cache:'no-store'});
 
-    if (!response.ok) {
-      throw new Error('تعذر تحميل ملف الأعمال');
-    }
+    if (!response.ok) throw new Error('تعذر تحميل ملف الأعمال');
 
     const data = await response.json();
-
-    allWorks = Array.isArray(data.works)
-      ? data.works
-      : [];
+    allWorks = Array.isArray(data.works) ? data.works : [];
 
   } catch (error) {
     console.error('Portfolio loading error:', error);
