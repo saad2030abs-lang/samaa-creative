@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080604">
+<title>تفاصيل العمل | سماء الإبداع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#d6ad62;
+  --light-gold:#f6dda0;
+  --black:#080604;
+  --panel:#17120c;
+  --white:#fffaf0;
+  --muted:#b7aa95;
+  --border:rgba(214,173,98,.35);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  line-height:1.9;
+}
+.container { width:min(1000px,92%); margin:auto; }
+header {
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+  background:#080604;
+}
+.logo {
+  color:var(--gold);
+  font-size:22px;
+  font-weight:900;
+}
+.logo small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+}
+main { padding:55px 0 80px; }
+.back {
+  display:inline-block;
+  color:#171008;
+  background:linear-gradient(135deg,#f5d58c,#bd8b3d);
+  padding:9px 23px;
+  border-radius:30px;
+  font-weight:900;
+  text-decoration:none;
+  margin-bottom:30px;
+}
+h1 {
+  color:var(--light-gold);
+  font-size:clamp(28px,5vw,44px);
+  margin-bottom:8px;
+}
+.category {
+  color:var(--gold);
+  margin-bottom:25px;
+}
+.media {
+  background:#030303;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  margin:25px 0;
+}
+.media img,
+.media video {
+  display:block;
+  width:100%;
+  max-height:75vh;
+  object-fit:contain;
+  background:#030303;
+}
+.media audio {
+  display:block;
+  width:100%;
+  padding:20px;
+  accent-color:var(--gold);
+}
+.description {
+  background:linear-gradient(145deg,#20180e,#100d09);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  margin-top:25px;
+}
+.description h2 {
+  color:var(--gold);
+  font-size:21px;
+  margin-bottom:10px;
+}
+.description p {
+  color:var(--muted);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.message {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 15px;
+  border:1px dashed var(--border);
+  border-radius:12px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+footer strong { color:var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      سماء الإبداع
+      <small>CREATIVE SKY</small>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <a class="back" href="./index.html#portfolio">← العودة إلى الأعمال</a>
+
+  <div id="content">
+    <div class="message">جارٍ تحميل تفاصيل العمل...</div>
+  </div>
+</main>
+
+<footer>
+  <strong>سماء الإبداع</strong>
+  <p>للإنتاج المرئي والسمعي</p>
+  <p>جميع الحقوق محفوظة © <span id="year"></span></p>
+</footer>
+
+<script>
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+function mediaUrl(value) {
+  if (!value) return '';
+  const url = String(value).trim();
+
+  if (/^(https?:|data:|blob:)/i.test(url)) return url;
+  if (url.startsWith('/')) return url;
+
+  return './' + url.replace(/^\.?\//, '');
+}
+
+function addMedia(container, tag, source, title) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'media';
+
+  const element = document.createElement(tag);
+  element.src = mediaUrl(source);
+  element.controls = tag !== 'img';
+  element.preload = tag === 'audio' ? 'metadata' : 'none';
+
+  if (tag === 'img') {
+    element.alt = title;
+    element.loading = 'eager';
+  }
+
+  if (tag === 'video') {
+    element.playsInline = true;
+    element.poster = '';
+  }
+
+  wrapper.appendChild(element);
+  container.appendChild(wrapper);
+}
+
+async function loadWork() {
+  const content = document.getElementById('content');
+
+  try {
+    const response = await fetch('./content/portfolio.json', {
+      cache:'no-store'
+    });
+
+    if (!response.ok) throw new Error('تعذر تحميل الأعمال');
+
+    const data = await response.json();
+    const works = Array.isArray(data.works) ? data.works : [];
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    if (id === null || !/^\d+$/.test(id)) {
+      throw new Error('رابط العمل غير صحيح');
+    }
+
+    const work = works[Number(id)];
+
+    if (!work) {
+      throw new Error('لم يتم العثور على هذا العمل');
+    }
+
+    content.innerHTML = '';
+
+    const title = document.createElement('h1');
+    title.textContent = work.title || 'عمل إبداعي';
+    content.appendChild(title);
+
+    const category = document.createElement('div');
+    category.className = 'category';
+    category.textContent = work.category || 'أعمال سماء الإبداع';
+    content.appendChild(category);
+
+    if (work.image) {
+      addMedia(content, 'img', work.image, title.textContent);
+    }
+
+    if (work.video) {
+      addMedia(content, 'video', work.video, title.textContent);
+    }
+
+    if (work.audio) {
+      addMedia(content, 'audio', work.audio, title.textContent);
+    }
+
+    if (work.description) {
+      const description = document.createElement('section');
+      description.className = 'description';
+
+      const heading = document.createElement('h2');
+      heading.textContent = 'عن هذا العمل';
+
+      const paragraph = document.createElement('p');
+      paragraph.textContent = work.description;
+
+      description.append(heading, paragraph);
+      content.appendChild(description);
+    }
+
+    if (!work.image && !work.video && !work.audio) {
+      const message = document.createElement('div');
+      message.className = 'message';
+      message.textContent = 'لا توجد وسائط مرفقة بهذا العمل.';
+      content.appendChild(message);
+    }
+
+    document.title = (work.title || 'تفاصيل العمل') + ' | سماء الإبداع';
+
+  } catch (error) {
+    content.innerHTML = '';
+    const message = document.createElement('div');
+    message.className = 'message';
+    message.textContent = error.message ||
+      'حدث خطأ أثناء تحميل تفاصيل العمل.';
+    content.appendChild(message);
+  }
+}
+
+loadWork();
+</script>
+
+</body>
+</html>
