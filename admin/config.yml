@@ -27,16 +27,22 @@ collections:
               - name: title
                 label: اسم العمل
                 widget: string
+
               - name: category
-                label: نوع العمل
+                label: قسم العمل
                 widget: string
+
               - name: image
                 label: صورة العمل
                 widget: image
+                required: false
+
               - name: description
                 label: وصف العمل
                 widget: text
+
               - name: video
-                label: رابط الفيديو
-                widget: string
+                label: رفع ملف الفيديو
+                widget: file
+                accept: video/*
                 required: false
