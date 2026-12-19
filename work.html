@@ -5,139 +5,471 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080604">
+<meta name="description" content="اكتشف تفاصيل أعمال سماء الإبداع للإنتاج المرئي والسمعي">
 <title>تفاصيل العمل | سماء الإبداع</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --gold:#d6ad62;
   --light-gold:#f6dda0;
   --black:#080604;
-  --panel:#17120c;
+  --panel:#15110c;
   --white:#fffaf0;
   --muted:#b7aa95;
-  --border:rgba(214,173,98,.35);
+  --border:rgba(214,173,98,.25);
 }
-* { box-sizing:border-box; margin:0; padding:0; }
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   font-family:'Cairo',sans-serif;
-  background:var(--black);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(155,105,35,.13),transparent 48%),
+    var(--black);
   color:var(--white);
   line-height:1.9;
+  min-height:100vh;
+  overflow-x:hidden;
 }
-.container { width:min(1000px,92%); margin:auto; }
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.13;
+  background-image:
+    radial-gradient(rgba(246,221,160,.3) .7px,transparent .7px);
+  background-size:30px 30px;
+}
+
+.container {
+  width:min(1100px,92%);
+  margin:auto;
+}
+
 header {
-  padding:18px 0;
+  position:relative;
+  z-index:5;
+  padding:17px 0;
   border-bottom:1px solid var(--border);
-  background:#080604;
+  background:rgba(8,6,4,.88);
+  backdrop-filter:blur(15px);
 }
+
+.header-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
 .logo {
-  color:var(--gold);
-  font-size:22px;
+  color:var(--light-gold);
+  font-size:23px;
   font-weight:900;
+  line-height:1.3;
 }
+
 .logo small {
   display:block;
   color:var(--muted);
-  font-size:10px;
-  letter-spacing:3px;
+  font-size:9px;
+  letter-spacing:4px;
+  direction:ltr;
 }
-main { padding:55px 0 80px; }
+
+.header-label {
+  color:var(--muted);
+  font-size:12px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:5px 14px;
+}
+
+main {
+  padding:45px 0 90px;
+}
+
 .back {
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
   color:#171008;
   background:linear-gradient(135deg,#f5d58c,#bd8b3d);
-  padding:9px 23px;
+  padding:9px 22px;
   border-radius:30px;
   font-weight:900;
   text-decoration:none;
-  margin-bottom:30px;
+  margin-bottom:35px;
+  transition:.3s;
 }
+
+.back:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(214,173,98,.2);
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.eyebrow::before {
+  content:"";
+  width:35px;
+  height:1px;
+  background:var(--gold);
+}
+
 h1 {
   color:var(--light-gold);
-  font-size:clamp(28px,5vw,44px);
-  margin-bottom:8px;
+  font-size:clamp(30px,5vw,55px);
+  font-weight:900;
+  line-height:1.5;
+  margin-bottom:5px;
+  text-shadow:0 5px 30px rgba(214,173,98,.12);
+  overflow-wrap:anywhere;
 }
+
 .category {
+  display:inline-block;
   color:var(--gold);
-  margin-bottom:25px;
+  font-size:14px;
+  font-weight:700;
+  margin-bottom:22px;
 }
+
+.hero-line {
+  width:85px;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+  margin-bottom:30px;
+  border-radius:5px;
+}
+
 .media {
+  position:relative;
   background:#030303;
   border:1px solid var(--border);
-  border-radius:14px;
+  border-radius:18px;
   overflow:hidden;
-  margin:25px 0;
+  margin:24px 0;
+  box-shadow:0 20px 65px rgba(0,0,0,.35);
+  animation:mediaIn .7s ease both;
 }
+
+.media::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(246,221,160,.06);
+  border-radius:inherit;
+  pointer-events:none;
+}
+
 .media img,
 .media video {
   display:block;
   width:100%;
-  max-height:75vh;
+  max-height:76vh;
   object-fit:contain;
   background:#030303;
 }
+
+.media img {
+  cursor:zoom-in;
+}
+
+.media video {
+  aspect-ratio:16/9;
+}
+
 .media audio {
   display:block;
   width:100%;
-  padding:20px;
+  padding:24px;
   accent-color:var(--gold);
+  background:linear-gradient(145deg,#21180d,#0d0b08);
 }
-.description {
-  background:linear-gradient(145deg,#20180e,#100d09);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:25px;
-  margin-top:25px;
+
+.media-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--light-gold);
+  font-size:12px;
+  font-weight:800;
+  padding:12px 18px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(90deg,#171008,#0b0906);
 }
-.description h2 {
+
+.media-label span {
   color:var(--gold);
-  font-size:21px;
-  margin-bottom:10px;
+  font-size:16px;
 }
+
+.description {
+  position:relative;
+  background:
+    radial-gradient(circle at top left,rgba(214,173,98,.10),transparent 45%),
+    linear-gradient(145deg,#20180e,#100d09);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+  margin-top:38px;
+  overflow:hidden;
+}
+
+.description::before {
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:4px;
+  height:100%;
+  background:linear-gradient(var(--light-gold),transparent);
+}
+
+.description h2 {
+  color:var(--light-gold);
+  font-size:21px;
+  margin-bottom:13px;
+}
+
 .description p {
   color:var(--muted);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+  font-size:15px;
 }
+
+.work-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:35px;
+}
+
+.nav-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-width:145px;
+  padding:12px 20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--light-gold);
+  text-decoration:none;
+  background:rgba(214,173,98,.05);
+  font-weight:800;
+  transition:.3s;
+}
+
+.nav-link:hover {
+  background:rgba(214,173,98,.14);
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.nav-link.disabled {
+  opacity:.3;
+  pointer-events:none;
+}
+
 .message {
   text-align:center;
   color:var(--muted);
-  padding:35px 15px;
+  padding:45px 18px;
   border:1px dashed var(--border);
-  border-radius:12px;
+  border-radius:16px;
+  background:rgba(214,173,98,.025);
 }
+
+.message strong {
+  display:block;
+  color:var(--light-gold);
+  font-size:19px;
+  margin-bottom:8px;
+}
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.94);
+  backdrop-filter:blur(12px);
+}
+
+.lightbox.open {
+  display:flex;
+}
+
+.lightbox img {
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:10px;
+  box-shadow:0 0 50px rgba(214,173,98,.12);
+}
+
+.lightbox-close {
+  position:absolute;
+  top:20px;
+  left:20px;
+  border:1px solid var(--border);
+  background:#171008;
+  color:var(--light-gold);
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  font-size:25px;
+  cursor:pointer;
+}
+
 footer {
   text-align:center;
-  padding:25px;
+  padding:30px 15px;
   color:var(--muted);
   border-top:1px solid var(--border);
-  font-size:13px;
+  font-size:12px;
+  background:rgba(0,0,0,.25);
 }
-footer strong { color:var(--gold); }
+
+footer strong {
+  color:var(--gold);
+}
+
+footer p {
+  margin-top:3px;
+}
+
+@keyframes mediaIn {
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:600px) {
+  main {
+    padding-top:28px;
+  }
+
+  .header-label {
+    font-size:10px;
+    padding:4px 10px;
+  }
+
+  .logo {
+    font-size:19px;
+  }
+
+  .description {
+    padding:22px 19px;
+  }
+
+  .work-navigation {
+    flex-direction:column;
+  }
+
+  .nav-link {
+    width:100%;
+  }
+
+  .media {
+    border-radius:12px;
+  }
+
+  .media audio {
+    padding:17px 10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="container">
+  <div class="container header-inner">
     <div class="logo">
       سماء الإبداع
       <small>CREATIVE SKY</small>
     </div>
+    <div class="header-label">معرض الأعمال الإبداعية</div>
   </div>
 </header>
 
 <main class="container">
-  <a class="back" href="./index.html#portfolio">← العودة إلى الأعمال</a>
+
+  <a class="back" href="./index.html#portfolio">
+    <span>←</span>
+    العودة إلى الأعمال
+  </a>
 
   <div id="content">
-    <div class="message">جارٍ تحميل تفاصيل العمل...</div>
+    <div class="message">
+      جارٍ تحميل تفاصيل العمل...
+    </div>
   </div>
+
+  <nav class="work-navigation" id="navigation" hidden>
+    <a class="nav-link" id="previousWork" href="#">
+      → العمل السابق
+    </a>
+    <a class="nav-link" id="nextWork" href="#">
+      العمل التالي ←
+    </a>
+  </nav>
+
 </main>
+
+<div class="lightbox" id="lightbox" aria-label="عرض الصورة">
+  <button class="lightbox-close" id="closeLightbox" aria-label="إغلاق">×</button>
+  <img id="lightboxImage" src="" alt="">
+</div>
 
 <footer>
   <strong>سماء الإبداع</strong>
   <p>للإنتاج المرئي والسمعي</p>
+  <p>نحوّل الأفكار إلى أعمال تبقى في الذاكرة</p>
   <p>جميع الحقوق محفوظة © <span id="year"></span></p>
 </footer>
 
@@ -147,6 +479,7 @@ document.getElementById('year').textContent =
 
 function mediaUrl(value) {
   if (!value) return '';
+
   const url = String(value).trim();
 
   if (/^(https?:|data:|blob:)/i.test(url)) return url;
@@ -155,27 +488,114 @@ function mediaUrl(value) {
   return './' + url.replace(/^\.?\//, '');
 }
 
-function addMedia(container, tag, source, title) {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'media';
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+
+  return element;
+}
+
+function addMedia(container, tag, source, title, label) {
+  const wrapper = createElement('div', 'media');
+
+  const heading = createElement('div', 'media-label');
+
+  const icon = createElement('span', '', 
+    tag === 'img' ? '▧' : tag === 'video' ? '▶' : '♫'
+  );
+
+  heading.append(icon, document.createTextNode(label));
+  wrapper.appendChild(heading);
 
   const element = document.createElement(tag);
+
   element.src = mediaUrl(source);
   element.controls = tag !== 'img';
-  element.preload = tag === 'audio' ? 'metadata' : 'none';
+
+  if (tag === 'audio') {
+    element.preload = 'metadata';
+  }
+
+  if (tag === 'video') {
+    element.preload = 'metadata';
+    element.playsInline = true;
+  }
 
   if (tag === 'img') {
     element.alt = title;
     element.loading = 'eager';
+
+    element.addEventListener('click', () => {
+      openLightbox(element.src, title);
+    });
+
+    element.addEventListener('error', () => {
+      wrapper.remove();
+    });
   }
 
-  if (tag === 'video') {
-    element.playsInline = true;
-    element.poster = '';
+  if (tag !== 'img') {
+    element.addEventListener('error', () => {
+      element.insertAdjacentText(
+        'afterend',
+        ' تعذر تشغيل هذا الملف. تحقق من رابط الوسيط وصيغته.'
+      );
+    });
   }
 
   wrapper.appendChild(element);
   container.appendChild(wrapper);
+}
+
+function openLightbox(src, title) {
+  const lightbox = document.getElementById('lightbox');
+  const image = document.getElementById('lightboxImage');
+
+  image.src = src;
+  image.alt = title;
+  lightbox.classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+document.getElementById('closeLightbox')
+  .addEventListener('click', closeLightbox);
+
+document.getElementById('lightbox')
+  .addEventListener('click', event => {
+    if (event.target.id === 'lightbox') closeLightbox();
+  });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeLightbox();
+});
+
+function setupNavigation(index, total) {
+  const navigation = document.getElementById('navigation');
+  const previous = document.getElementById('previousWork');
+  const next = document.getElementById('nextWork');
+
+  if (total <= 1) return;
+
+  navigation.hidden = false;
+
+  if (index > 0) {
+    previous.href = './work.html?id=' + (index - 1);
+  } else {
+    previous.classList.add('disabled');
+    previous.href = '#';
+  }
+
+  if (index < total - 1) {
+    next.href = './work.html?id=' + (index + 1);
+  } else {
+    next.classList.add('disabled');
+    next.href = '#';
+  }
 }
 
 async function loadWork() {
@@ -186,7 +606,9 @@ async function loadWork() {
       cache:'no-store'
     });
 
-    if (!response.ok) throw new Error('تعذر تحميل الأعمال');
+    if (!response.ok) {
+      throw new Error('تعذر تحميل قائمة الأعمال.');
+    }
 
     const data = await response.json();
     const works = Array.isArray(data.works) ? data.works : [];
@@ -195,69 +617,125 @@ async function loadWork() {
     const id = params.get('id');
 
     if (id === null || !/^\d+$/.test(id)) {
-      throw new Error('رابط العمل غير صحيح');
+      throw new Error('رابط العمل غير صحيح.');
     }
 
-    const work = works[Number(id)];
+    const index = Number(id);
+    const work = works[index];
 
     if (!work) {
-      throw new Error('لم يتم العثور على هذا العمل');
+      throw new Error('لم يتم العثور على هذا العمل.');
     }
 
     content.innerHTML = '';
 
-    const title = document.createElement('h1');
-    title.textContent = work.title || 'عمل إبداعي';
-    content.appendChild(title);
+    const eyebrow = createElement(
+      'div',
+      'eyebrow',
+      'CREATIVE PROJECT'
+    );
 
-    const category = document.createElement('div');
-    category.className = 'category';
-    category.textContent = work.category || 'أعمال سماء الإبداع';
-    content.appendChild(category);
+    const title = createElement(
+      'h1',
+      '',
+      work.title || 'عمل إبداعي'
+    );
+
+    const category = createElement(
+      'div',
+      'category',
+      work.category || 'أعمال سماء الإبداع'
+    );
+
+    const line = createElement('div', 'hero-line');
+
+    content.append(eyebrow, title, category, line);
 
     if (work.image) {
-      addMedia(content, 'img', work.image, title.textContent);
+      addMedia(
+        content,
+        'img',
+        work.image,
+        title.textContent,
+        'معرض الصور'
+      );
     }
 
     if (work.video) {
-      addMedia(content, 'video', work.video, title.textContent);
+      addMedia(
+        content,
+        'video',
+        work.video,
+        title.textContent,
+        'مشاهدة العمل'
+      );
     }
 
     if (work.audio) {
-      addMedia(content, 'audio', work.audio, title.textContent);
+      addMedia(
+        content,
+        'audio',
+        work.audio,
+        title.textContent,
+        'الاستماع إلى العمل الصوتي'
+      );
     }
 
-    // إظهار قسم عن هذا العمل حتى لو لم يكن الوصف مسجلاً
-    const description = document.createElement('section');
-    description.className = 'description';
+    if (!work.image && !work.video && !work.audio) {
+      const empty = createElement(
+        'div',
+        'message',
+        'لا توجد وسائط مرفقة بهذا العمل حالياً.'
+      );
 
-    const heading = document.createElement('h2');
-    heading.textContent = 'عن هذا العمل';
+      content.appendChild(empty);
+    }
 
-    const paragraph = document.createElement('p');
-    paragraph.textContent =
+    const description = createElement(
+      'section',
+      'description'
+    );
+
+    const heading = createElement(
+      'h2',
+      '',
+      'عن هذا العمل'
+    );
+
+    const paragraph = createElement(
+      'p',
+      '',
       work.description && String(work.description).trim()
         ? work.description
-        : 'لا يتوفر وصف لهذا العمل حالياً.';
+        : 'لا يتوفر وصف لهذا العمل حالياً.'
+    );
 
     description.append(heading, paragraph);
     content.appendChild(description);
 
-    if (!work.image && !work.video && !work.audio) {
-      const message = document.createElement('div');
-      message.className = 'message';
-      message.textContent = 'لا توجد وسائط مرفقة بهذا العمل.';
-      content.appendChild(message);
-    }
+    setupNavigation(index, works.length);
 
-    document.title = (work.title || 'تفاصيل العمل') + ' | سماء الإبداع';
+    document.title =
+      (work.title || 'تفاصيل العمل') + ' | سماء الإبداع';
 
   } catch (error) {
     content.innerHTML = '';
-    const message = document.createElement('div');
-    message.className = 'message';
-    message.textContent = error.message ||
-      'حدث خطأ أثناء تحميل تفاصيل العمل.';
+
+    const message = createElement('div', 'message');
+
+    const heading = createElement(
+      'strong',
+      '',
+      'تعذر عرض العمل'
+    );
+
+    const paragraph = createElement(
+      'p',
+      '',
+      error.message || 'حدث خطأ أثناء تحميل تفاصيل العمل.'
+    );
+
+    message.append(heading, paragraph);
     content.appendChild(message);
   }
 }
