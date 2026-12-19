@@ -45,13 +45,19 @@ collections:
                 widget: image
                 required: false
 
-              - name: description
-                label: وصف العمل
-                widget: text
-                required: false
-
               - name: video
                 label: رفع ملف الفيديو
                 widget: file
                 accept: video/*
+                required: false
+
+              - name: audio
+                label: رفع ملف صوتي
+                widget: file
+                accept: audio/*
+                required: false
+
+              - name: description
+                label: وصف العمل
+                widget: text
                 required: false
