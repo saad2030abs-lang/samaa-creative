@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="سماء الإبداع للإنتاج المرئي والسمعي - نصنع الإبداع ونروي القصص بالصورة والصوت.">
+<meta name="description" content="سماء الإبداع للإنتاج المرئي والسمعي">
 <title>سماء الإبداع | للإنتاج المرئي والسمعي</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,426 +14,461 @@
 
 <style>
 :root {
-  --gold: #d5ad62;
-  --gold-light: #f2d99b;
-  --black: #080808;
-  --panel: #141414;
-  --white: #f7f3eb;
-  --muted: #aaa39a;
+  --gold:#d5ad62;
+  --gold-light:#f2d99b;
+  --black:#080808;
+  --panel:#141414;
+  --white:#f7f3eb;
+  --muted:#aaa39a;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior:smooth; }
 
 body {
-  font-family: 'Cairo', sans-serif;
-  background: var(--black);
-  color: var(--white);
-  line-height: 1.9;
+  font-family:'Cairo',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  line-height:1.9;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
+  text-decoration:none;
+  color:inherit;
 }
 
 .container {
-  width: min(1120px, 90%);
-  margin: auto;
+  width:min(1120px,90%);
+  margin:auto;
 }
 
-/* HEADER */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(8,8,8,.96);
-  border-bottom: 1px solid rgba(213,173,98,.25);
-  backdrop-filter: blur(12px);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid rgba(213,173,98,.25);
+  backdrop-filter:blur(12px);
 }
 
 .nav {
-  min-height: 88px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  min-height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--gold);
-  font-size: 23px;
-  font-weight: 900;
-  flex-shrink: 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  font-size:23px;
+  font-weight:900;
+  flex-shrink:0;
 }
 
 .logo img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
+  width:65px;
+  height:65px;
+  object-fit:contain;
 }
 
 .logo-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.5;
+  display:flex;
+  flex-direction:column;
+  line-height:1.5;
 }
 
 .logo-text small {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  direction: ltr;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+  direction:ltr;
 }
 
 nav {
-  display: flex;
-  gap: 23px;
-  flex-wrap: wrap;
+  display:flex;
+  gap:23px;
+  flex-wrap:wrap;
 }
 
 nav a {
-  font-size: 13px;
-  color: #eee;
-  transition: .3s;
+  font-size:13px;
+  color:#eee;
+  transition:.3s;
 }
 
-nav a:hover { color: var(--gold); }
+nav a:hover { color:var(--gold); }
 
-/* HERO */
 .hero {
-  min-height: 690px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+  min-height:690px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.3), #080808 95%),
-    linear-gradient(0deg, #080808, transparent 65%),
+    linear-gradient(90deg,rgba(0,0,0,.3),#080808 95%),
+    linear-gradient(0deg,#080808,transparent 65%),
     url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
 
 .hero-content {
-  max-width: 700px;
-  padding: 100px 0;
+  max-width:700px;
+  padding:100px 0;
 }
 
 .eyebrow {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 13px;
-  font-weight: 700;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:13px;
+  font-weight:700;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 7vw, 75px);
-  line-height: 1.35;
-  margin: 18px 0;
-  font-weight: 900;
+  font-size:clamp(38px,7vw,75px);
+  line-height:1.35;
+  margin:18px 0;
+  font-weight:900;
 }
 
-.hero h1 span { color: var(--gold); }
+.hero h1 span { color:var(--gold); }
 
 .hero p {
-  color: #d0cbc2;
-  font-size: 17px;
-  max-width: 570px;
+  color:#d0cbc2;
+  font-size:17px;
+  max-width:570px;
 }
 
 .actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 32px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:32px;
 }
 
 .btn {
-  display: inline-block;
-  padding: 12px 27px;
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  color: var(--black);
-  background: var(--gold);
-  font-weight: 800;
-  transition: .3s;
+  display:inline-block;
+  padding:12px 27px;
+  border:1px solid var(--gold);
+  border-radius:4px;
+  color:var(--black);
+  background:var(--gold);
+  font-weight:800;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.3s;
 }
 
 .btn:hover {
-  background: transparent;
-  color: var(--gold);
+  background:transparent;
+  color:var(--gold);
 }
 
 .btn.outline {
-  color: var(--gold);
-  background: transparent;
+  color:var(--gold);
+  background:transparent;
 }
 
 .btn.outline:hover {
-  background: var(--gold);
-  color: #080808;
+  background:var(--gold);
+  color:#080808;
 }
 
-/* SECTIONS */
-section { padding: 90px 0; }
+section { padding:90px 0; }
 
 .section-title {
-  text-align: center;
-  margin-bottom: 48px;
+  text-align:center;
+  margin-bottom:48px;
 }
 
 .section-title small {
-  color: var(--gold);
-  letter-spacing: 2px;
+  color:var(--gold);
+  letter-spacing:2px;
 }
 
 .section-title h2 {
-  font-size: clamp(27px,4vw,42px);
-  margin-top: 8px;
+  font-size:clamp(27px,4vw,42px);
+  margin-top:8px;
 }
 
 .section-title p {
-  color: var(--muted);
-  margin-top: 8px;
+  color:var(--muted);
+  margin-top:8px;
 }
 
-/* ABOUT */
 .about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
 }
 
 .about-image {
-  min-height: 360px;
-  border: 1px solid rgba(213,173,98,.5);
-  border-radius: 8px;
-  background: url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85') center/cover;
+  min-height:360px;
+  border:1px solid rgba(213,173,98,.5);
+  border-radius:8px;
+  background:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85') center/cover;
 }
 
 .about-text h3 {
-  color: var(--gold);
-  font-size: 27px;
-  margin-bottom: 16px;
+  color:var(--gold);
+  font-size:27px;
+  margin-bottom:16px;
 }
 
 .about-text p {
-  color: var(--muted);
-  margin-bottom: 15px;
+  color:var(--muted);
+  margin-bottom:15px;
 }
 
-/* SERVICES */
-.services { background: #101010; }
+.services { background:#101010; }
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
 .card {
-  background: var(--panel);
-  padding: 30px 24px;
-  border: 1px solid #29251e;
-  border-radius: 8px;
-  transition: .3s;
+  background:var(--panel);
+  padding:30px 24px;
+  border:1px solid #29251e;
+  border-radius:8px;
+  transition:.3s;
 }
 
 .card:hover {
-  transform: translateY(-7px);
-  border-color: var(--gold);
+  transform:translateY(-7px);
+  border-color:var(--gold);
 }
 
 .card .symbol {
-  font-size: 35px;
-  color: var(--gold);
+  font-size:35px;
+  color:var(--gold);
 }
 
 .card h3 {
-  color: var(--gold-light);
-  margin: 13px 0 8px;
+  color:var(--gold-light);
+  margin:13px 0 8px;
 }
 
 .card p {
-  color: var(--muted);
-  font-size: 14px;
+  color:var(--muted);
+  font-size:14px;
 }
 
-/* PORTFOLIO */
-#portfolio {
-  background: #080808;
+/* بطاقات أقسام الأعمال */
+
+.portfolio-section {
+  background:#080808;
 }
 
-.portfolio-category {
-  margin-bottom: 48px;
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
-.portfolio-category-title {
-  color: var(--gold);
-  font-size: 23px;
-  border-bottom: 1px solid rgba(213,173,98,.3);
-  padding-bottom: 10px;
-  margin-bottom: 22px;
+.category-card {
+  min-height:190px;
+  padding:28px 20px;
+  border:1px solid rgba(213,173,98,.35);
+  border-radius:9px;
+  background:
+    linear-gradient(145deg,rgba(213,173,98,.12),transparent 65%),
+    #141414;
+  color:var(--white);
+  text-align:center;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.3s;
 }
 
-.portfolio-subtitle {
-  color: var(--gold-light);
-  font-size: 17px;
-  margin: 25px 0 15px;
+.category-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--gold);
+  background:
+    linear-gradient(145deg,rgba(213,173,98,.22),transparent 65%),
+    #191919;
 }
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.category-icon {
+  display:block;
+  font-size:39px;
+  color:var(--gold);
+  margin-bottom:10px;
 }
 
-.work {
-  min-width: 0;
-  background: var(--panel);
-  border: 1px solid rgba(213,173,98,.2);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: .3s;
+.category-card strong {
+  display:block;
+  color:var(--gold-light);
+  font-size:19px;
 }
 
-.work:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
+.category-card small {
+  display:block;
+  color:var(--muted);
+  margin-top:8px;
+  font-size:12px;
 }
 
-.work-image,
-.work-video-player {
-  display: block;
-  width: 100%;
-  background: #080808;
-  object-fit: cover;
+/* صفحة القسم */
+
+#category-detail {
+  display:none;
+  min-height:350px;
 }
 
-.work-image {
-  height: 220px;
+.detail-heading {
+  text-align:center;
+  margin-bottom:35px;
 }
 
-.work-video-player {
-  max-height: 260px;
+.detail-heading h2 {
+  color:var(--gold-light);
+  font-size:clamp(25px,4vw,38px);
+  margin:15px 0 8px;
 }
 
-.work-content {
-  padding: 15px;
+.back-button {
+  margin-bottom:25px;
 }
 
-.work-content strong {
-  display: block;
-  color: var(--gold-light);
-  font-size: 17px;
-  font-weight: 800;
+.media-group {
+  margin:35px 0;
 }
 
-.work-content small {
-  display: block;
-  color: #ddd;
-  font-size: 12px;
-  margin-top: 3px;
+.media-group h3 {
+  color:var(--gold);
+  font-size:22px;
+  margin-bottom:20px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(213,173,98,.25);
 }
 
-.work-content p {
-  color: #ccc;
-  font-size: 13px;
-  line-height: 1.8;
-  margin-top: 7px;
+.works-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
-.work audio {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  accent-color: var(--gold);
+.work-card {
+  overflow:hidden;
+  border:1px solid rgba(213,173,98,.25);
+  border-radius:8px;
+  background:var(--panel);
 }
 
-.media-link {
-  display: inline-block;
-  color: var(--gold-light);
-  text-decoration: underline;
-  font-size: 13px;
-  margin-top: 10px;
+.work-card img,
+.work-card video {
+  display:block;
+  width:100%;
+  max-height:320px;
+  object-fit:contain;
+  background:#050505;
 }
 
-.portfolio-message {
-  color: var(--muted);
-  text-align: center;
-  padding: 20px;
-  background: var(--panel);
-  border: 1px solid #29251e;
-  border-radius: 8px;
+.work-info {
+  padding:16px;
 }
 
-/* CONTACT */
+.work-info h4 {
+  color:var(--gold-light);
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.work-info p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.work-card audio {
+  width:100%;
+  margin-top:12px;
+}
+
+.empty-message {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 15px;
+  background:#141414;
+  border:1px dashed rgba(213,173,98,.3);
+  border-radius:8px;
+}
+
 .contact {
-  text-align: center;
-  background: linear-gradient(135deg,#17130d,#080808);
+  text-align:center;
+  background:linear-gradient(135deg,#17130d,#080808);
 }
 
 .contact p {
-  color: var(--muted);
-  margin: 12px auto 25px;
+  color:var(--muted);
+  margin:12px auto 25px;
 }
 
-/* FOOTER */
 footer {
-  padding: 28px 0;
-  text-align: center;
-  border-top: 1px solid #29251e;
-  color: var(--muted);
-  font-size: 13px;
+  padding:28px 0;
+  text-align:center;
+  border-top:1px solid #29251e;
+  color:var(--muted);
+  font-size:13px;
 }
 
-footer strong { color: var(--gold); }
+footer strong { color:var(--gold); }
 
-/* MOBILE */
+[hidden] { display:none !important; }
+
 @media(max-width:750px) {
   .nav {
-    padding: 12px 0;
-    flex-direction: column;
-    gap: 12px;
+    padding:12px 0;
+    flex-direction:column;
+    gap:12px;
   }
 
   .logo img {
-    width: 55px;
-    height: 55px;
+    width:55px;
+    height:55px;
   }
 
   nav {
-    justify-content: center;
-    gap: 12px 18px;
+    justify-content:center;
+    gap:12px 18px;
   }
 
-  .hero { min-height: 570px; }
+  .hero { min-height:570px; }
 
-  .about-grid { grid-template-columns: 1fr; }
-
+  .about-grid,
   .cards,
-  .portfolio-grid {
-    grid-template-columns: 1fr;
+  .category-grid,
+  .works-grid {
+    grid-template-columns:1fr;
   }
 
-  .about-image { min-height: 250px; }
+  .about-image { min-height:250px; }
 
-  section { padding: 65px 0; }
+  section { padding:65px 0; }
+}
+
+@media(min-width:751px) and (max-width:1000px) {
+  .category-grid,
+  .works-grid,
+  .cards {
+    grid-template-columns:repeat(2,1fr);
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior: auto; }
-
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
+  html { scroll-behavior:auto; }
+  *,*::before,*::after {
+    transition-duration:.01ms !important;
   }
 }
 </style>
@@ -447,7 +482,6 @@ footer strong { color: var(--gold); }
       <img src="samaa-creative-logo.png"
            alt="شعار سماء الإبداع"
            onerror="this.style.display='none'">
-
       <span class="logo-text">
         <strong>سماء الإبداع</strong>
         <small>CREATIVE SKY</small>
@@ -515,7 +549,6 @@ footer strong { color: var(--gold); }
 
 <section class="services" id="services">
   <div class="container">
-
     <div class="section-title">
       <small>WHAT WE DO</small>
       <h2>خدماتنا الإبداعية</h2>
@@ -523,7 +556,6 @@ footer strong { color: var(--gold); }
     </div>
 
     <div class="cards">
-
       <article class="card">
         <div class="symbol">✦</div>
         <h3>الإنتاج المرئي</h3>
@@ -559,66 +591,80 @@ footer strong { color: var(--gold); }
         <h3>الأعمال الإبداعية</h3>
         <p>حلول فنية وإنتاجية مصممة لتناسب أهدافك ورؤيتك.</p>
       </article>
-
     </div>
   </div>
 </section>
 
-<section id="portfolio">
+<section class="portfolio-section" id="portfolio">
   <div class="container">
 
-    <div class="section-title">
-      <small>OUR PORTFOLIO</small>
-      <h2>مساحة الإبداع</h2>
-      <p>أعمالنا المرئية والسمعية والإبداعية.</p>
-    </div>
-
-    <div id="portfolio-sections">
-
-      <div class="portfolio-message" id="portfolio-loading">
-        جارٍ تحميل الأعمال...
+    <div id="category-home">
+      <div class="section-title">
+        <small>OUR PORTFOLIO</small>
+        <h2>أقسام أعمالنا</h2>
+        <p>اختر القسم الذي ترغب في مشاهدة أعماله.</p>
       </div>
 
-      <div id="portfolio-fallback" hidden>
-        <div class="portfolio-grid">
+      <div class="category-grid">
 
-          <article class="work">
-            <img class="work-image"
-              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80"
-              alt="الإنتاج السينمائي">
-            <div class="work-content">
-              <strong>الإنتاج السينمائي</strong>
-            </div>
-          </article>
+        <button class="category-card" data-category="الإنتاج المرئي">
+          <span class="category-icon">✦</span>
+          <strong>الإنتاج المرئي</strong>
+          <small>مشاهدة أعمال الإنتاج المرئي</small>
+        </button>
 
-          <article class="work">
-            <img class="work-image"
-              src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80"
-              alt="التصوير الإبداعي">
-            <div class="work-content">
-              <strong>التصوير الإبداعي</strong>
-            </div>
-          </article>
+        <button class="category-card" data-category="الإنتاج الصوتي">
+          <span class="category-icon">♫</span>
+          <strong>الإنتاج الصوتي</strong>
+          <small>استمع إلى الأعمال الصوتية</small>
+        </button>
 
-          <article class="work">
-            <img class="work-image"
-              src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80"
-              alt="الإنتاج الصوتي">
-            <div class="work-content">
-              <strong>الإنتاج الصوتي</strong>
-            </div>
-          </article>
+        <button class="category-card" data-category="التصوير والمونتاج">
+          <span class="category-icon">◈</span>
+          <strong>التصوير والمونتاج</strong>
+          <small>مشاهدة الصور وأعمال المونتاج</small>
+        </button>
 
-        </div>
+        <button class="category-card" data-category="صناعة المحتوى">
+          <span class="category-icon">✧</span>
+          <strong>صناعة المحتوى</strong>
+          <small>مشاهدة أعمال صناعة المحتوى</small>
+        </button>
+
+        <button class="category-card" data-category="الهوية البصرية">
+          <span class="category-icon">◎</span>
+          <strong>الهوية البصرية</strong>
+          <small>مشاهدة التصاميم والهويات</small>
+        </button>
+
+        <button class="category-card" data-category="الأعمال الإبداعية">
+          <span class="category-icon">❖</span>
+          <strong>الأعمال الإبداعية</strong>
+          <small>مشاهدة الأعمال الإبداعية</small>
+        </button>
+
+      </div>
+    </div>
+
+    <div id="category-detail">
+      <button class="btn outline back-button" id="back-button">
+        ← العودة إلى الأقسام
+      </button>
+
+      <div class="detail-heading">
+        <div class="eyebrow">SAMAA CREATIVE</div>
+        <h2 id="detail-title"></h2>
+        <p>الأعمال المنشورة في هذا القسم</p>
       </div>
 
+      <div id="detail-content"></div>
     </div>
+
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="container">
-
     <div class="eyebrow">LET'S CREATE TOGETHER</div>
 
     <h2>لديك فكرة؟ لنصنعها معاً</h2>
@@ -633,7 +679,6 @@ footer strong { color: var(--gold); }
        rel="noopener">
       تواصل معنا عبر واتساب
     </a>
-
   </div>
 </section>
 
@@ -650,7 +695,7 @@ footer strong { color: var(--gold); }
 document.getElementById('year').textContent =
   new Date().getFullYear();
 
-const portfolioCategories = [
+const categories = [
   'الإنتاج المرئي',
   'الإنتاج الصوتي',
   'التصوير والمونتاج',
@@ -659,250 +704,170 @@ const portfolioCategories = [
   'الأعمال الإبداعية'
 ];
 
-function assetUrl(path) {
-  if (!path) return '';
+let allWorks = [];
 
-  const value = String(path).trim();
+const categoryHome = document.getElementById('category-home');
+const categoryDetail = document.getElementById('category-detail');
+const detailTitle = document.getElementById('detail-title');
+const detailContent = document.getElementById('detail-content');
 
-  if (/^(https?:|data:|blob:)/i.test(value)) {
-    return value;
-  }
+function normalizeCategory(value) {
+  const category = String(value || '').trim();
 
-  if (value.startsWith('/')) {
-    return value;
-  }
-
-  if (value.startsWith('./')) {
-    return value;
-  }
-
-  return './' + value.replace(/^\/+/, '');
+  return categories.includes(category) ? category : '';
 }
 
-function createElement(tag, className, text) {
-  const element = document.createElement(tag);
+function mediaUrl(value) {
+  if (!value) return '';
 
-  if (className) {
-    element.className = className;
+  const url = String(value).trim();
+
+  if (/^(https?:|data:|blob:)/i.test(url)) {
+    return url;
   }
 
-  if (text !== undefined && text !== null) {
-    element.textContent = text;
+  if (url.startsWith('/')) {
+    return url;
   }
 
-  return element;
+  return './' + url.replace(/^\.?\//, '');
 }
 
-function normalizeCategory(category) {
-  const value = String(category || '').trim();
+function createWorkCard(work, type) {
+  const card = document.createElement('article');
+  card.className = 'work-card';
 
-  if (portfolioCategories.includes(value)) {
-    return value;
-  }
+  const info = document.createElement('div');
+  info.className = 'work-info';
 
-  return 'الأعمال الإبداعية';
-}
-
-function createWorkCard(work, category) {
-  const card = createElement('article', 'work');
-  const imagePath = assetUrl(work.image);
-  const videoPath = assetUrl(work.video);
-  const audioPath = assetUrl(work.audio);
-
-  const title = createElement(
-    'strong',
-    '',
-    work.title || 'عمل إبداعي'
-  );
-
-  const content = createElement('div', 'work-content');
-  content.appendChild(title);
-
-  const categoryLabel = createElement('small', '', category);
-  content.appendChild(categoryLabel);
+  const title = document.createElement('h4');
+  title.textContent = work.title || 'عمل إبداعي';
+  info.appendChild(title);
 
   if (work.description) {
-    content.appendChild(
-      createElement('p', '', work.description)
-    );
+    const description = document.createElement('p');
+    description.textContent = work.description;
+    info.appendChild(description);
   }
 
-  if (imagePath) {
-    const image = createElement('img', 'work-image');
-    image.src = imagePath;
-    image.alt = work.title || 'عمل من سماء الإبداع';
+  if (type === 'image' && work.image) {
+    const image = document.createElement('img');
+    image.src = mediaUrl(work.image);
+    image.alt = work.title || 'صورة من أعمال سماء الإبداع';
     image.loading = 'lazy';
-    image.onerror = function() {
-      this.style.display = 'none';
-    };
     card.appendChild(image);
   }
 
-  if (videoPath) {
-    const video = createElement('video', 'work-video-player');
+  if (type === 'video' && work.video) {
+    const video = document.createElement('video');
+    video.src = mediaUrl(work.video);
     video.controls = true;
     video.playsInline = true;
     video.preload = 'metadata';
-
-    const source = document.createElement('source');
-    source.src = videoPath;
-    source.type = 'video/mp4';
-
-    video.appendChild(source);
     card.appendChild(video);
   }
 
-  if (audioPath) {
+  if (type === 'audio' && work.audio) {
     const audio = document.createElement('audio');
+    audio.src = mediaUrl(work.audio);
     audio.controls = true;
     audio.preload = 'metadata';
-
-    const source = document.createElement('source');
-    source.src = audioPath;
-
-    if (/\.wav(\?|$)/i.test(audioPath)) {
-      source.type = 'audio/wav';
-    } else if (/\.mp3(\?|$)/i.test(audioPath)) {
-      source.type = 'audio/mpeg';
-    }
-
-    audio.appendChild(source);
-    content.appendChild(audio);
+    info.appendChild(audio);
   }
 
-  if (!imagePath && !videoPath && !audioPath) {
-    content.appendChild(
-      createElement('p', '', 'لا يوجد ملف مرفق لهذا العمل.')
-    );
-  }
-
-  card.appendChild(content);
+  card.appendChild(info);
   return card;
 }
 
-function renderPortfolio(works) {
-  const container = document.getElementById('portfolio-sections');
-  container.innerHTML = '';
+function addGroup(title, works, type) {
+  if (!works.length) return;
 
-  if (!works.length) {
-    const message = createElement(
-      'div',
-      'portfolio-message',
-      'لا توجد أعمال مضافة حالياً. ستظهر أعمالك هنا تلقائياً عند إضافتها من لوحة التحكم.'
-    );
-    container.appendChild(message);
-    return;
-  }
+  const group = document.createElement('div');
+  group.className = 'media-group';
 
-  const grouped = {};
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  group.appendChild(heading);
 
-  portfolioCategories.forEach(category => {
-    grouped[category] = [];
-  });
+  const grid = document.createElement('div');
+  grid.className = 'works-grid';
 
   works.forEach(work => {
-    if (!work || typeof work !== 'object') return;
-
-    const category = normalizeCategory(work.category);
-    grouped[category].push(work);
+    grid.appendChild(createWorkCard(work, type));
   });
 
-  portfolioCategories.forEach(category => {
-    const categoryWorks = grouped[category];
-
-    if (!categoryWorks.length) return;
-
-    const section = createElement('div', 'portfolio-category');
-    const heading = createElement(
-      'h3',
-      'portfolio-category-title',
-      category
-    );
-
-    section.appendChild(heading);
-
-    if (category === 'التصوير والمونتاج') {
-      const photos = categoryWorks.filter(
-        work => work.image && !work.video
-      );
-
-      const videos = categoryWorks.filter(
-        work => work.video
-      );
-
-      const otherWorks = categoryWorks.filter(
-        work => !work.image && !work.video
-      );
-
-      if (photos.length) {
-        section.appendChild(
-          createElement('h4', 'portfolio-subtitle', 'التصوير')
-        );
-
-        const photoGrid = createElement('div', 'portfolio-grid');
-
-        photos.forEach(work => {
-          photoGrid.appendChild(createWorkCard(work, category));
-        });
-
-        section.appendChild(photoGrid);
-      }
-
-      if (videos.length) {
-        section.appendChild(
-          createElement('h4', 'portfolio-subtitle', 'المونتاج')
-        );
-
-        const videoGrid = createElement('div', 'portfolio-grid');
-
-        videos.forEach(work => {
-          videoGrid.appendChild(createWorkCard(work, category));
-        });
-
-        section.appendChild(videoGrid);
-      }
-
-      if (otherWorks.length) {
-        const otherGrid = createElement('div', 'portfolio-grid');
-
-        otherWorks.forEach(work => {
-          otherGrid.appendChild(createWorkCard(work, category));
-        });
-
-        section.appendChild(otherGrid);
-      }
-
-    } else {
-      const grid = createElement('div', 'portfolio-grid');
-
-      categoryWorks.forEach(work => {
-        grid.appendChild(createWorkCard(work, category));
-      });
-
-      section.appendChild(grid);
-    }
-
-    container.appendChild(section);
-  });
-
-  if (!container.children.length) {
-    container.appendChild(
-      createElement(
-        'div',
-        'portfolio-message',
-        'لا توجد أعمال قابلة للعرض حالياً.'
-      )
-    );
-  }
+  group.appendChild(grid);
+  detailContent.appendChild(group);
 }
 
-async function loadPortfolio() {
-  const container = document.getElementById('portfolio-sections');
+function openCategory(category) {
+  const selected = normalizeCategory(category);
+  if (!selected) return;
 
+  categoryHome.hidden = true;
+  categoryDetail.style.display = 'block';
+  detailTitle.textContent = selected;
+  detailContent.innerHTML = '';
+
+  const works = allWorks.filter(work =>
+    normalizeCategory(work.category) === selected
+  );
+
+  if (selected === 'التصوير والمونتاج') {
+    const photos = works.filter(work => work.image);
+    const videos = works.filter(work => work.video);
+
+    addGroup('التصوير — الصور', photos, 'image');
+    addGroup('المونتاج — الفيديوهات', videos, 'video');
+
+  } else if (selected === 'الإنتاج الصوتي') {
+    const audioWorks = works.filter(work => work.audio);
+    addGroup('المقاطع الصوتية', audioWorks, 'audio');
+
+  } else {
+    const photos = works.filter(work => work.image);
+    const videos = works.filter(work => work.video);
+    const audio = works.filter(work => work.audio);
+
+    addGroup('الصور', photos, 'image');
+    addGroup('الفيديوهات', videos, 'video');
+    addGroup('المقاطع الصوتية', audio, 'audio');
+  }
+
+  if (!detailContent.children.length) {
+    const message = document.createElement('div');
+    message.className = 'empty-message';
+    message.textContent = 'لا توجد أعمال منشورة في هذا القسم حالياً.';
+    detailContent.appendChild(message);
+  }
+
+  document.getElementById('portfolio').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+}
+
+document.querySelectorAll('.category-card').forEach(button => {
+  button.addEventListener('click', () => {
+    openCategory(button.dataset.category);
+  });
+});
+
+document.getElementById('back-button').addEventListener('click', () => {
+  categoryDetail.style.display = 'none';
+  categoryHome.hidden = false;
+
+  document.getElementById('portfolio').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+});
+
+async function loadPortfolio() {
   try {
     const response = await fetch(
       './content/portfolio.json',
-      { cache: 'no-store' }
+      { cache:'no-store' }
     );
 
     if (!response.ok) {
@@ -910,22 +875,14 @@ async function loadPortfolio() {
     }
 
     const data = await response.json();
-    const works = Array.isArray(data.works) ? data.works : [];
 
-    renderPortfolio(works);
+    allWorks = Array.isArray(data.works)
+      ? data.works
+      : [];
 
   } catch (error) {
     console.error('Portfolio loading error:', error);
-
-    container.innerHTML = '';
-
-    container.appendChild(
-      createElement(
-        'div',
-        'portfolio-message',
-        'تعذر تحميل الأعمال حالياً. يرجى المحاولة لاحقاً.'
-      )
-    );
+    allWorks = [];
   }
 }
 
