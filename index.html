@@ -38,6 +38,8 @@ body {
   line-height:1.9;
 }
 
+body.lightbox-open { overflow:hidden; }
+
 a {
   text-decoration:none;
   color:inherit;
@@ -396,43 +398,78 @@ section { padding:85px 0; }
 
 .works-grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:start;
 }
 
 .work-card {
   overflow:hidden;
   border:1px solid var(--border);
-  border-radius:10px;
+  border-radius:13px;
   background:linear-gradient(145deg,#1b150e,#0e0b08);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  min-width:0;
 }
 
-.work-card img,
+.work-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+.image-viewer {
+  display:block;
+  width:100%;
+  border:0;
+  padding:0;
+  background:#030303;
+  cursor:zoom-in;
+  overflow:hidden;
+}
+
+.image-viewer img {
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 10;
+  object-fit:contain;
+  background:#030303;
+  transition:transform .4s;
+}
+
+.image-viewer:hover img {
+  transform:scale(1.035);
+}
+
 .work-card video {
   width:100%;
-  max-height:340px;
+  aspect-ratio:16 / 10;
   object-fit:contain;
   display:block;
   background:#030303;
 }
 
-.work-info { padding:16px; }
+.work-info { padding:17px; }
 
 .work-info h4 {
   color:var(--light-gold);
   font-size:17px;
+  line-height:1.7;
 }
 
 .work-info p {
   color:var(--muted);
   font-size:13px;
-  margin-top:5px;
+  margin-top:6px;
+  overflow-wrap:anywhere;
 }
 
 .work-card audio {
   display:block;
   width:100%;
-  margin-top:13px;
+  margin-top:15px;
+  accent-color:var(--gold);
+  border-radius:30px;
 }
 
 .empty-message {
@@ -442,6 +479,71 @@ section { padding:85px 0; }
   border-radius:10px;
   color:var(--muted);
   background:var(--panel);
+}
+
+/* نافذة تكبير الصور */
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:rgba(0,0,0,.94);
+  backdrop-filter:blur(9px);
+}
+
+.lightbox[hidden] { display:none; }
+
+.lightbox-content {
+  position:relative;
+  width:min(100%,1050px);
+  max-height:90vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.lightbox-image {
+  display:block;
+  max-width:100%;
+  max-height:78vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  box-shadow:0 0 35px rgba(214,173,98,.15);
+}
+
+.lightbox-caption {
+  color:var(--light-gold);
+  text-align:center;
+  font-size:15px;
+}
+
+.lightbox-close {
+  position:fixed;
+  top:18px;
+  left:20px;
+  width:45px;
+  height:45px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:#171008;
+  color:var(--light-gold);
+  font-size:27px;
+  cursor:pointer;
+  line-height:1;
+  z-index:1001;
+}
+
+.lightbox-close:hover {
+  background:var(--gold);
+  color:#171008;
 }
 
 .contact {
@@ -499,6 +601,12 @@ footer strong { color:var(--gold); }
 
 [hidden] { display:none !important; }
 
+button:focus-visible,
+a:focus-visible {
+  outline:2px solid var(--light-gold);
+  outline-offset:4px;
+}
+
 @media(max-width:750px) {
   .nav {
     padding:12px 0;
@@ -532,6 +640,15 @@ footer strong { color:var(--gold); }
 
   .contact-buttons .btn {
     width:100%;
+  }
+
+  .lightbox { padding:12px; }
+
+  .lightbox-image { max-height:75vh; }
+
+  .lightbox-close {
+    top:10px;
+    left:10px;
   }
 
   section { padding:65px 0; }
@@ -671,7 +788,7 @@ footer strong { color:var(--gold); }
 
       <div class="category-grid">
 
-        <button class="category-card"
+        <button type="button" class="category-card"
           data-category="الإنتاج المرئي"
           style="--cover:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85')">
           <span class="category-card-content">
@@ -682,7 +799,7 @@ footer strong { color:var(--gold); }
           </span>
         </button>
 
-        <button class="category-card"
+        <button type="button" class="category-card"
           data-category="الإنتاج الصوتي"
           style="--cover:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85')">
           <span class="category-card-content">
@@ -693,7 +810,7 @@ footer strong { color:var(--gold); }
           </span>
         </button>
 
-        <button class="category-card"
+        <button type="button" class="category-card"
           data-category="التصوير والمونتاج"
           style="--cover:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85')">
           <span class="category-card-content">
@@ -704,7 +821,7 @@ footer strong { color:var(--gold); }
           </span>
         </button>
 
-        <button class="category-card"
+        <button type="button" class="category-card"
           data-category="صناعة المحتوى"
           style="--cover:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')">
           <span class="category-card-content">
@@ -715,7 +832,7 @@ footer strong { color:var(--gold); }
           </span>
         </button>
 
-        <button class="category-card"
+        <button type="button" class="category-card"
           data-category="الهوية البصرية"
           style="--cover:url('https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85')">
           <span class="category-card-content">
@@ -726,7 +843,7 @@ footer strong { color:var(--gold); }
           </span>
         </button>
 
-        <button class="category-card"
+        <button type="button" class="category-card"
           data-category="الأعمال الإبداعية"
           style="--cover:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')">
           <span class="category-card-content">
@@ -741,7 +858,7 @@ footer strong { color:var(--gold); }
     </div>
 
     <div id="category-detail">
-      <button class="btn btn-outline back-button" id="back-button">
+      <button type="button" class="btn btn-outline back-button" id="back-button">
         ← العودة إلى الأقسام
       </button>
 
@@ -757,8 +874,6 @@ footer strong { color:var(--gold); }
   </div>
 </section>
 
-<!-- قسم التواصل الجديد -->
-
 <section class="contact" id="contact">
   <div class="container">
     <div class="eyebrow">LET'S CREATE TOGETHER</div>
@@ -767,8 +882,7 @@ footer strong { color:var(--gold); }
 
     <div class="contact-buttons">
 
-      <a class="btn"
-         href="tel:+966501614634">
+      <a class="btn" href="tel:+966501614634">
         ☎ اتصال هاتفي
       </a>
 
@@ -805,6 +919,19 @@ footer strong { color:var(--gold); }
   </div>
 </footer>
 
+<!-- نافذة تكبير الصور -->
+<div class="lightbox" id="lightbox" role="dialog"
+     aria-modal="true" aria-label="عرض الصورة"
+     aria-hidden="true" hidden>
+  <button type="button" class="lightbox-close"
+          id="lightbox-close" aria-label="إغلاق الصورة">×</button>
+
+  <div class="lightbox-content">
+    <img class="lightbox-image" id="lightbox-image" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+</div>
+
 <script>
 document.getElementById('year').textContent =
   new Date().getFullYear();
@@ -825,6 +952,13 @@ const categoryDetail = document.getElementById('category-detail');
 const detailTitle = document.getElementById('detail-title');
 const detailContent = document.getElementById('detail-content');
 
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+
+let lastFocusedElement = null;
+
 function normalizeCategory(value) {
   const category = String(value || '').trim();
   return categories.includes(category) ? category : '';
@@ -844,6 +978,58 @@ function mediaUrl(value) {
   return './' + url.replace(/^\.?\//, '');
 }
 
+/* فتح الصورة بالحجم الكبير */
+
+function openLightbox(image) {
+  if (!image || !image.src) return;
+
+  lastFocusedElement = document.activeElement;
+
+  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.alt = image.alt || 'صورة من أعمال سماء الإبداع';
+
+  lightboxCaption.textContent =
+    image.dataset.title || image.alt || '';
+
+  lightbox.hidden = false;
+  lightbox.setAttribute('aria-hidden', 'false');
+
+  document.body.classList.add('lightbox-open');
+  lightboxClose.focus();
+}
+
+function closeLightbox() {
+  if (lightbox.hidden) return;
+
+  lightbox.hidden = true;
+  lightbox.setAttribute('aria-hidden', 'true');
+
+  lightboxImage.src = '';
+  lightboxCaption.textContent = '';
+
+  document.body.classList.remove('lightbox-open');
+
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+});
+
+/* إنشاء بطاقات الأعمال */
+
 function createWorkCard(work, type) {
   const card = document.createElement('article');
   card.className = 'work-card';
@@ -862,11 +1048,27 @@ function createWorkCard(work, type) {
   }
 
   if (type === 'image' && work.image) {
+    const imageButton = document.createElement('button');
+    imageButton.type = 'button';
+    imageButton.className = 'image-viewer';
+    imageButton.setAttribute(
+      'aria-label',
+      'تكبير الصورة: ' + (work.title || 'عمل إبداعي')
+    );
+
     const image = document.createElement('img');
     image.src = mediaUrl(work.image);
     image.alt = work.title || 'صورة من أعمال سماء الإبداع';
+    image.dataset.title = work.title || '';
     image.loading = 'lazy';
-    card.appendChild(image);
+
+    imageButton.appendChild(image);
+
+    imageButton.addEventListener('click', () => {
+      openLightbox(image);
+    });
+
+    card.appendChild(imageButton);
   }
 
   if (type === 'video' && work.video) {
@@ -883,12 +1085,15 @@ function createWorkCard(work, type) {
     audio.src = mediaUrl(work.audio);
     audio.controls = true;
     audio.preload = 'metadata';
+    audio.setAttribute('aria-label', work.title || 'مقطع صوتي');
     info.appendChild(audio);
   }
 
   card.appendChild(info);
   return card;
 }
+
+/* تنظيم الأعمال حسب نوع الوسائط */
 
 function addGroup(title, works, type) {
   if (!works.length) return;
@@ -910,6 +1115,8 @@ function addGroup(title, works, type) {
   group.appendChild(grid);
   detailContent.appendChild(group);
 }
+
+/* فتح القسم المختار */
 
 function openCategory(category) {
   const selected = normalizeCategory(category);
@@ -984,6 +1191,8 @@ document.querySelectorAll('.category-card').forEach(button => {
   });
 });
 
+/* العودة إلى الأقسام */
+
 document.getElementById('back-button').addEventListener('click', () => {
   categoryDetail.style.display = 'none';
   categoryHome.hidden = false;
@@ -993,6 +1202,20 @@ document.getElementById('back-button').addEventListener('click', () => {
     block:'start'
   });
 });
+
+/* عدم تشغيل أكثر من ملف صوتي في الوقت نفسه */
+
+document.addEventListener('play', event => {
+  if (event.target.tagName !== 'AUDIO') return;
+
+  document.querySelectorAll('audio').forEach(audio => {
+    if (audio !== event.target) {
+      audio.pause();
+    }
+  });
+}, true);
+
+/* تحميل الأعمال من ملف portfolio.json */
 
 async function loadPortfolio() {
   try {
