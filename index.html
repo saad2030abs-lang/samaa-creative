@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -301,6 +302,8 @@ section { padding:85px 0; }
   color:white;
   transition:.35s;
   isolation:isolate;
+  width:100%;
+  font-family:inherit;
 }
 
 .category-card::before {
@@ -459,6 +462,30 @@ section { padding:85px 0; }
   margin:12px 0 25px;
 }
 
+.contact-buttons {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:30px;
+}
+
+.contact-buttons .btn {
+  min-width:210px;
+  font-size:14px;
+}
+
+.contact-buttons .btn-outline {
+  background:transparent;
+  color:var(--gold);
+}
+
+.contact-buttons .btn-outline:hover {
+  background:var(--gold);
+  color:#171008;
+}
+
 footer {
   text-align:center;
   padding:28px 15px;
@@ -497,6 +524,15 @@ footer strong { color:var(--gold); }
   .about-image { min-height:250px; }
 
   .category-card { min-height:205px; }
+
+  .contact-buttons {
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .contact-buttons .btn {
+    width:100%;
+  }
 
   section { padding:65px 0; }
 }
@@ -721,18 +757,41 @@ footer strong { color:var(--gold); }
   </div>
 </section>
 
+<!-- قسم التواصل الجديد -->
+
 <section class="contact" id="contact">
   <div class="container">
     <div class="eyebrow">LET'S CREATE TOGETHER</div>
     <h2>حيث يلتقي الفن بالإبداع</h2>
     <p>لديك فكرة؟ يسعدنا أن نصنعها معك.</p>
 
-    <a class="btn"
-       href="https://wa.me/966501614634"
-       target="_blank"
-       rel="noopener">
-      تواصل معنا عبر واتساب
-    </a>
+    <div class="contact-buttons">
+
+      <a class="btn"
+         href="tel:+966501614634">
+        ☎ اتصال هاتفي
+      </a>
+
+      <a class="btn btn-outline"
+         href="https://wa.me/966501614634"
+         target="_blank"
+         rel="noopener">
+        ◉ واتساب
+      </a>
+
+      <a class="btn btn-outline"
+         href="https://www.instagram.com/sama_a2493/"
+         target="_blank"
+         rel="noopener">
+        ◎ إنستغرام
+      </a>
+
+      <a class="btn btn-outline"
+         href="mailto:samaa1creative@gmail.com">
+        ✉ البريد الإلكتروني
+      </a>
+
+    </div>
   </div>
 </section>
 
