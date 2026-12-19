@@ -190,27 +190,38 @@ header{
 }
 .service-card:hover{background:#19130b;transform:translateY(-4px)}
 
-/* الخلفية السينمائية لبطاقة الهوية البصرية فقط */
-.identity-service-card{
-  background:
-    linear-gradient(0deg,rgba(8,7,5,.97) 0%,rgba(8,7,5,.72) 55%,rgba(8,7,5,.35) 100%),
-    linear-gradient(120deg,rgba(216,173,98,.18),transparent 65%),
-    url("https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=1000&q=85") center/cover;
-  border-color:rgba(216,173,98,.45);
+/* خلفية سينمائية ثابتة لبطاقة الهوية البصرية فقط */
+.services-grid .service-card.identity-service-card{
+  background-color:#0d0b08 !important;
+  background-image:
+    linear-gradient(0deg,rgba(8,7,5,.94) 0%,rgba(8,7,5,.64) 55%,rgba(8,7,5,.25) 100%),
+    linear-gradient(120deg,rgba(216,173,98,.22),transparent 70%),
+    url("https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85") !important;
+  background-position:center,center,center !important;
+  background-size:cover,cover,cover !important;
+  background-repeat:no-repeat !important;
+  border:1px solid rgba(216,173,98,.55);
 }
-.identity-service-card:hover{
-  background:
-    linear-gradient(0deg,rgba(8,7,5,.92) 0%,rgba(8,7,5,.55) 60%,rgba(8,7,5,.18) 100%),
-    linear-gradient(120deg,rgba(216,173,98,.28),transparent 65%),
-    url("https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=1000&q=85") center/cover;
+
+.services-grid .service-card.identity-service-card:hover{
+  background-color:#0d0b08 !important;
+  background-image:
+    linear-gradient(0deg,rgba(8,7,5,.82) 0%,rgba(8,7,5,.42) 60%,rgba(8,7,5,.12) 100%),
+    linear-gradient(120deg,rgba(216,173,98,.3),transparent 70%),
+    url("https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85") !important;
+  background-position:center,center,center !important;
+  background-size:cover,cover,cover !important;
   border-color:var(--gold2);
 }
+
 .identity-service-card > *{
   position:relative;
   z-index:1;
 }
+
 .identity-service-card .service-icon{
-  text-shadow:0 0 18px rgba(243,214,155,.65);
+  color:var(--gold2);
+  text-shadow:0 0 18px rgba(243,214,155,.75);
 }
 
 .service-number{font-size:12px;color:var(--gold);letter-spacing:2px}
