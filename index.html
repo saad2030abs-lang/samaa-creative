@@ -268,6 +268,28 @@ section { padding: 90px 0; }
 }
 
 /* PORTFOLIO */
+#portfolio {
+  background: #080808;
+}
+
+.portfolio-category {
+  margin-bottom: 48px;
+}
+
+.portfolio-category-title {
+  color: var(--gold);
+  font-size: 23px;
+  border-bottom: 1px solid rgba(213,173,98,.3);
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+}
+
+.portfolio-subtitle {
+  color: var(--gold-light);
+  font-size: 17px;
+  margin: 25px 0 15px;
+}
+
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -275,71 +297,82 @@ section { padding: 90px 0; }
 }
 
 .work {
-  min-height: 260px;
-  position: relative;
-  border-radius: 7px;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid rgba(213,173,98,.2);
+  border-radius: 8px;
   overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-color: var(--panel);
-  border: 1px solid rgba(213,173,98,.15);
   transition: .3s;
 }
 
 .work:hover {
   border-color: var(--gold);
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
 
-.work:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(0,0,0,.92), transparent 75%);
-  pointer-events: none;
+.work-image,
+.work-video-player {
+  display: block;
+  width: 100%;
+  background: #080808;
+  object-fit: cover;
+}
+
+.work-image {
+  height: 220px;
+}
+
+.work-video-player {
+  max-height: 260px;
 }
 
 .work-content {
-  position: absolute;
-  bottom: 15px;
-  right: 18px;
-  left: 18px;
-  z-index: 1;
+  padding: 15px;
 }
 
 .work-content strong {
   display: block;
   color: var(--gold-light);
-  font-weight: 800;
   font-size: 17px;
+  font-weight: 800;
 }
 
 .work-content small {
   display: block;
   color: #ddd;
   font-size: 12px;
+  margin-top: 3px;
 }
 
 .work-content p {
-  color: #eee;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 5px;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 7px;
 }
 
-.work-video {
+.work audio {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  accent-color: var(--gold);
+}
+
+.media-link {
   display: inline-block;
   color: var(--gold-light);
-  font-size: 13px;
-  margin-top: 7px;
   text-decoration: underline;
+  font-size: 13px;
+  margin-top: 10px;
 }
 
 .portfolio-message {
   color: var(--muted);
   text-align: center;
-  grid-column: 1 / -1;
-  padding: 25px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid #29251e;
+  border-radius: 8px;
 }
 
 /* CONTACT */
@@ -460,7 +493,6 @@ footer strong { color: var(--gold); }
 
     <div class="about-text">
       <div class="eyebrow">من نحن</div>
-
       <h3>رؤية إبداعية بلا حدود</h3>
 
       <p>
@@ -538,29 +570,45 @@ footer strong { color: var(--gold); }
     <div class="section-title">
       <small>OUR PORTFOLIO</small>
       <h2>مساحة الإبداع</h2>
-      <p>نماذج من المجالات التي نصنع فيها الفرق.</p>
+      <p>أعمالنا المرئية والسمعية والإبداعية.</p>
     </div>
 
-    <div class="portfolio-grid" id="portfolio-grid">
+    <div id="portfolio-sections">
 
-      <div class="work"
-        style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80')">
-        <div class="work-content">
-          <strong>الإنتاج السينمائي</strong>
-        </div>
+      <div class="portfolio-message" id="portfolio-loading">
+        جارٍ تحميل الأعمال...
       </div>
 
-      <div class="work"
-        style="background-image:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80')">
-        <div class="work-content">
-          <strong>التصوير الإبداعي</strong>
-        </div>
-      </div>
+      <div id="portfolio-fallback" hidden>
+        <div class="portfolio-grid">
 
-      <div class="work"
-        style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80')">
-        <div class="work-content">
-          <strong>الإنتاج الصوتي</strong>
+          <article class="work">
+            <img class="work-image"
+              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80"
+              alt="الإنتاج السينمائي">
+            <div class="work-content">
+              <strong>الإنتاج السينمائي</strong>
+            </div>
+          </article>
+
+          <article class="work">
+            <img class="work-image"
+              src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80"
+              alt="التصوير الإبداعي">
+            <div class="work-content">
+              <strong>التصوير الإبداعي</strong>
+            </div>
+          </article>
+
+          <article class="work">
+            <img class="work-image"
+              src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80"
+              alt="الإنتاج الصوتي">
+            <div class="work-content">
+              <strong>الإنتاج الصوتي</strong>
+            </div>
+          </article>
+
         </div>
       </div>
 
@@ -602,12 +650,259 @@ footer strong { color: var(--gold); }
 document.getElementById('year').textContent =
   new Date().getFullYear();
 
+const portfolioCategories = [
+  'الإنتاج المرئي',
+  'الإنتاج الصوتي',
+  'التصوير والمونتاج',
+  'صناعة المحتوى',
+  'الهوية البصرية',
+  'الأعمال الإبداعية'
+];
+
+function assetUrl(path) {
+  if (!path) return '';
+
+  const value = String(path).trim();
+
+  if (/^(https?:|data:|blob:)/i.test(value)) {
+    return value;
+  }
+
+  if (value.startsWith('/')) {
+    return value;
+  }
+
+  if (value.startsWith('./')) {
+    return value;
+  }
+
+  return './' + value.replace(/^\/+/, '');
+}
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined && text !== null) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function normalizeCategory(category) {
+  const value = String(category || '').trim();
+
+  if (portfolioCategories.includes(value)) {
+    return value;
+  }
+
+  return 'الأعمال الإبداعية';
+}
+
+function createWorkCard(work, category) {
+  const card = createElement('article', 'work');
+  const imagePath = assetUrl(work.image);
+  const videoPath = assetUrl(work.video);
+  const audioPath = assetUrl(work.audio);
+
+  const title = createElement(
+    'strong',
+    '',
+    work.title || 'عمل إبداعي'
+  );
+
+  const content = createElement('div', 'work-content');
+  content.appendChild(title);
+
+  const categoryLabel = createElement('small', '', category);
+  content.appendChild(categoryLabel);
+
+  if (work.description) {
+    content.appendChild(
+      createElement('p', '', work.description)
+    );
+  }
+
+  if (imagePath) {
+    const image = createElement('img', 'work-image');
+    image.src = imagePath;
+    image.alt = work.title || 'عمل من سماء الإبداع';
+    image.loading = 'lazy';
+    image.onerror = function() {
+      this.style.display = 'none';
+    };
+    card.appendChild(image);
+  }
+
+  if (videoPath) {
+    const video = createElement('video', 'work-video-player');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+
+    const source = document.createElement('source');
+    source.src = videoPath;
+    source.type = 'video/mp4';
+
+    video.appendChild(source);
+    card.appendChild(video);
+  }
+
+  if (audioPath) {
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.preload = 'metadata';
+
+    const source = document.createElement('source');
+    source.src = audioPath;
+
+    if (/\.wav(\?|$)/i.test(audioPath)) {
+      source.type = 'audio/wav';
+    } else if (/\.mp3(\?|$)/i.test(audioPath)) {
+      source.type = 'audio/mpeg';
+    }
+
+    audio.appendChild(source);
+    content.appendChild(audio);
+  }
+
+  if (!imagePath && !videoPath && !audioPath) {
+    content.appendChild(
+      createElement('p', '', 'لا يوجد ملف مرفق لهذا العمل.')
+    );
+  }
+
+  card.appendChild(content);
+  return card;
+}
+
+function renderPortfolio(works) {
+  const container = document.getElementById('portfolio-sections');
+  container.innerHTML = '';
+
+  if (!works.length) {
+    const message = createElement(
+      'div',
+      'portfolio-message',
+      'لا توجد أعمال مضافة حالياً. ستظهر أعمالك هنا تلقائياً عند إضافتها من لوحة التحكم.'
+    );
+    container.appendChild(message);
+    return;
+  }
+
+  const grouped = {};
+
+  portfolioCategories.forEach(category => {
+    grouped[category] = [];
+  });
+
+  works.forEach(work => {
+    if (!work || typeof work !== 'object') return;
+
+    const category = normalizeCategory(work.category);
+    grouped[category].push(work);
+  });
+
+  portfolioCategories.forEach(category => {
+    const categoryWorks = grouped[category];
+
+    if (!categoryWorks.length) return;
+
+    const section = createElement('div', 'portfolio-category');
+    const heading = createElement(
+      'h3',
+      'portfolio-category-title',
+      category
+    );
+
+    section.appendChild(heading);
+
+    if (category === 'التصوير والمونتاج') {
+      const photos = categoryWorks.filter(
+        work => work.image && !work.video
+      );
+
+      const videos = categoryWorks.filter(
+        work => work.video
+      );
+
+      const otherWorks = categoryWorks.filter(
+        work => !work.image && !work.video
+      );
+
+      if (photos.length) {
+        section.appendChild(
+          createElement('h4', 'portfolio-subtitle', 'التصوير')
+        );
+
+        const photoGrid = createElement('div', 'portfolio-grid');
+
+        photos.forEach(work => {
+          photoGrid.appendChild(createWorkCard(work, category));
+        });
+
+        section.appendChild(photoGrid);
+      }
+
+      if (videos.length) {
+        section.appendChild(
+          createElement('h4', 'portfolio-subtitle', 'المونتاج')
+        );
+
+        const videoGrid = createElement('div', 'portfolio-grid');
+
+        videos.forEach(work => {
+          videoGrid.appendChild(createWorkCard(work, category));
+        });
+
+        section.appendChild(videoGrid);
+      }
+
+      if (otherWorks.length) {
+        const otherGrid = createElement('div', 'portfolio-grid');
+
+        otherWorks.forEach(work => {
+          otherGrid.appendChild(createWorkCard(work, category));
+        });
+
+        section.appendChild(otherGrid);
+      }
+
+    } else {
+      const grid = createElement('div', 'portfolio-grid');
+
+      categoryWorks.forEach(work => {
+        grid.appendChild(createWorkCard(work, category));
+      });
+
+      section.appendChild(grid);
+    }
+
+    container.appendChild(section);
+  });
+
+  if (!container.children.length) {
+    container.appendChild(
+      createElement(
+        'div',
+        'portfolio-message',
+        'لا توجد أعمال قابلة للعرض حالياً.'
+      )
+    );
+  }
+}
+
 async function loadPortfolio() {
-  const grid = document.getElementById('portfolio-grid');
+  const container = document.getElementById('portfolio-sections');
 
   try {
     const response = await fetch(
-      '/samaa-creative/content/portfolio.json'
+      './content/portfolio.json',
+      { cache: 'no-store' }
     );
 
     if (!response.ok) {
@@ -617,58 +912,20 @@ async function loadPortfolio() {
     const data = await response.json();
     const works = Array.isArray(data.works) ? data.works : [];
 
-    // إذا لم تتم إضافة أعمال بعد، تبقى الصور الافتراضية ظاهرة.
-    if (works.length === 0) {
-      return;
-    }
-
-    grid.innerHTML = '';
-
-    works.forEach(work => {
-      const card = document.createElement('article');
-      card.className = 'work';
-
-      if (work.image) {
-        card.style.backgroundImage =
-          'url("' + work.image + '")';
-      }
-
-      const content = document.createElement('div');
-      content.className = 'work-content';
-
-      const title = document.createElement('strong');
-      title.textContent = work.title || 'عمل إبداعي';
-      content.appendChild(title);
-
-      if (work.category) {
-        const category = document.createElement('small');
-        category.textContent = work.category;
-        content.appendChild(category);
-      }
-
-      if (work.description) {
-        const description = document.createElement('p');
-        description.textContent = work.description;
-        content.appendChild(description);
-      }
-
-      if (work.video) {
-        const video = document.createElement('a');
-        video.className = 'work-video';
-        video.textContent = 'مشاهدة الفيديو';
-        video.href = work.video;
-        video.target = '_blank';
-        video.rel = 'noopener noreferrer';
-        content.appendChild(video);
-      }
-
-      card.appendChild(content);
-      grid.appendChild(card);
-    });
+    renderPortfolio(works);
 
   } catch (error) {
     console.error('Portfolio loading error:', error);
-    // عند تعذر التحميل تبقى الأعمال الافتراضية ظاهرة.
+
+    container.innerHTML = '';
+
+    container.appendChild(
+      createElement(
+        'div',
+        'portfolio-message',
+        'تعذر تحميل الأعمال حالياً. يرجى المحاولة لاحقاً.'
+      )
+    );
   }
 }
 
