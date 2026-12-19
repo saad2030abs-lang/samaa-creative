@@ -4,86 +4,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سماء الإبداع</title>
+<meta name="theme-color" content="#080808">
+<meta name="description" content="سماء الإبداع للإنتاج المرئي والسمعي - نصنع الإبداع ونروي القصص بالصورة والصوت.">
+<title>سماء الإبداع | للإنتاج المرئي والسمعي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-* {box-sizing:border-box}
+:root {
+  --gold: #d5ad62;
+  --gold-light: #f2d99b;
+  --black: #080808;
+  --panel: #141414;
+  --white: #f7f3eb;
+  --muted: #aaa39a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:#0d1224;
-  color:white;
-  text-align:center;
+  font-family: 'Cairo', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.9;
 }
+a { text-decoration: none; color: inherit; }
+.container { width: min(1120px, 90%); margin: auto; }
+
 header {
-  padding:25px;
-  background:#151d38;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8,8,8,.94);
+  border-bottom: 1px solid rgba(213,173,98,.2);
+  backdrop-filter: blur(12px);
 }
-header h1 {
-  color:#d7b7ff;
-  font-size:32px;
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
+.logo {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: 900;
+}
+.logo span { display: block; font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+nav { display: flex; gap: 23px; flex-wrap: wrap; }
+nav a { font-size: 13px; color: #eee; transition: .3s; }
+nav a:hover { color: var(--gold); }
+
 .hero {
-  padding:90px 20px;
-  background:linear-gradient(135deg,#22204e,#563c83,#172d50);
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.3), #080808 95%),
+    linear-gradient(0deg, #080808, transparent 65%),
+    url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
-.hero h2 {font-size:36px}
-.hero p {
-  font-size:19px;
-  line-height:2;
+.hero-content { max-width: 700px; padding: 100px 0; }
+.eyebrow { color: var(--gold); letter-spacing: 3px; font-size: 13px; font-weight: 700; }
+.hero h1 {
+  font-size: clamp(38px, 7vw, 75px);
+  line-height: 1.35;
+  margin: 18px 0;
+  font-weight: 900;
 }
+.hero h1 span { color: var(--gold); }
+.hero p { color: #d0cbc2; font-size: 17px; max-width: 570px; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
 .btn {
-  display:inline-block;
-  background:#d7b7ff;
-  color:#17132c;
-  padding:14px 30px;
-  border-radius:30px;
-  text-decoration:none;
-  font-weight:bold;
+  display: inline-block;
+  padding: 12px 27px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  color: var(--black);
+  background: var(--gold);
+  font-weight: 800;
+  transition: .3s;
 }
-section {padding:45px 20px}
-h2 {color:#d7b7ff}
+.btn:hover { background: transparent; color: var(--gold); }
+.btn.outline { color: var(--gold); background: transparent; }
+.btn.outline:hover { background: var(--gold); color: #080808; }
+
+section { padding: 90px 0; }
+.section-title { text-align: center; margin-bottom: 48px; }
+.section-title small { color: var(--gold); letter-spacing: 2px; }
+.section-title h2 { font-size: clamp(27px,4vw,42px); margin-top: 8px; }
+.section-title p { color: var(--muted); margin-top: 8px; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+.about-image {
+  min-height: 360px;
+  border: 1px solid rgba(213,173,98,.5);
+  border-radius: 8px;
+  background: url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85') center/cover;
+}
+.about-text h3 { color: var(--gold); font-size: 27px; margin-bottom: 16px; }
+.about-text p { color: var(--muted); margin-bottom: 15px; }
+
+.services { background: #101010; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.card {
+  background: var(--panel);
+  padding: 30px 24px;
+  border: 1px solid #29251e;
+  border-radius: 8px;
+  transition: .3s;
+}
+.card:hover { transform: translateY(-7px); border-color: var(--gold); }
+.card .symbol { font-size: 35px; color: var(--gold); }
+.card h3 { color: var(--gold-light); margin: 13px 0 8px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.work {
+  min-height: 230px;
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+.work:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,.9), transparent 70%);
+}
+.work span {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1;
+  color: var(--gold-light);
+  font-weight: 800;
+}
+
+.contact {
+  text-align: center;
+  background: linear-gradient(135deg,#17130d,#080808);
+}
+.contact p { color: var(--muted); margin: 12px auto 25px; }
 footer {
-  background:#151d38;
-  padding:25px;
-  color:#bbb;
+  padding: 28px 0;
+  text-align: center;
+  border-top: 1px solid #29251e;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer strong { color: var(--gold); }
+
+@media(max-width:750px) {
+  .nav { padding: 12px 0; flex-direction: column; }
+  nav { justify-content: center; gap: 12px 18px; }
+  .hero { min-height: 570px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .cards, .portfolio-grid { grid-template-columns: 1fr; }
+  .about-image { min-height: 250px; }
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<h1>سماء الإبداع</h1>
-<p>نحو أفكار بلا حدود</p>
+  <div class="container nav">
+    <a class="logo" href="#home">سماء الإبداع
+      <span>CREATIVE SKY</span>
+    </a>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#portfolio">أعمالنا</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
 </header>
 
-<div class="hero">
-<h2>أهلاً بك في سماء الإبداع</h2>
-<p>
-حيث تتحول الأفكار إلى إبداعات،
-ونصنع من الخيال واقعاً مميزاً.
-</p>
-<a class="btn" href="#about">اكتشف عالمنا</a>
-</div>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">CREATIVITY • VISION • EXCELLENCE</div>
+    <h1>نصنع الإبداع<br>ونحوّل <span>الخيال</span> إلى واقع</h1>
+    <p>سماء الإبداع للإنتاج المرئي والسمعي، حيث تلتقي الرؤية الفنية بالتقنيات الحديثة لصناعة محتوى يترك أثراً.</p>
+    <div class="actions">
+      <a class="btn" href="#services">اكتشف خدماتنا</a>
+      <a class="btn outline" href="#contact">تواصل معنا</a>
+    </div>
+  </div>
+</section>
 
 <section id="about">
-<h2>من نحن؟</h2>
-<p>
-سماء الإبداع مساحة تجمع الابتكار
-والتميز والشغف بصناعة الأفكار الجميلة.
-نسعى دائماً لتقديم تجربة إبداعية مختلفة.
-</p>
+  <div class="container about-grid">
+    <div class="about-image"></div>
+    <div class="about-text">
+      <div class="eyebrow">من نحن</div>
+      <h3>رؤية إبداعية بلا حدود</h3>
+      <p>سماء الإبداع مساحة تجمع الفن والتقنية لتقديم تجارب مرئية وسمعية مميزة.</p>
+      <p>نؤمن بأن كل فكرة تستحق أن تُروى بأسلوب استثنائي، وكل قصة يمكن أن تتحول إلى تجربة لا تُنسى.</p>
+      <p>نسعى إلى تقديم أعمال تجمع بين الجودة والابتكار والهوية البصرية الراقية.</p>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>رؤيتنا</h2>
-<p>
-الإبداع بلا حدود، والتميز هو هدفنا.
-</p>
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title">
+      <small>WHAT WE DO</small>
+      <h2>خدماتنا الإبداعية</h2>
+      <p>نحوّل أفكارك إلى أعمال مرئية وسمعية متكاملة.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="symbol">✦</div>
+        <h3>الإنتاج المرئي</h3>
+        <p>إنتاج الفيديو والمحتوى المرئي بأسلوب سينمائي احترافي.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">♫</div>
+        <h3>الإنتاج الصوتي</h3>
+        <p>تسجيل ومعالجة وإنتاج المحتوى الصوتي بجودة مميزة.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">◈</div>
+        <h3>التصوير والمونتاج</h3>
+        <p>تصوير إبداعي ومونتاج يحوّل اللحظات إلى قصص بصرية.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">✧</div>
+        <h3>صناعة المحتوى</h3>
+        <p>أفكار ومحتوى رقمي يعكس هوية العلامات والمشاريع.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">◎</div>
+        <h3>الهوية البصرية</h3>
+        <p>تصاميم وعناصر بصرية تمنح مشروعك حضوراً مميزاً.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">❖</div>
+        <h3>الأعمال الإبداعية</h3>
+        <p>حلول فنية وإنتاجية مصممة لتناسب أهدافك ورؤيتك.</p>
+      </article>
+    </div>
+  </div>
 </section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="section-title">
+      <small>OUR PORTFOLIO</small>
+      <h2>مساحة الإبداع</h2>
+      <p>نماذج من المجالات التي نصنع فيها الفرق.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="work" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80')">
+        <span>الإنتاج السينمائي</span>
+      </div>
+      <div class="work" style="background-image:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80')">
+        <span>التصوير الإبداعي</span>
+      </div>
+      <div class="work" style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80')">
+        <span>الإنتاج الصوتي</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="eyebrow">LET'S CREATE TOGETHER</div>
+    <h2>لديك فكرة؟ لنصنعها معاً</h2>
+    <p>يسعدنا التواصل معك وتحويل أفكارك إلى تجربة إبداعية.</p>
+    <a class="btn" href="https://wa.me/966501614634" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
+  </div>
+</section>
+</main>
 
 <footer>
-<p>© 2026 سماء الإبداع - جميع الحقوق محفوظة</p>
+  <div class="container">
+    <strong>سماء الإبداع</strong> — للإنتاج المرئي والسمعي
+    <p>جميع الحقوق محفوظة © <span id="year"></span></p>
+  </div>
 </footer>
 
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
