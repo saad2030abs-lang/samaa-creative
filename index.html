@@ -28,9 +28,7 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Cairo', sans-serif;
@@ -108,9 +106,7 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover {
-  color: var(--gold);
-}
+nav a:hover { color: var(--gold); }
 
 /* HERO */
 .hero {
@@ -144,9 +140,7 @@ nav a:hover {
   font-weight: 900;
 }
 
-.hero h1 span {
-  color: var(--gold);
-}
+.hero h1 span { color: var(--gold); }
 
 .hero p {
   color: #d0cbc2;
@@ -188,9 +182,7 @@ nav a:hover {
 }
 
 /* SECTIONS */
-section {
-  padding: 90px 0;
-}
+section { padding: 90px 0; }
 
 .section-title {
   text-align: center;
@@ -239,9 +231,7 @@ section {
 }
 
 /* SERVICES */
-.services {
-  background: #101010;
-}
+.services { background: #101010; }
 
 .cards {
   display: grid;
@@ -285,12 +275,13 @@ section {
 }
 
 .work {
-  min-height: 230px;
+  min-height: 260px;
   position: relative;
   border-radius: 7px;
   overflow: hidden;
   background-size: cover;
   background-position: center;
+  background-color: var(--panel);
   border: 1px solid rgba(213,173,98,.15);
   transition: .3s;
 }
@@ -304,16 +295,51 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(0,0,0,.9), transparent 70%);
+  background: linear-gradient(0deg, rgba(0,0,0,.92), transparent 75%);
+  pointer-events: none;
 }
 
-.work span {
+.work-content {
   position: absolute;
-  bottom: 18px;
+  bottom: 15px;
   right: 18px;
+  left: 18px;
   z-index: 1;
+}
+
+.work-content strong {
+  display: block;
   color: var(--gold-light);
   font-weight: 800;
+  font-size: 17px;
+}
+
+.work-content small {
+  display: block;
+  color: #ddd;
+  font-size: 12px;
+}
+
+.work-content p {
+  color: #eee;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+.work-video {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 13px;
+  margin-top: 7px;
+  text-decoration: underline;
+}
+
+.portfolio-message {
+  color: var(--muted);
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 25px;
 }
 
 /* CONTACT */
@@ -336,9 +362,7 @@ footer {
   font-size: 13px;
 }
 
-footer strong {
-  color: var(--gold);
-}
+footer strong { color: var(--gold); }
 
 /* MOBILE */
 @media(max-width:750px) {
@@ -358,32 +382,22 @@ footer strong {
     gap: 12px 18px;
   }
 
-  .hero {
-    min-height: 570px;
-  }
+  .hero { min-height: 570px; }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
+  .about-grid { grid-template-columns: 1fr; }
 
   .cards,
   .portfolio-grid {
     grid-template-columns: 1fr;
   }
 
-  .about-image {
-    min-height: 250px;
-  }
+  .about-image { min-height: 250px; }
 
-  section {
-    padding: 65px 0;
-  }
+  section { padding: 65px 0; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
@@ -396,7 +410,6 @@ footer strong {
 
 <header>
   <div class="container nav">
-
     <a class="logo" href="#home">
       <img src="samaa-creative-logo.png"
            alt="شعار سماء الإبداع"
@@ -415,7 +428,6 @@ footer strong {
       <a href="#portfolio">أعمالنا</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
-
   </div>
 </header>
 
@@ -444,7 +456,6 @@ footer strong {
 
 <section id="about">
   <div class="container about-grid">
-
     <div class="about-image" role="img" aria-label="معدات تصوير وإنتاج مرئي"></div>
 
     <div class="about-text">
@@ -467,7 +478,6 @@ footer strong {
         والهوية البصرية الراقية.
       </p>
     </div>
-
   </div>
 </section>
 
@@ -531,21 +541,27 @@ footer strong {
       <p>نماذج من المجالات التي نصنع فيها الفرق.</p>
     </div>
 
-    <div class="portfolio-grid">
+    <div class="portfolio-grid" id="portfolio-grid">
 
       <div class="work"
         style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80')">
-        <span>الإنتاج السينمائي</span>
+        <div class="work-content">
+          <strong>الإنتاج السينمائي</strong>
+        </div>
       </div>
 
       <div class="work"
         style="background-image:url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80')">
-        <span>التصوير الإبداعي</span>
+        <div class="work-content">
+          <strong>التصوير الإبداعي</strong>
+        </div>
       </div>
 
       <div class="work"
         style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80')">
-        <span>الإنتاج الصوتي</span>
+        <div class="work-content">
+          <strong>الإنتاج الصوتي</strong>
+        </div>
       </div>
 
     </div>
@@ -583,7 +599,80 @@ footer strong {
 </footer>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+async function loadPortfolio() {
+  const grid = document.getElementById('portfolio-grid');
+
+  try {
+    const response = await fetch(
+      '/samaa-creative/content/portfolio.json'
+    );
+
+    if (!response.ok) {
+      throw new Error('تعذر تحميل ملف الأعمال');
+    }
+
+    const data = await response.json();
+    const works = Array.isArray(data.works) ? data.works : [];
+
+    // إذا لم تتم إضافة أعمال بعد، تبقى الصور الافتراضية ظاهرة.
+    if (works.length === 0) {
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    works.forEach(work => {
+      const card = document.createElement('article');
+      card.className = 'work';
+
+      if (work.image) {
+        card.style.backgroundImage =
+          'url("' + work.image + '")';
+      }
+
+      const content = document.createElement('div');
+      content.className = 'work-content';
+
+      const title = document.createElement('strong');
+      title.textContent = work.title || 'عمل إبداعي';
+      content.appendChild(title);
+
+      if (work.category) {
+        const category = document.createElement('small');
+        category.textContent = work.category;
+        content.appendChild(category);
+      }
+
+      if (work.description) {
+        const description = document.createElement('p');
+        description.textContent = work.description;
+        content.appendChild(description);
+      }
+
+      if (work.video) {
+        const video = document.createElement('a');
+        video.className = 'work-video';
+        video.textContent = 'مشاهدة الفيديو';
+        video.href = work.video;
+        video.target = '_blank';
+        video.rel = 'noopener noreferrer';
+        content.appendChild(video);
+      }
+
+      card.appendChild(content);
+      grid.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error('Portfolio loading error:', error);
+    // عند تعذر التحميل تبقى الأعمال الافتراضية ظاهرة.
+  }
+}
+
+loadPortfolio();
 </script>
 
 </body>
