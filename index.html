@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -190,6 +189,30 @@ header{
   transition:.35s;position:relative;overflow:hidden;
 }
 .service-card:hover{background:#19130b;transform:translateY(-4px)}
+
+/* الخلفية السينمائية لبطاقة الهوية البصرية فقط */
+.identity-service-card{
+  background:
+    linear-gradient(0deg,rgba(8,7,5,.97) 0%,rgba(8,7,5,.72) 55%,rgba(8,7,5,.35) 100%),
+    linear-gradient(120deg,rgba(216,173,98,.18),transparent 65%),
+    url("https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=1000&q=85") center/cover;
+  border-color:rgba(216,173,98,.45);
+}
+.identity-service-card:hover{
+  background:
+    linear-gradient(0deg,rgba(8,7,5,.92) 0%,rgba(8,7,5,.55) 60%,rgba(8,7,5,.18) 100%),
+    linear-gradient(120deg,rgba(216,173,98,.28),transparent 65%),
+    url("https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=1000&q=85") center/cover;
+  border-color:var(--gold2);
+}
+.identity-service-card > *{
+  position:relative;
+  z-index:1;
+}
+.identity-service-card .service-icon{
+  text-shadow:0 0 18px rgba(243,214,155,.65);
+}
+
 .service-number{font-size:12px;color:var(--gold);letter-spacing:2px}
 .service-icon{font-size:28px;margin:20px 0 8px;color:var(--gold)}
 .service-card h3{font-size:19px;margin:8px 0}
@@ -579,7 +602,7 @@ footer a{color:var(--gold)}
         <p>أفكار ورسائل إبداعية مصممة لتصل إلى الجمهور.</p>
       </article>
 
-      <article class="service-card reveal">
+      <article class="service-card identity-service-card reveal">
         <div class="service-number">05 / IDENTITY</div>
         <div class="service-icon">◇</div>
         <h3>الهوية البصرية</h3>
@@ -811,7 +834,6 @@ footer a{color:var(--gold)}
     <img id="lightboxImage" src="" alt="عرض الصورة">
   </div>
 </div>
-
 <script>
 
 /* =========================================
