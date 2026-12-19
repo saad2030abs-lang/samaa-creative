@@ -24,7 +24,6 @@
 }
 
 * { box-sizing:border-box; margin:0; padding:0; }
-
 html { scroll-behavior:smooth; }
 
 body {
@@ -360,6 +359,25 @@ section { padding:85px 0; }
 .work-info h4 { color:var(--light-gold); font-size:17px; line-height:1.7; }
 .work-info p { color:var(--muted); font-size:13px; margin-top:6px; overflow-wrap:anywhere; }
 
+/* رابط تفاصيل العمل */
+
+.work-details-link {
+  display:inline-block;
+  margin-top:15px;
+  padding:7px 17px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  color:var(--light-gold);
+  font-size:13px;
+  font-weight:800;
+  transition:.3s;
+}
+
+.work-details-link:hover {
+  color:#171008;
+  background:linear-gradient(135deg,#f5d58c,#bd8b3d);
+}
+
 /* مشغل الصوت المخصص */
 
 .audio-player {
@@ -610,6 +628,14 @@ footer strong { color:var(--gold); }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   outline:2px solid var(--light-gold);
   outline-offset:4px;
+}
+
+.empty-message {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 15px;
+  border:1px dashed var(--border);
+  border-radius:12px;
 }
 
 @media(max-width:750px) {
@@ -876,10 +902,12 @@ lightbox.addEventListener('click', event => {
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeLightbox();
+
   if (!lightbox.hidden && (event.key === '+' || event.key === '=')) {
     imageZoom += .25;
     updateImageZoom();
   }
+
   if (!lightbox.hidden && event.key === '-') {
     imageZoom -= .25;
     updateImageZoom();
@@ -990,7 +1018,6 @@ function createAudioPlayer(url, title) {
   status.textContent = 'جاهز للتشغيل';
 
   options.append(volumeBox, speedBox, download);
-
   wrapper.append(audio, main, options, status);
 
   playButton.addEventListener('click', async () => {
@@ -1027,6 +1054,7 @@ function createAudioPlayer(url, title) {
 
   audio.addEventListener('timeupdate', () => {
     currentTime.textContent = formatTime(audio.currentTime);
+
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       progress.value = (audio.currentTime / audio.duration) * 100;
     }
@@ -1066,6 +1094,22 @@ function createAudioPlayer(url, title) {
   return wrapper;
 }
 
+/* رابط صفحة تفاصيل كل عمل */
+
+function createWorkDetailsLink(work) {
+  const workIndex = allWorks.indexOf(work);
+
+  if (workIndex < 0) return null;
+
+  const link = document.createElement('a');
+  link.className = 'work-details-link';
+  link.href = './work.html?id=' + workIndex;
+  link.textContent = 'عرض تفاصيل العمل ←';
+  link.setAttribute('aria-label', 'عرض تفاصيل ' + (work.title || 'العمل'));
+
+  return link;
+}
+
 /* إنشاء بطاقات الأعمال */
 
 function createWorkCard(work, type) {
@@ -1089,7 +1133,10 @@ function createWorkCard(work, type) {
     const imageButton = document.createElement('button');
     imageButton.type = 'button';
     imageButton.className = 'image-viewer';
-    imageButton.setAttribute('aria-label', 'تكبير الصورة: ' + (work.title || 'عمل إبداعي'));
+    imageButton.setAttribute(
+      'aria-label',
+      'تكبير الصورة: ' + (work.title || 'عمل إبداعي')
+    );
 
     const image = document.createElement('img');
     image.src = mediaUrl(work.image);
@@ -1115,6 +1162,11 @@ function createWorkCard(work, type) {
     info.appendChild(createAudioPlayer(mediaUrl(work.audio), work.title));
   }
 
+  const detailsLink = createWorkDetailsLink(work);
+  if (detailsLink) {
+    info.appendChild(detailsLink);
+  }
+
   card.appendChild(info);
   return card;
 }
@@ -1134,7 +1186,9 @@ function addGroup(title, works, type) {
   const grid = document.createElement('div');
   grid.className = 'works-grid';
 
-  works.forEach(work => grid.appendChild(createWorkCard(work, type)));
+  works.forEach(work => {
+    grid.appendChild(createWorkCard(work, type));
+  });
 
   group.appendChild(grid);
   detailContent.appendChild(group);
@@ -1180,7 +1234,9 @@ function openCategory(category) {
 }
 
 document.querySelectorAll('.category-card').forEach(button => {
-  button.addEventListener('click', () => openCategory(button.dataset.category));
+  button.addEventListener('click', () => {
+    openCategory(button.dataset.category);
+  });
 });
 
 document.getElementById('back-button').addEventListener('click', () => {
@@ -1197,9 +1253,13 @@ document.getElementById('back-button').addEventListener('click', () => {
 
 async function loadPortfolio() {
   try {
-    const response = await fetch('./content/portfolio.json', {cache:'no-store'});
+    const response = await fetch('./content/portfolio.json', {
+      cache:'no-store'
+    });
 
-    if (!response.ok) throw new Error('تعذر تحميل ملف الأعمال');
+    if (!response.ok) {
+      throw new Error('تعذر تحميل ملف الأعمال');
+    }
 
     const data = await response.json();
     allWorks = Array.isArray(data.works) ? data.works : [];
