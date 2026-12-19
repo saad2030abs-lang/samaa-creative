@@ -1,12 +1,20 @@
-
 {
   "works": [
     {
       "title": "تجربة الربط",
       "category": "التصوير والمونتاج",
       "image": "https://picsum.photos/id/20/1920/1280.webp",
-      "description": "تجربة الربط",
-      "video": ""
+      "video": "",
+      "audio": "",
+      "description": "تجربة الربط"
+    },
+    {
+      "title": "عايل",
+      "category": "الإنتاج الصوتي",
+      "image": "",
+      "video": "",
+      "audio": "/samaa-creative/uploads/عايل - الطرب ( حصرياً ) 2025 [R0m1e57tvDw].mp3",
+      "description": ""
     }
   ]
 }
