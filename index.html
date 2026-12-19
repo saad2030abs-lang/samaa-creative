@@ -135,18 +135,9 @@ header{
   animation:goldWave 6s ease-in-out infinite;
   filter:drop-shadow(0 0 12px #d8ad6233);
 }
-@keyframes whiteShadowSweep{
-  0%,100%{background-position:100% 50%}
-  50%{background-position:0% 50%}
-}
-@keyframes goldShineSweep{
-  0%,100%{background-position:100% 50%}
-  50%{background-position:0% 50%}
-}
-@keyframes goldWave{
-  0%,100%{background-position:100% 50%}
-  50%{background-position:0% 50%}
-}
+@keyframes whiteShadowSweep{0%,100%{background-position:100% 50%}50%{background-position:0% 50%}}
+@keyframes goldShineSweep{0%,100%{background-position:100% 50%}50%{background-position:0% 50%}}
+@keyframes goldWave{0%,100%{background-position:100% 50%}50%{background-position:0% 50%}}
 .hero-desc{color:#c0b7aa;line-height:2.2;max-width:550px;font-size:15px;margin:22px 0 30px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 .outline-button{
@@ -190,87 +181,55 @@ header{
 }
 .service-card:hover{background:#19130b;transform:translateY(-4px)}
 
-/* إصلاح الخلفية السينمائية لبطاقة الهوية البصرية فقط */
+/* خلفية هوية بصرية محلية مرسومة بـ CSS، لا تعتمد على رابط خارجي */
 .services-grid .service-card.identity-service-card{
   isolation:isolate;
   position:relative;
   overflow:hidden;
   background-color:#17110a !important;
-
-  /* الصورة موجودة مباشرة في خلفية البطاقة */
   background-image:
-    linear-gradient(
-      0deg,
-      rgba(8,7,5,.86) 0%,
-      rgba(8,7,5,.48) 48%,
-      rgba(8,7,5,.22) 100%
-    ),
-    url("https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=1400&q=90");
-
-  background-position:center;
-  background-size:cover;
-  background-repeat:no-repeat;
-
+    radial-gradient(ellipse at 78% 18%,rgba(243,214,155,.30),transparent 34%),
+    radial-gradient(ellipse at 18% 88%,rgba(183,131,54,.25),transparent 42%),
+    linear-gradient(135deg,rgba(8,7,5,.12),rgba(8,7,5,.88)),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(216,173,98,.10) 35px,transparent 36px),
+    repeating-linear-gradient(90deg,transparent 0 34px,rgba(216,173,98,.10) 35px,transparent 36px),
+    linear-gradient(135deg,#30200f 0%,#17110a 48%,#080705 100%) !important;
   border:1px solid rgba(216,173,98,.75);
   box-shadow:inset 0 0 45px rgba(0,0,0,.35);
 }
-
-/* طبقة إضاءة ذهبية فوق الخلفية */
-.services-grid .service-card.identity-service-card::before{
-  content:"";
+.identity-service-card::before{
+  content:"S";
   position:absolute;
-  inset:0;
+  left:8%;top:-42px;
   z-index:0;
+  color:rgba(243,214,155,.12);
+  font-family:Georgia,serif;
+  font-size:260px;
+  line-height:1;
+  font-weight:700;
   pointer-events:none;
-  background:
-    radial-gradient(
-      circle at 78% 18%,
-      rgba(243,214,155,.32),
-      transparent 42%
-    ),
-    linear-gradient(
-      135deg,
-      rgba(216,173,98,.12),
-      transparent 55%
-    );
-  opacity:.85;
-  transition:opacity .5s ease;
+  transform:rotate(-12deg);
 }
-
-/* تأثير الحركة عند مرور المؤشر */
-.services-grid .service-card.identity-service-card:hover{
+.identity-service-card::after{
+  content:"BRAND  •  DESIGN  •  IDENTITY";
+  position:absolute;
+  left:22px;bottom:18px;
+  z-index:0;
+  color:rgba(243,214,155,.35);
+  font:700 9px/1 Arial,sans-serif;
+  letter-spacing:3px;
+  pointer-events:none;
+}
+.identity-service-card:hover{
   border-color:var(--gold2);
   background-color:#17110a !important;
-  box-shadow:
-    inset 0 0 55px rgba(0,0,0,.25),
-    0 12px 35px rgba(216,173,98,.15);
+  box-shadow:inset 0 0 55px rgba(0,0,0,.25),0 12px 35px rgba(216,173,98,.15);
 }
-
-.services-grid .service-card.identity-service-card:hover::before{
-  opacity:1;
-  background:
-    radial-gradient(
-      circle at 78% 18%,
-      rgba(243,214,155,.48),
-      transparent 48%
-    ),
-    linear-gradient(
-      135deg,
-      rgba(216,173,98,.18),
-      transparent 60%
-    );
-}
-
-.identity-service-card > *{
-  position:relative;
-  z-index:1;
-}
-
+.identity-service-card > *{position:relative;z-index:1}
 .identity-service-card .service-icon{
   color:var(--gold2);
   text-shadow:0 0 18px rgba(243,214,155,.75);
 }
-
 .service-number{font-size:12px;color:var(--gold);letter-spacing:2px}
 .service-icon{font-size:28px;margin:20px 0 8px;color:var(--gold)}
 .service-card h3{font-size:19px;margin:8px 0}
@@ -278,6 +237,12 @@ header{
 .service-card:after{
   content:"";position:absolute;width:120px;height:120px;border:1px solid #d8ad621a;
   border-radius:50%;left:-55px;bottom:-65px;
+}
+/* إبقاء زخرفة بطاقة الهوية فوق زخرفة البطاقة العامة */
+.identity-service-card:after{
+  content:"BRAND  •  DESIGN  •  IDENTITY";
+  width:auto;height:auto;border:0;border-radius:0;
+  left:22px;bottom:18px;
 }
 
 /* Numbers */
@@ -307,6 +272,38 @@ header{
 }
 .category-card img{width:100%;height:100%;min-height:270px;object-fit:cover;opacity:.58;transition:.6s}
 .category-card:hover img{transform:scale(1.08);opacity:.8}
+
+/* صورة فئة الهوية مرسومة محليًا داخل CSS */
+.identity-category-card{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 78% 20%,rgba(243,214,155,.32),transparent 35%),
+    radial-gradient(ellipse at 18% 88%,rgba(183,131,54,.28),transparent 45%),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(216,173,98,.12) 35px,transparent 36px),
+    repeating-linear-gradient(90deg,transparent 0 34px,rgba(216,173,98,.12) 35px,transparent 36px),
+    linear-gradient(135deg,#382510,#17110a 55%,#080705);
+}
+.identity-category-card:before{
+  content:"S";
+  position:absolute;inset:-48px 0 auto auto;
+  z-index:0;
+  color:rgba(243,214,155,.18);
+  font:700 300px/1 Georgia,serif;
+  transform:rotate(-12deg);
+  pointer-events:none;
+}
+.identity-category-card:after{
+  content:"BRAND IDENTITY";
+  position:absolute;left:22px;top:22px;z-index:0;
+  color:rgba(243,214,155,.6);
+  font:700 11px Arial,sans-serif;
+  letter-spacing:4px;
+}
+.identity-category-card .category-overlay{
+  z-index:1;
+  background:linear-gradient(0deg,#080705 0%,rgba(8,7,5,.35) 70%,transparent 100%);
+}
+.identity-category-card:hover:before{color:rgba(243,214,155,.25);transform:rotate(-8deg) scale(1.04)}
 .category-overlay{
   position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;
   justify-content:flex-end;background:linear-gradient(0deg,#080705 0%,transparent 85%);
@@ -513,6 +510,7 @@ footer a{color:var(--gold)}
   .stat strong{font-size:28px}
   .stat span{font-size:10px}
   .category-card,.category-card img{min-height:240px}
+  .identity-category-card{min-height:240px}
   .contact-box{padding:30px 22px}
   .featured-copy{padding:28px}
   .portfolio-tools{align-items:stretch}
@@ -565,26 +563,21 @@ footer a{color:var(--gold)}
   <div class="container">
     <div class="hero-content">
       <div class="hero-kicker">إبداع يتجاوز حدود الصورة والصوت</div>
-
       <h1>
         <span class="sky-word">سماء</span>
         <span class="creative-word">الإبداع</span>
       </h1>
-
       <div class="hero-subtitle">للإنتاج المرئي والسمعي</div>
-
       <p class="hero-desc">
         نحوّل الأفكار إلى تجارب بصرية وسمعية استثنائية،
         ونصنع من كل تفصيل حكاية تستحق أن تُروى.
       </p>
-
       <div class="hero-actions">
         <a class="gold-button" href="#portfolio">اكتشف أعمالنا</a>
         <a class="outline-button" href="#about">تعرّف علينا</a>
       </div>
     </div>
   </div>
-
   <div class="hero-bottom">
     <span>رؤية إبداعية • تنفيذ احترافي</span>
     <span>01 — 06</span>
@@ -609,7 +602,6 @@ footer a{color:var(--gold)}
       <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85" alt="معدات إنتاج وتصوير">
       <div class="intro-stamp">نصنع الأثر، لا نكتفي بالمشهد</div>
     </div>
-
     <div class="intro-copy reveal">
       <span class="eyebrow">من نحن</span>
       <h2>لسنا مجرد صُنّاع محتوى، <span class="gold">نحن نصنع الأثر.</span></h2>
@@ -638,35 +630,30 @@ footer a{color:var(--gold)}
         <h3>الإنتاج المرئي</h3>
         <p>إنتاج الفيديوهات والأفلام والمحتوى المرئي بأسلوب سينمائي.</p>
       </article>
-
       <article class="service-card reveal">
         <div class="service-number">02 / AUDIO</div>
         <div class="service-icon">♫</div>
         <h3>الإنتاج الصوتي</h3>
         <p>تسجيل ومعالجة ومكساج الأعمال الصوتية بجودة احترافية.</p>
       </article>
-
       <article class="service-card reveal">
         <div class="service-number">03 / MOTION</div>
         <div class="service-icon">✧</div>
         <h3>التصوير والمونتاج</h3>
         <p>لقطات مدروسة ومونتاج إبداعي يصنع تجربة متكاملة.</p>
       </article>
-
       <article class="service-card reveal">
         <div class="service-number">04 / CONTENT</div>
         <div class="service-icon">⌁</div>
         <h3>صناعة المحتوى</h3>
         <p>أفكار ورسائل إبداعية مصممة لتصل إلى الجمهور.</p>
       </article>
-
       <article class="service-card identity-service-card reveal">
         <div class="service-number">05 / IDENTITY</div>
         <div class="service-icon">◇</div>
         <h3>الهوية البصرية</h3>
         <p>تصميم هويات بصرية تعكس شخصية المشروع وتميّزه.</p>
       </article>
-
       <article class="service-card reveal">
         <div class="service-number">06 / CREATIVE</div>
         <div class="service-icon">✺</div>
@@ -693,7 +680,6 @@ footer a{color:var(--gold)}
 
     <div class="portfolio-tools">
       <input class="search-box" id="workSearch" type="search" placeholder="ابحث عن عمل...">
-
       <div class="filter-buttons" id="filterButtons">
         <button class="filter-btn active" data-filter="all">الكل</button>
         <button class="filter-btn" data-filter="image">صور</button>
@@ -709,21 +695,18 @@ footer a{color:var(--gold)}
           <small>01 / VISUAL</small><h3>الإنتاج المرئي</h3><span>اكتشف الأعمال ←</span>
         </div>
       </article>
-
       <article class="category-card" data-category="audio" tabindex="0">
         <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80" alt="الإنتاج الصوتي">
         <div class="category-overlay">
           <small>02 / AUDIO</small><h3>الإنتاج الصوتي</h3><span>اكتشف الأعمال ←</span>
         </div>
       </article>
-
       <article class="category-card" data-category="photography" tabindex="0">
         <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="التصوير والمونتاج">
         <div class="category-overlay">
           <small>03 / PHOTO</small><h3>التصوير والمونتاج</h3><span>اكتشف الأعمال ←</span>
         </div>
       </article>
-
       <article class="category-card" data-category="content" tabindex="0">
         <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80" alt="صناعة المحتوى">
         <div class="category-overlay">
@@ -731,10 +714,12 @@ footer a{color:var(--gold)}
         </div>
       </article>
 
-      <article class="category-card" data-category="identity" tabindex="0">
-        <img src="https://images.unsplash.com/photo-1634942536790-2534db7a7d8e?auto=format&fit=crop&w=900&q=80" alt="الهوية البصرية">
+      <!-- بطاقة الهوية: خلفية محلية مرسومة بـ CSS ولا تعتمد على تحميل صورة خارجية -->
+      <article class="category-card identity-category-card" data-category="identity" tabindex="0">
         <div class="category-overlay">
-          <small>05 / IDENTITY</small><h3>الهوية البصرية</h3><span>اكتشف الأعمال ←</span>
+          <small>05 / IDENTITY</small>
+          <h3>الهوية البصرية</h3>
+          <span>اكتشف الأعمال ←</span>
         </div>
       </article>
 
@@ -752,16 +737,12 @@ footer a{color:var(--gold)}
         <h3>الهوية البصرية <span class="gold">من الفكرة إلى التطبيق</span></h3>
         <p>نماذج توضيحية لتطبيقات الهوية والشعارات والبطاقات والألوان والتصاميم الإعلانية.</p>
       </div>
-
       <div class="identity-showcase">
         <article class="identity-item">
-          <div class="identity-art">
-            <div class="identity-logo">سـماء</div>
-          </div>
+          <div class="identity-art"><div class="identity-logo">سـماء</div></div>
           <h4>تصميم الشعار</h4>
           <small>هوية مميزة تبدأ من الرمز البصري.</small>
         </article>
-
         <article class="identity-item">
           <div class="identity-art">
             <div class="identity-card">
@@ -776,25 +757,18 @@ footer a{color:var(--gold)}
           <h4>البطاقات التجارية</h4>
           <small>تطبيق الهوية على المطبوعات والبطاقات.</small>
         </article>
-
         <article class="identity-item">
           <div class="identity-art">
-            <div class="identity-palette">
-              <span></span><span></span><span></span><span></span>
-            </div>
+            <div class="identity-palette"><span></span><span></span><span></span><span></span></div>
           </div>
           <h4>لوحة الألوان</h4>
           <small>ألوان متناسقة تعكس شخصية العلامة.</small>
         </article>
-
         <article class="identity-item">
-          <div class="identity-art">
-            <div class="identity-poster">إبداع</div>
-          </div>
+          <div class="identity-art"><div class="identity-poster">إبداع</div></div>
           <h4>التصاميم الإعلانية</h4>
           <small>منشورات وإعلانات بتوجه بصري موحد.</small>
         </article>
-
         <article class="identity-item">
           <div class="identity-art">
             <div style="text-align:center;color:#f3d69b">
@@ -806,7 +780,6 @@ footer a{color:var(--gold)}
           <h4>دليل الهوية</h4>
           <small>قواعد استخدام الشعار والخطوط والألوان.</small>
         </article>
-
         <article class="identity-item">
           <div class="identity-art">
             <div style="border:2px solid #d8ad62;padding:18px 28px;text-align:center">
@@ -829,18 +802,17 @@ footer a{color:var(--gold)}
     </div>
   </div>
 </section>
+
 <section class="section featured" id="featured">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">اختيارات من عالمنا</span>
       <h2>عمل يستحق <span class="gold">المشاهدة</span></h2>
     </div>
-
     <div class="featured-box reveal" id="featuredBox">
       <div class="featured-media" id="featuredMedia">
         <span class="gold">سماء الإبداع</span>
       </div>
-
       <div class="featured-copy">
         <span class="eyebrow">عمل مختار</span>
         <h3 id="featuredTitle">نحوّل الفكرة إلى تجربة</h3>
@@ -859,7 +831,6 @@ footer a{color:var(--gold)}
         <h2>لديك فكرة؟ <span class="gold">دعنا نصنعها.</span></h2>
         <p>تواصل معنا، ودعنا نحول رؤيتك إلى عمل إبداعي مميز.</p>
       </div>
-
       <div class="contact-links">
         <a href="https://wa.me/966501614634" target="_blank" rel="noopener">واتساب</a>
         <a href="tel:+966501614634">اتصال</a>
@@ -880,50 +851,28 @@ footer a{color:var(--gold)}
 
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
-
   <div class="lightbox-tools">
     <button type="button" id="zoomIn" aria-label="تكبير">＋</button>
     <button type="button" id="zoomOut" aria-label="تصغير">－</button>
     <button type="button" id="zoomReset" aria-label="الحجم الأصلي">⟲</button>
   </div>
-
   <div class="lightbox-stage" id="lightboxStage">
     <img id="lightboxImage" src="" alt="عرض الصورة">
   </div>
 </div>
 
 <script>
-
 /* =========================================
-   سماء الإبداع
-   نظام معرض الأعمال والتشغيل الصوتي
+   سماء الإبداع - نظام معرض الأعمال والتشغيل الصوتي
 ========================================= */
 
 const categories = {
-  visual:{
-    title:"الإنتاج المرئي",
-    keys:["الإنتاج المرئي","انتاج مرئي","مرئي","visual","video","videos"]
-  },
-  audio:{
-    title:"الإنتاج الصوتي",
-    keys:["الإنتاج الصوتي","انتاج صوتي","صوتي","صوت","audio","sound"]
-  },
-  photography:{
-    title:"التصوير والمونتاج",
-    keys:["التصوير والمونتاج","التصوير","مونتاج","photography","editing"]
-  },
-  content:{
-    title:"صناعة المحتوى",
-    keys:["صناعة المحتوى","المحتوى","content"]
-  },
-  identity:{
-    title:"الهوية البصرية",
-    keys:["الهوية البصرية","هوية بصرية","الهوية","identity","branding"]
-  },
-  creative:{
-    title:"الأعمال الإبداعية",
-    keys:["الأعمال الإبداعية","اعمال ابداعية","إبداعية","creative"]
-  }
+  visual:{title:"الإنتاج المرئي",keys:["الإنتاج المرئي","انتاج مرئي","مرئي","visual","video","videos"]},
+  audio:{title:"الإنتاج الصوتي",keys:["الإنتاج الصوتي","انتاج صوتي","صوتي","صوت","audio","sound"]},
+  photography:{title:"التصوير والمونتاج",keys:["التصوير والمونتاج","التصوير","مونتاج","photography","editing"]},
+  content:{title:"صناعة المحتوى",keys:["صناعة المحتوى","المحتوى","content"]},
+  identity:{title:"الهوية البصرية",keys:["الهوية البصرية","هوية بصرية","الهوية","identity","branding"]},
+  creative:{title:"الأعمال الإبداعية",keys:["الأعمال الإبداعية","اعمال ابداعية","إبداعية","creative"]}
 };
 
 let allWorks = [];
@@ -933,51 +882,37 @@ let searchTerm = "";
 
 const $ = id => document.getElementById(id);
 
-/* توحيد النصوص */
 function normalizeText(value){
   return String(value || "")
-    .trim()
-    .toLowerCase()
+    .trim().toLowerCase()
     .replace(/[أإآ]/g,"ا")
     .replace(/ة/g,"ه")
     .replace(/ى/g,"ي")
     .replace(/\s+/g," ");
 }
 
-/* تحديد القسم */
 function normalizeCategory(value){
   const category = normalizeText(value);
-
   for(const [key,item] of Object.entries(categories)){
-    if(
-      normalizeText(key) === category ||
-      item.keys.some(name => normalizeText(name) === category)
-    ){
+    if(normalizeText(key) === category ||
+       item.keys.some(name => normalizeText(name) === category)){
       return key;
     }
   }
-
   return category;
 }
 
-/* مسارات الوسائط */
 function mediaUrl(value){
   if(!value) return "";
   return String(value).trim();
 }
 
-/* حماية النصوص */
 function escapeHTML(value){
   return String(value || "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
 
-/* نوع العمل */
 function getWorkType(work){
   if(work.audio) return "audio";
   if(work.video) return "video";
@@ -985,73 +920,50 @@ function getWorkType(work){
   return "other";
 }
 
-/* مطابقة القسم */
 function workMatchesCategory(work,category){
   if(!category) return true;
-
   return normalizeCategory(work.category) === category;
 }
 
-/* مطابقة نوع الوسائط */
 function workMatchesFilter(work){
   if(selectedFilter === "all") return true;
   return getWorkType(work) === selectedFilter;
 }
 
-/* البحث */
 function workMatchesSearch(work){
   if(!searchTerm) return true;
-
   const text = normalizeText(
     (work.title || "") + " " +
     (work.description || "") + " " +
     (work.category || "")
   );
-
   return text.includes(normalizeText(searchTerm));
 }
 
-/* =========================================
-   مشغل الصوت الاحترافي
-========================================= */
-
+/* مشغل الصوت */
 function audioPlayerMarkup(url,title){
   const safeUrl = escapeHTML(url);
   const safeTitle = escapeHTML(title);
-
   return `
     <div class="audio-player">
       <audio preload="none">
         <source src="${safeUrl}">
         متصفحك لا يدعم تشغيل الصوت.
       </audio>
-
-      <div style="color:#f3d69b;font-weight:800;font-size:13px">
-        ♫ ${safeTitle}
-      </div>
-
+      <div style="color:#f3d69b;font-weight:800;font-size:13px">♫ ${safeTitle}</div>
       <div class="audio-controls">
-        <button class="audio-play" type="button"
-          aria-label="تشغيل الصوت">▶</button>
-
-        <input class="audio-progress" type="range"
-          min="0" max="100" value="0"
-          aria-label="تقدم المقطع">
+        <button class="audio-play" type="button" aria-label="تشغيل الصوت">▶</button>
+        <input class="audio-progress" type="range" min="0" max="100" value="0" aria-label="تقدم المقطع">
       </div>
-
       <div class="audio-time">
         <span class="audio-current">00:00</span>
         <span class="audio-duration">00:00</span>
       </div>
-
       <div class="audio-bottom">
         <label class="audio-volume-box">
           <span>🔊</span>
-          <input class="audio-volume" type="range"
-            min="0" max="1" step="0.01" value="1"
-            aria-label="مستوى الصوت">
+          <input class="audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="مستوى الصوت">
         </label>
-
         <select class="audio-speed" aria-label="سرعة التشغيل">
           <option value="0.75">0.75×</option>
           <option value="1" selected>1×</option>
@@ -1060,25 +972,19 @@ function audioPlayerMarkup(url,title){
           <option value="2">2×</option>
         </select>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 function formatAudioTime(seconds){
   if(!Number.isFinite(seconds)) return "00:00";
-
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
-
-  return String(mins).padStart(2,"0") + ":" +
-         String(secs).padStart(2,"0");
+  return String(mins).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
 }
 
-/* ربط أزرار مشغلات الصوت */
 function initializeAudioPlayers(root=document){
   root.querySelectorAll(".audio-player").forEach(player=>{
     if(player.dataset.initialized === "true") return;
-
     player.dataset.initialized = "true";
 
     const audio = player.querySelector("audio");
@@ -1088,13 +994,11 @@ function initializeAudioPlayers(root=document){
     const speed = player.querySelector(".audio-speed");
     const current = player.querySelector(".audio-current");
     const duration = player.querySelector(".audio-duration");
-
     if(!audio || !play || !progress || !volume || !speed) return;
 
     function updateTime(){
       current.textContent = formatAudioTime(audio.currentTime);
       duration.textContent = formatAudioTime(audio.duration);
-
       if(Number.isFinite(audio.duration) && audio.duration > 0){
         progress.value = (audio.currentTime / audio.duration) * 100;
       }
@@ -1102,18 +1006,11 @@ function initializeAudioPlayers(root=document){
 
     play.addEventListener("click",async ()=>{
       if(audio.paused){
-
-        /* إيقاف بقية المقاطع عند تشغيل مقطع جديد */
         document.querySelectorAll(".audio-player audio").forEach(other=>{
           if(other !== audio) other.pause();
         });
-
-        try{
-          await audio.play();
-        }catch(error){
-          console.error("Audio playback error:",error);
-        }
-
+        try{ await audio.play(); }
+        catch(error){ console.error("Audio playback error:",error); }
       }else{
         audio.pause();
       }
@@ -1123,36 +1020,29 @@ function initializeAudioPlayers(root=document){
       play.textContent = "Ⅱ";
       play.setAttribute("aria-label","إيقاف مؤقت");
     });
-
     audio.addEventListener("pause",()=>{
       play.textContent = "▶";
       play.setAttribute("aria-label","تشغيل الصوت");
     });
-
     audio.addEventListener("loadedmetadata",updateTime);
     audio.addEventListener("durationchange",updateTime);
     audio.addEventListener("timeupdate",updateTime);
-
     audio.addEventListener("ended",()=>{
       play.textContent = "▶";
       progress.value = 0;
     });
-
     progress.addEventListener("input",()=>{
       if(Number.isFinite(audio.duration) && audio.duration > 0){
         audio.currentTime = (Number(progress.value) / 100) * audio.duration;
       }
     });
-
     volume.addEventListener("input",()=>{
       audio.volume = Number(volume.value);
       audio.muted = audio.volume === 0;
     });
-
     speed.addEventListener("change",()=>{
       audio.playbackRate = Number(speed.value);
     });
-
     audio.addEventListener("error",()=>{
       play.textContent = "!";
       play.disabled = true;
@@ -1161,97 +1051,44 @@ function initializeAudioPlayers(root=document){
   });
 }
 
-/* =========================================
-   إنشاء بطاقة العمل
-========================================= */
-
+/* إنشاء بطاقة العمل */
 function createWorkCard(work,index){
   const title = escapeHTML(work.title || "عمل إبداعي");
   const description = escapeHTML(work.description || "");
-
   const image = mediaUrl(work.image);
   const video = mediaUrl(work.video);
   const audio = mediaUrl(work.audio);
-
   const type = getWorkType(work);
-
   let media = "";
 
   if(type === "video"){
-
-    media = `
-      <video
-        src="${escapeHTML(video)}"
-        controls
-        playsinline
-        preload="metadata"
-        ${image ? `poster="${escapeHTML(image)}"` : ""}>
-      </video>`;
-
+    media = `<video src="${escapeHTML(video)}" controls playsinline preload="metadata" ${image ? `poster="${escapeHTML(image)}"` : ""}></video>`;
   }else if(type === "audio"){
-
-    media = audioPlayerMarkup(
-      audio,
-      work.title || "عمل صوتي"
-    );
-
+    media = audioPlayerMarkup(audio,work.title || "عمل صوتي");
   }else if(image){
-
-    media = `
-      <img
-        class="work-image"
-        src="${escapeHTML(image)}"
-        alt="${title}"
-        loading="lazy">`;
-
+    media = `<img class="work-image" src="${escapeHTML(image)}" alt="${title}" loading="lazy">`;
   }else{
-
-    media = `
-      <div class="empty-state">
-        سماء الإبداع
-      </div>`;
+    media = `<div class="empty-state">سماء الإبداع</div>`;
   }
 
-  const typeLabel = {
-    image:"صورة",
-    video:"فيديو",
-    audio:"عمل صوتي",
-    other:"عمل إبداعي"
-  }[type];
+  const typeLabel = {image:"صورة",video:"فيديو",audio:"عمل صوتي",other:"عمل إبداعي"}[type];
 
   return `
     <article class="work-card">
-      <div class="work-media">
-        ${media}
-      </div>
-
+      <div class="work-media">${media}</div>
       <div class="work-info">
         <h4>${title}</h4>
         <p>${description}</p>
-
-        <a class="work-link"
-          href="./work.html?id=${index}">
-          عرض تفاصيل العمل ←
-        </a>
-
-        <div style="margin-top:10px;color:#d8ad62;font-size:11px">
-          ${typeLabel}
-        </div>
+        <a class="work-link" href="./work.html?id=${index}">عرض تفاصيل العمل ←</a>
+        <div style="margin-top:10px;color:#d8ad62;font-size:11px">${typeLabel}</div>
       </div>
-    </article>
-  `;
+    </article>`;
 }
 
-/* =========================================
-   عرض الأعمال
-========================================= */
-
+/* عرض الأعمال */
 function renderWorks(){
   const filteredWorks = allWorks
-    .map((work,index)=>({
-      ...work,
-      originalIndex:index
-    }))
+    .map((work,index)=>({...work,originalIndex:index}))
     .filter(work=>workMatchesCategory(work,selectedCategory))
     .filter(workMatchesFilter)
     .filter(work=>workMatchesSearch(work));
@@ -1260,15 +1097,10 @@ function renderWorks(){
     selectedCategory && categories[selectedCategory]
       ? categories[selectedCategory].title
       : "جميع الأعمال";
-
-  $("worksCount").textContent =
-    `${filteredWorks.length} عمل`;
+  $("worksCount").textContent = `${filteredWorks.length} عمل`;
 
   if(!filteredWorks.length){
-    $("worksGrid").innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1">
-        لا توجد أعمال مطابقة حاليًا.
-      </div>`;
+    $("worksGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1">لا توجد أعمال مطابقة حاليًا.</div>`;
     return;
   }
 
@@ -1280,35 +1112,20 @@ function renderWorks(){
   initializeAudioPlayers($("worksGrid"));
 }
 
-/* =========================================
-   اختيار الأقسام
-========================================= */
-
+/* اختيار الأقسام */
 function selectCategory(category){
   selectedCategory = category;
-
   document.querySelectorAll(".category-card").forEach(card=>{
-    card.classList.toggle(
-      "active",
-      card.dataset.category === category
-    );
+    card.classList.toggle("active",card.dataset.category === category);
   });
-
   $("worksArea").classList.add("show");
-
   renderWorks();
-
-  $("worksArea").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  $("worksArea").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 document.querySelectorAll(".category-card").forEach(card=>{
   const activate = ()=>selectCategory(card.dataset.category);
-
   card.addEventListener("click",activate);
-
   card.addEventListener("keydown",event=>{
     if(event.key === "Enter" || event.key === " "){
       event.preventDefault();
@@ -1317,235 +1134,129 @@ document.querySelectorAll(".category-card").forEach(card=>{
   });
 });
 
-/* =========================================
-   فلاتر المعرض
-========================================= */
-
+/* فلاتر المعرض */
 document.querySelectorAll(".filter-btn").forEach(button=>{
   button.addEventListener("click",()=>{
     selectedFilter = button.dataset.filter;
-
     document.querySelectorAll(".filter-btn").forEach(item=>{
       item.classList.toggle("active",item === button);
     });
-
     if(!$("worksArea").classList.contains("show")){
       selectedCategory = null;
       $("worksArea").classList.add("show");
     }
-
     renderWorks();
   });
 });
 
-/* =========================================
-   البحث
-========================================= */
-
+/* البحث */
 $("workSearch").addEventListener("input",event=>{
   searchTerm = event.target.value;
-
   if(!$("worksArea").classList.contains("show")){
     selectedCategory = null;
     $("worksArea").classList.add("show");
   }
-
   renderWorks();
 });
 
-/* =========================================
-   العمل المميز
-========================================= */
-
+/* العمل المميز */
 function renderFeaturedWork(){
-  const work = allWorks.find(item=>
-    item && (item.image || item.video || item.audio)
-  );
-
+  const work = allWorks.find(item=>item && (item.image || item.video || item.audio));
   if(!work) return;
 
-  $("featuredTitle").textContent =
-    work.title || "عمل من أعمالنا";
-
+  $("featuredTitle").textContent = work.title || "عمل من أعمالنا";
   $("featuredDescription").textContent =
     work.description || "اكتشف هذا العمل من أعمال سماء الإبداع.";
 
   const media = $("featuredMedia");
-
   if(work.video){
-
-    media.innerHTML = `
-      <video
-        src="${escapeHTML(mediaUrl(work.video))}"
-        controls
-        playsinline
-        preload="metadata"
-        ${work.image ? `poster="${escapeHTML(mediaUrl(work.image))}"` : ""}>
-      </video>`;
-
+    media.innerHTML = `<video src="${escapeHTML(mediaUrl(work.video))}" controls playsinline preload="metadata" ${work.image ? `poster="${escapeHTML(mediaUrl(work.image))}"` : ""}></video>`;
   }else if(work.image){
-
-    media.innerHTML = `
-      <img
-        src="${escapeHTML(mediaUrl(work.image))}"
-        alt="${escapeHTML(work.title || "عمل مميز")}">`;
-
+    media.innerHTML = `<img src="${escapeHTML(mediaUrl(work.image))}" alt="${escapeHTML(work.title || "عمل مميز")}">`;
   }else if(work.audio){
-
-    media.innerHTML = `
-      <div style="width:90%;max-width:550px">
-        ${audioPlayerMarkup(
-          mediaUrl(work.audio),
-          work.title || "عمل صوتي"
-        )}
-      </div>`;
-
+    media.innerHTML = `<div style="width:90%;max-width:550px">${audioPlayerMarkup(mediaUrl(work.audio),work.title || "عمل صوتي")}</div>`;
     initializeAudioPlayers(media);
   }
-
   const index = allWorks.indexOf(work);
-
   $("featuredLink").href = `./work.html?id=${index}`;
 }
 
-/* =========================================
-   تحميل ملف الأعمال
-========================================= */
-
+/* تحميل ملف الأعمال */
 async function loadPortfolio(){
   try{
-    const response = await fetch(
-      "./content/portfolio.json?updated=" + Date.now(),
-      {cache:"no-store"}
-    );
-
-    if(!response.ok){
-      throw new Error("تعذر تحميل ملف الأعمال");
-    }
-
+    const response = await fetch("./content/portfolio.json?updated=" + Date.now(),{cache:"no-store"});
+    if(!response.ok) throw new Error("تعذر تحميل ملف الأعمال");
     const data = await response.json();
-
-    allWorks = Array.isArray(data)
-      ? data
-      : Array.isArray(data.works)
-        ? data.works
-        : [];
-
+    allWorks = Array.isArray(data) ? data : Array.isArray(data.works) ? data.works : [];
     renderFeaturedWork();
-
-    if($("worksArea").classList.contains("show")){
-      renderWorks();
-    }
-
+    if($("worksArea").classList.contains("show")) renderWorks();
     console.log("تم تحميل الأعمال:",allWorks.length);
-
   }catch(error){
     console.error("Portfolio error:",error);
-
-    $("worksGrid").innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1">
-        تعذر تحميل الأعمال حاليًا. يرجى المحاولة لاحقًا.
-      </div>`;
+    $("worksGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1">تعذر تحميل الأعمال حاليًا. يرجى المحاولة لاحقًا.</div>`;
   }
 }
 
-/* =========================================
-   تكبير وتصغير الصور
-========================================= */
-
+/* تكبير وتصغير الصور */
 let currentZoom = 1;
-
 function updateZoom(){
-  $("lightboxImage").style.transform =
-    `scale(${currentZoom})`;
+  $("lightboxImage").style.transform = `scale(${currentZoom})`;
 }
-
 function activateImageLightbox(){
   document.querySelectorAll(".work-image").forEach(image=>{
     image.style.cursor = "zoom-in";
-
     image.onclick = ()=>{
       currentZoom = 1;
-
       $("lightboxImage").src = image.src;
       $("lightboxImage").alt = image.alt || "عرض الصورة";
-
       $("lightbox").classList.add("show");
-
       updateZoom();
     };
   });
 }
-
 function closeLightbox(){
   $("lightbox").classList.remove("show");
   $("lightboxImage").src = "";
-
   currentZoom = 1;
   updateZoom();
 }
-
-/* تكبير */
 $("zoomIn").addEventListener("click",()=>{
   currentZoom = Math.min(4,currentZoom + .25);
   updateZoom();
 });
-
-/* تصغير */
 $("zoomOut").addEventListener("click",()=>{
   currentZoom = Math.max(1,currentZoom - .25);
   updateZoom();
 });
-
-/* إعادة الحجم الطبيعي */
 $("zoomReset").addEventListener("click",()=>{
   currentZoom = 1;
   updateZoom();
 });
-
-/* إغلاق الصورة */
 $("lightboxClose").addEventListener("click",closeLightbox);
-
 $("lightbox").addEventListener("click",event=>{
-  if(event.target === $("lightbox")){
-    closeLightbox();
-  }
+  if(event.target === $("lightbox")) closeLightbox();
 });
-
 document.addEventListener("keydown",event=>{
-  if(event.key === "Escape"){
-    closeLightbox();
-  }
+  if(event.key === "Escape") closeLightbox();
 });
 
-/* =========================================
-   قائمة الجوال
-========================================= */
-
+/* قائمة الجوال */
 $("menuToggle").addEventListener("click",()=>{
   $("navLinks").classList.toggle("open");
 });
-
 document.querySelectorAll("#navLinks a").forEach(link=>{
   link.addEventListener("click",()=>{
     $("navLinks").classList.remove("open");
   });
 });
 
-/* =========================================
-   ظهور العناصر أثناء التمرير
-========================================= */
-
+/* ظهور العناصر أثناء التمرير */
 function initializeReveal(){
   const elements = document.querySelectorAll(".reveal");
-
   if(!("IntersectionObserver" in window)){
-    elements.forEach(element=>{
-      element.classList.add("visible");
-    });
+    elements.forEach(element=>element.classList.add("visible"));
     return;
   }
-
   const observer = new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
@@ -1554,25 +1265,13 @@ function initializeReveal(){
       }
     });
   },{threshold:.12});
-
-  elements.forEach(element=>{
-    observer.observe(element);
-  });
+  elements.forEach(element=>observer.observe(element));
 }
 
-/* =========================================
-   السنة الحالية
-========================================= */
-
+/* السنة الحالية وتشغيل الموقع */
 $("year").textContent = new Date().getFullYear();
-
-/* =========================================
-   تشغيل الموقع
-========================================= */
-
 initializeReveal();
 loadPortfolio();
-
 </script>
 </body>
 </html>
