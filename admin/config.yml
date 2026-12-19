@@ -29,17 +29,26 @@ collections:
                 widget: string
 
               - name: category
-                label: قسم العمل
-                widget: string
+                label: اختر قسم العمل
+                widget: select
+                options:
+                  - الإنتاج المرئي
+                  - الإنتاج الصوتي
+                  - التصوير والمونتاج
+                  - صناعة المحتوى
+                  - الهوية البصرية
+                  - الأعمال الإبداعية
+                  - تجربة الربط
 
               - name: image
-                label: صورة العمل
+                label: رفع صورة العمل
                 widget: image
                 required: false
 
               - name: description
                 label: وصف العمل
                 widget: text
+                required: false
 
               - name: video
                 label: رفع ملف الفيديو
