@@ -99,6 +99,20 @@ section{padding:90px 0}
 #category-detail[hidden]{display:none!important}
 .detail-heading{text-align:center;margin:15px 0 35px;padding:25px 15px;border:1px solid rgba(214,173,98,.2);border-radius:16px;background:linear-gradient(135deg,rgba(214,173,98,.07),transparent)}
 .detail-heading h2{color:var(--light-gold);font-size:clamp(27px,5vw,40px)}
+.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 32px;padding:17px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,rgba(214,173,98,.09),rgba(15,11,7,.92));box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.gallery-search{flex:1 1 240px;min-width:190px;position:relative}
+.gallery-search input{width:100%;min-height:48px;padding:10px 16px;border:1px solid rgba(214,173,98,.38);border-radius:30px;background:#090705;color:var(--white);outline:none}
+.gallery-search input:focus{border-color:var(--light-gold);box-shadow:0 0 0 3px rgba(214,173,98,.1)}
+.gallery-filters{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.gallery-filter{border:1px solid rgba(214,173,98,.4);border-radius:25px;padding:8px 15px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;transition:.25s}
+.gallery-filter:hover,.gallery-filter.active{background:linear-gradient(135deg,#f5d58c,#bd8b3d);border-color:var(--gold);color:#171008}
+.gallery-count{width:100%;color:var(--muted);font-size:12px;padding:0 5px}
+.work-card{position:relative}
+.work-card .image-viewer img,.work-card>video{transition:transform .65s,filter .4s}
+.work-card:hover .image-viewer img,.work-card:hover>video{transform:scale(1.035);filter:saturate(1.12)}
+.work-info{position:relative}
+.work-info h4{display:flex;align-items:center;gap:8px}
+.work-info h4::before{content:"";display:inline-block;width:5px;height:20px;border-radius:5px;background:var(--gold);box-shadow:0 0 12px rgba(214,173,98,.45)}
 .back-button{margin-bottom:15px}
 .media-group{margin:35px 0}
 .media-group h3{color:var(--light-gold);font-size:24px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:20px}
@@ -209,6 +223,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <span>CREATIVE VISION</span><i>✦</i><span>VISUAL STORYTELLING</span><i>✦</i><span>SOUND PRODUCTION</span><i>✦</i><span>ART & INNOVATION</span><i>✦</i>
  </div>
 </div>
+
 <section class="manifesto reveal">
  <div class="container manifesto-inner">
   <div class="manifesto-label">THE SAMAA EXPERIENCE / 001</div><div class="manifesto-line"></div>
@@ -268,8 +283,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
   <div id="category-detail" hidden>
    <button type="button" class="btn btn-outline back-button" id="back-button">← العودة إلى الأقسام</button>
-   <div class="detail-heading"><div class="eyebrow">SAMAA CREATIVE</div><h2 id="detail-title"></h2><p>الأعمال المنشورة في هذا القسم</p></div>
-   <div id="detail-content"></div>
+   <div class="detail-heading"><div class="eyebrow">SAMAA CREATIVE / SELECTED WORKS</div><h2 id="detail-title"></h2><p>اكتشف الأعمال وتصفّحها بالطريقة التي تناسبك</p></div>
+   <div class="gallery-toolbar" aria-label="أدوات تصفح الأعمال">
+    <label class="gallery-search"><input id="gallery-search" type="search" placeholder="ابحث عن عمل بالاسم أو الوصف..." autocomplete="off" aria-label="ابحث في الأعمال"></label>
+    <div class="gallery-filters" role="group" aria-label="تصفية حسب نوع العمل">
+     <button type="button" class="gallery-filter active" data-media-filter="all" aria-pressed="true">الكل</button>
+     <button type="button" class="gallery-filter" data-media-filter="image" aria-pressed="false">الصور</button>
+     <button type="button" class="gallery-filter" data-media-filter="video" aria-pressed="false">الفيديو</button>
+     <button type="button" class="gallery-filter" data-media-filter="audio" aria-pressed="false">الصوت</button>
+    </div>
+    <div class="gallery-count" id="gallery-count" aria-live="polite"></div>
+   </div>
+   <div id="detail-content" aria-live="polite"></div>
   </div>
  </div>
 </section>
@@ -379,23 +404,52 @@ function addGroup(title,works,type){
  group.appendChild(grid);detailContent.appendChild(group);
 }
 function scrollToPortfolio(){const section=document.getElementById('portfolio'),header=document.querySelector('header');const offset=header?header.offsetHeight:0;const top=section.getBoundingClientRect().top+window.pageYOffset-offset-12;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});}
+let activeCategory='';
+let activeMediaFilter='all';
+const gallerySearch=document.getElementById('gallery-search');
+const galleryCount=document.getElementById('gallery-count');
+function renderCategoryWorks(){
+ detailContent.innerHTML='';
+ const query=(gallerySearch.value||'').trim().toLocaleLowerCase('ar');
+ const categoryWorks=allWorks.filter(work=>normalizeCategory(work.category)===activeCategory);
+ const matches=categoryWorks.filter(work=>{
+  const searchable=[work.title,work.description,work.category].filter(Boolean).join(' ').toLocaleLowerCase('ar');
+  return !query||searchable.includes(query);
+ });
+ const groups=[
+  {key:'image',title:'الصور والأعمال الفوتوغرافية',label:'image'},
+  {key:'video',title:'الأعمال المرئية والفيديو',label:'video'},
+  {key:'audio',title:'الإنتاجات والمقاطع الصوتية',label:'audio'}
+ ];
+ let visibleCount=0;
+ groups.forEach(group=>{
+  if(activeMediaFilter!=='all'&&activeMediaFilter!==group.key)return;
+  const selected=matches.filter(work=>Boolean(work[group.key]));
+  visibleCount+=selected.length;
+  addGroup(group.title,selected,group.label);
+ });
+ const total=categoryWorks.reduce((sum,work)=>sum+(activeMediaFilter==='all'?Number(Boolean(work.image))+Number(Boolean(work.video))+Number(Boolean(work.audio)):Number(Boolean(work[activeMediaFilter]))),0);
+ galleryCount.textContent='يعرض '+visibleCount+' من '+total+' عنصر إعلامي';
+ if(!visibleCount){const message=document.createElement('div');message.className='empty-message';message.textContent=query?'لا توجد نتائج تطابق عبارة البحث. جرّب كلمة أخرى.':'لا توجد أعمال من هذا النوع في هذا القسم حالياً.';detailContent.appendChild(message);}
+}
+function setMediaFilter(filter){
+ activeMediaFilter=filter;
+ document.querySelectorAll('[data-media-filter]').forEach(button=>{
+  const active=button.dataset.mediaFilter===filter;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ renderCategoryWorks();
+}
 function openCategory(category){
  const selected=normalizeCategory(category);if(!selected)return;
- categoryHome.hidden=true;categoryDetail.hidden=false;detailTitle.textContent=selected;detailContent.innerHTML='';
- const works=allWorks.filter(work=>normalizeCategory(work.category)===selected);
- if(selected==='التصوير والمونتاج'){
-  addGroup('التصوير — الصور',works.filter(work=>work.image),'image');
-  addGroup('المونتاج — الفيديوهات',works.filter(work=>work.video),'video');
- }else if(selected==='الإنتاج الصوتي'){
-  addGroup('المقاطع الصوتية',works.filter(work=>work.audio),'audio');
- }else{
-  addGroup('الصور',works.filter(work=>work.image),'image');
-  addGroup('الفيديوهات',works.filter(work=>work.video),'video');
-  addGroup('المقاطع الصوتية',works.filter(work=>work.audio),'audio');
- }
- if(!detailContent.children.length){const message=document.createElement('div');message.className='empty-message';message.textContent='لا توجد أعمال منشورة في هذا القسم حالياً.';detailContent.appendChild(message);}
- requestAnimationFrame(scrollToPortfolio);
+ activeCategory=selected;activeMediaFilter='all';gallerySearch.value='';
+ document.querySelectorAll('[data-media-filter]').forEach(button=>{const active=button.dataset.mediaFilter==='all';button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+ categoryHome.hidden=true;categoryDetail.hidden=false;detailTitle.textContent=selected;
+ renderCategoryWorks();requestAnimationFrame(scrollToPortfolio);
 }
+gallerySearch.addEventListener('input',renderCategoryWorks);
+document.querySelector('.gallery-filters').addEventListener('click',event=>{const button=event.target.closest('[data-media-filter]');if(button)setMediaFilter(button.dataset.mediaFilter);});
 document.querySelector('.category-grid').addEventListener('click',event=>{const button=event.target.closest('.category-card');if(!button)return;event.preventDefault();openCategory(button.dataset.category);});
 document.getElementById('back-button').addEventListener('click',event=>{event.preventDefault();categoryDetail.hidden=true;categoryHome.hidden=false;requestAnimationFrame(scrollToPortfolio);});
 
