@@ -3,13 +3,13 @@
 
 backend:
   name: github
-  repo: saad2030abs-lang/samaa-creative
+  repo: saad2030abs-lang/saad2030abs-lang.github.io
   branch: main
   auth_methods:
     - token
 
 media_folder: uploads
-public_folder: /samaa-creative/uploads
+public_folder: /uploads
 
 collections:
   - name: portfolio
