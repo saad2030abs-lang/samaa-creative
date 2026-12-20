@@ -531,7 +531,6 @@ footer a{color:var(--gold)}
   }
 }
 
-
 /* نموذج تقديم الطلب */
 .order-section{background:linear-gradient(180deg,#100d09,#090806)}
 .order-box{max-width:760px;margin:auto;padding:35px;background:#12100d;border:1px solid var(--line)}
@@ -822,7 +821,6 @@ footer a{color:var(--gold)}
     </div>
   </div>
 </section>
-
 <section class="section featured" id="featured">
   <div class="container">
     <div class="section-head reveal">
@@ -855,9 +853,19 @@ footer a{color:var(--gold)}
         <label>الاسم الكامل
           <input name="name" type="text" autocomplete="name" required placeholder="اكتب اسمك الكامل">
         </label>
+
         <label>رقم الجوال
-          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05xxxxxxxx" pattern="05[0-9]{8}" title="أدخل رقم جوال سعودي يبدأ بـ 05 ويتكون من 10 أرقام">
+          <input
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+            placeholder="+9665xxxxxxxx أو +9677xxxxxxxx"
+            pattern="(\+966|00966|0)?5[0-9]{8}|(\+967|00967)7[0-9]{8}"
+            title="أدخل رقم جوال سعودي أو يمني بصيغة صحيحة">
         </label>
+
         <label>الخدمة المطلوبة
           <select name="service" required>
             <option value="">اختر الخدمة المطلوبة</option>
@@ -870,9 +878,11 @@ footer a{color:var(--gold)}
             <option value="خدمات أخرى">خدمات أخرى</option>
           </select>
         </label>
+
         <label>تفاصيل الطلب
           <textarea name="details" placeholder="اكتب تفاصيل مشروعك وما تحتاج إليه..."></textarea>
         </label>
+
         <button class="gold-button" type="submit" id="orderSubmit">إرسال الطلب</button>
         <div class="order-status" id="orderStatus" role="status" aria-live="polite"></div>
       </form>
